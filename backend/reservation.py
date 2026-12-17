@@ -1,18 +1,19 @@
 """Fingerprint read-only previews and atomically approve complete allocations."""
 from copy import deepcopy
-from datetime import timedelta
 from hashlib import sha256
 import json
 from uuid import uuid4
 
 
 if __package__:
-    from .planner import PlanningLimit, shelter_capacity, solve, timestamp
+    from .deadlines import HOLD_DURATION, before_deadline, effective_board, timestamp
+    from .planner import PlanningLimit, shelter_capacity, solve
 else:
-    from planner import PlanningLimit, shelter_capacity, solve, timestamp
+    from deadlines import HOLD_DURATION, before_deadline, effective_board, timestamp
+    from planner import PlanningLimit, shelter_capacity, solve
 
 POLICY = "bounded-allocation-v1"
-HOLD_DURATION = timedelta(minutes=5)
+
 
 
 def active(item, now):
@@ -29,7 +30,10 @@ def fingerprint(value):
 
 def preview(run_id, board, now, explain=True):
     version = int(board["version"])
-    optimal, offers, details = solve(board, now, explain=explain)
+    effective, due = effective_board(board, now)
+    optimal, offers, details = solve(effective, now, explain=explain)
+    if explain:
+        details.update(expiryCleanupPending=bool(due), dueGroupIds=list(due))
     assignments = [
         {key: value for key, value in row.items() if key != "distanceMetres"}
         for row in optimal["assignments"]
@@ -59,87 +63,24 @@ class TransactionUnknown(Exception):
     """The final result was unavailable. Recover using the original key."""
 
 
-def approve(run_id, request_id, auth_key, command_key, body, read, commit, clock):
-    partition = f"RUN#{run_id}"
-    receipt_key = "EVT#" + fingerprint(command_key)
-    for attempt in range(3):
-        grant = read(auth_key, "GRANT")
-        now = clock()
-        if not active(grant, now) or grant.get("revoked", False):
-            raise ApprovalError(401, "AUTH_INVALID", "This invitation is invalid or expired.")
-        if grant["runId"] != run_id or grant["role"] != "COORDINATOR":
-            raise ApprovalError(403, "ROLE_FORBIDDEN", "This invitation cannot approve this plan.")
-        scope = {
-            "actorId": grant["actorId"], "role": grant["role"],
-            "allowedShelterId": grant.get("allowedShelterId"),
+def prepare_approval(run_id, board, body, clock):
+    plan = preview(run_id, board, clock(), explain=False)
+    if not plan["assignments"] or body["fingerprint"] != plan["fingerprint"]:
+        raise ApprovalError(409, "PLAN_CHANGED", "No current matching preview. Refresh the plan.", int(board["version"]))
+    now = clock()
+    if not before_deadline(plan["validUntil"], now):
+        raise ApprovalError(409, "PLAN_CHANGED", "An offer expired. Refresh the plan.", int(board["version"]))
+    state = deepcopy(board)
+    changes = []
+    for assignment in plan["assignments"]:
+        referral = {
+            "referralId": uuid4().hex, "shelterId": assignment["shelterId"],
+            "offerId": assignment["offerId"], "heldAt": now.isoformat(timespec="microseconds"),
+            "holdUntil": min(now + HOLD_DURATION, timestamp(assignment["validUntil"])).isoformat(),
         }
-        payload_hash = fingerprint({
-            **scope, "runId": run_id, "method": "POST", "route": "plans/approve", "body": body,
+        state["groups"][assignment["groupId"]].update(status="HELD", referral=referral)
+        changes.append({
+            "groupId": assignment["groupId"], **referral, "size": assignment["size"],
+            "priorStatus": "OPEN", "nextStatus": "HELD",
         })
-        # Locate the receipt before making a decision based on mutable board fields.
-        event = read(partition, receipt_key)
-        board = read(partition, "STATE")
-        now = clock()
-        if not active(grant, now):
-            raise ApprovalError(401, "AUTH_INVALID", "This invitation is invalid or expired.")
-        if not active(board, now):
-            raise ApprovalError(404, "RUN_UNAVAILABLE", "This trial is unavailable.")
-        version = int(board["version"])
-        if event is not None:
-            if any(event.get(name) != value for name, value in scope.items()):
-                raise ApprovalError(403, "RECEIPT_FORBIDDEN", "This receipt belongs to another coordinator.")
-            if event["payloadHash"] != payload_hash:
-                raise ApprovalError(409, "KEY_REUSED", "Use the original request with this key.", version)
-            return approval_response(run_id, request_id, event, True, now)
-
-        if version != body["expectedVersion"]:
-            raise ApprovalError(409, "STALE_VERSION", "The board changed. Refresh the plan.", version)
-        plan = preview(run_id, board, now, explain=False)
-        if not plan["assignments"] or body["fingerprint"] != plan["fingerprint"]:
-            raise ApprovalError(409, "PLAN_CHANGED", "No current matching preview. Refresh the plan.", version)
-        if attempt == 2:
-            raise TransactionUnknown
-        now = clock()
-        if not active(grant, now):
-            raise ApprovalError(401, "AUTH_INVALID", "This invitation is invalid or expired.")
-        if not active(board, now):
-            raise ApprovalError(404, "RUN_UNAVAILABLE", "This trial is unavailable.")
-        if now >= timestamp(plan["validUntil"]):
-            raise ApprovalError(409, "PLAN_CHANGED", "An offer expired. Refresh the plan.", version)
-        held_at = now.isoformat(timespec="microseconds")
-        state = deepcopy(board)
-        state.update(version=version + 1, updatedAt=held_at)
-        changes = []
-        for assignment in plan["assignments"]:
-            referral = {
-                "referralId": uuid4().hex, "shelterId": assignment["shelterId"],
-                "offerId": assignment["offerId"], "heldAt": held_at,
-                "holdUntil": min(now + HOLD_DURATION, timestamp(assignment["validUntil"])).isoformat(),
-            }
-            state["groups"][assignment["groupId"]].update(status="HELD", referral=referral)
-            changes.append({
-                "groupId": assignment["groupId"], **referral, "size": assignment["size"],
-                "priorStatus": "OPEN", "nextStatus": "HELD",
-            })
-        event = {
-            "PK": partition, "SK": receipt_key, **scope, "requestId": request_id,
-            "operation": "APPROVE_PLAN", "payloadHash": payload_hash,
-            "resultingVersion": version + 1, "occurredAt": held_at,
-            "changes": changes, "resultCode": "APPROVED",
-            "responseSummary": {"holds": changes}, "purgeAt": board["purgeAt"],
-        }
-        try:
-            commit(state, event, grant, auth_key, version, held_at)
-        except TransactionConflict:
-            continue
-        return approval_response(run_id, request_id, event, False, now)
-
-
-def approval_response(run_id, request_id, event, replayed, now):
-    outcome = event["responseSummary"]
-    holds = [{**hold, "size": int(hold["size"])} for hold in outcome["holds"]]
-    return {
-        "runId": run_id, "requestId": request_id, "serverTime": now.isoformat(),
-        "originalRequestId": event["requestId"], "resultingVersion": int(event["resultingVersion"]),
-        "replayed": replayed, "outcome": {"holds": holds},
-    }
+    return state, changes, {"holds": changes}, plan["validUntil"]

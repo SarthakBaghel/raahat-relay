@@ -1,4 +1,4 @@
-"""DynamoDB adapter for the conditional approval transaction."""
+"""DynamoDB adapter for conditional board and receipt writes."""
 
 if __package__:
     from .reservation import TransactionConflict, TransactionUnknown
@@ -14,6 +14,12 @@ def transact(table_name, client, state, event, grant, auth_key, version, checked
 
     def attributes(values):
         return {key: serializer.serialize(value) for key, value in values.items()}
+
+    scope_condition = "attribute_not_exists(allowedShelterId)"
+    scope_value = {}
+    if grant.get("allowedShelterId") is not None:
+        scope_condition = "allowedShelterId = :site"
+        scope_value = {":site": grant["allowedShelterId"]}
 
     conditions = [
         {"Put": {
@@ -35,14 +41,14 @@ def transact(table_name, client, state, event, grant, auth_key, version, checked
             "Key": attributes({"PK": auth_key, "SK": "GRANT"}),
             "ConditionExpression": (
                 "runId = :run AND actorId = :actor AND #role = :role AND "
-                "attribute_not_exists(allowedShelterId) AND "
+                f"{scope_condition} AND "
                 "expiresAt = :expiry AND expiresAt > :now AND "
                 "(attribute_not_exists(revoked) OR revoked = :no)"
             ),
             "ExpressionAttributeNames": {"#role": "role"},
             "ExpressionAttributeValues": attributes({
                 ":run": grant["runId"], ":actor": grant["actorId"], ":role": grant["role"],
-                ":expiry": grant["expiresAt"], ":now": checked_at, ":no": False,
+                ":expiry": grant["expiresAt"], ":now": checked_at, ":no": False, **scope_value,
             }),
         }},
     ]

@@ -1,7 +1,8 @@
-"""Raahat Relay API for reading a board and approving a preview."""
+"""Raahat Relay routes for plans, groups, offers and expiry reconciliation."""
 import base64
 import binascii
 from datetime import datetime, timezone
+from decimal import Decimal
 from functools import lru_cache
 import hashlib
 import json
@@ -10,8 +11,10 @@ import os
 import re
 
 if __package__:
-    from . import reservation, store
+    from . import commands, deadlines, reservation, store
 else:
+    import commands
+    import deadlines
     import reservation
     import store
 
@@ -19,10 +22,18 @@ else:
 logger = logging.getLogger(__name__)
 logger.setLevel(logging.INFO)
 
-RUN_PATH = re.compile(r"/v1/runs/([A-Za-z0-9_-]{1,64})/(board|plan|plans/approve)")
+IDENTIFIER = r"[A-Za-z0-9_-]{1,64}"
+RUN_PATH = re.compile(rf"/v1/runs/({IDENTIFIER})/(board|plan|plans/approve|groups|reconcile|shelters/({IDENTIFIER})/offer)")
 COMMAND_KEY = re.compile(r"[A-Za-z0-9_-]{16,128}")
 PREVIEW_FINGERPRINT = re.compile(r"[a-f0-9]{64}")
-ROUTE_METHOD = {"board": "GET", "plan": "GET", "plans/approve": "POST"}
+ROUTES = {
+    "board": ("GET", "board"), "plan": ("GET", "plan"), "plans/approve": ("POST", "approve"),
+    "groups": ("POST", "group"), "reconcile": ("POST", "reconcile"),
+}
+WRITE_FIELDS = {
+    "approve": {"fingerprint"}, "group": {"size", "requirement", "landmarkId"},
+    "offer": {"offeredTotal", "category"}, "reconcile": set(),
+}
 GRANT_HEADER = re.compile(r"Bearer ([A-Za-z0-9_-]{32,128})", re.IGNORECASE)
 
 GROUP_FIELDS = ("requirement", "landmarkId", "createdAt", "status")
@@ -46,6 +57,8 @@ def pick(item, fields):
 
 
 def visible_board(board, grant, now):
+    raw_board = board
+    board, due = deadlines.effective_board(board, now)
     role = grant["role"]
     if role == "VOLUNTEER":
         groups = {
@@ -72,19 +85,30 @@ def visible_board(board, grant, now):
     visible_groups = {}
     for group_id, group in groups.items():
         visible_groups[group_id] = {"size": int(group["size"]), **pick(group, GROUP_FIELDS)}
+        if group_id in due:
+            visible_groups[group_id]["expiryCleanupPending"] = True
         if group.get("referral") and (
             role != "VOLUNTEER" or group["status"] in {"ACCEPTED", "IN_TRANSIT", "ARRIVED"}
         ):
             visible_groups[group_id]["referral"] = pick(group["referral"], REFERRAL_FIELDS)
+    if role == "CARETAKER":
+        visible_due = [
+            group_id for group_id in due if raw_board["groups"][group_id]["referral"]["shelterId"] in shelter_ids
+        ]
+    else:
+        visible_due = [group_id for group_id in due if group_id in groups]
     return {
-        "version": int(board["version"]),
+        "version": int(board["version"]), "expiryCleanupPending": bool(visible_due),
         "mode": board["mode"],
         "role": role,
         "groups": visible_groups,
         "shelters": {
             shelter_id: {
                 **pick(shelter, SHELTER_FIELDS),
-                **(reservation.shelter_capacity(board, shelter_id, now) if role != "VOLUNTEER" else {}),
+                **({
+                    **reservation.shelter_capacity(board, shelter_id, now),
+                    "freshness": deadlines.deadline_label(shelter, now), "offerId": shelter.get("offerId"),
+                } if role != "VOLUNTEER" else {}),
             }
             for shelter_id, shelter in board["shelters"].items()
             if shelter_id in shelter_ids
@@ -92,21 +116,44 @@ def visible_board(board, grant, now):
     }
 
 
-def approval_body(event):
+def command_body(event, operation):
     raw = event.get("body") or ""
     if len(raw) > 4096:
-        raise ValueError("Approval body is too large")
+        raise ValueError("Request body is too large.")
     if event.get("isBase64Encoded"):
         raw = base64.b64decode(raw, validate=True)
     body = json.loads(raw)
-    if (
-        not isinstance(body, dict) or set(body) != {"expectedVersion", "fingerprint"}
-        or type(body["expectedVersion"]) is not int or body["expectedVersion"] < 0
-        or not isinstance(body["fingerprint"], str)
-        or not PREVIEW_FINGERPRINT.fullmatch(body["fingerprint"])
+    required = {"expectedVersion"} | WRITE_FIELDS[operation]
+    optional = {"offerId"} if operation == "offer" else set()
+    if not isinstance(body, dict) or not required <= body.keys() or not body.keys() <= required | optional:
+        raise ValueError("Supply only the expected fields for this command.")
+    if type(body["expectedVersion"]) is not int or body["expectedVersion"] < 0:
+        raise ValueError("Supply a nonnegative expectedVersion.")
+    if operation == "approve" and (
+        not isinstance(body["fingerprint"], str) or not PREVIEW_FINGERPRINT.fullmatch(body["fingerprint"])
     ):
-        raise ValueError("Invalid approval inputs")
+        raise ValueError("Supply the preview fingerprint.")
+    if operation == "group" and not (
+        type(body["size"]) is int and 1 <= body["size"] <= 10
+        and body["requirement"] in ("FAMILY", "GENERAL")
+        and isinstance(body["landmarkId"], str) and re.fullmatch(IDENTIFIER, body["landmarkId"])
+    ):
+        raise commands.Error(422, "INVALID_GROUP", "Choose a landmark identifier, category and group size from 1 to 10.")
+    if operation == "offer" and not (
+        type(body["offeredTotal"]) is int and 0 <= body["offeredTotal"] < 10**38
+        and body["category"] in ("FAMILY", "GENERAL")
+        and (body.get("offerId") is None or (
+            isinstance(body["offerId"], str) and re.fullmatch(IDENTIFIER, body["offerId"])
+        ))
+    ):
+        raise commands.Error(422, "INVALID_OFFER", "Supply a valid offer total, category and observed offer ID.")
     return body
+
+
+def json_number(value):
+    if isinstance(value, Decimal) and value == value.to_integral_value():
+        return int(value)
+    raise TypeError(f"Unexpected JSON value type {type(value).__name__}")
 
 
 def handle(event, get_item, now, commit=None, clock=None):
@@ -134,7 +181,7 @@ def handle(event, get_item, now, commit=None, clock=None):
                 "cache-control": "no-store",
                 "x-request-id": request_id,
             },
-            "body": json.dumps(payload),
+            "body": json.dumps(payload, default=json_number),
         }
 
     def error(status, code, message, version=None):
@@ -150,10 +197,13 @@ def handle(event, get_item, now, commit=None, clock=None):
         return respond(200, {"status": "ok", "revision": os.getenv("BUILD_REVISION", "local")})
 
     match = RUN_PATH.fullmatch(path)
-    if not match or method != ROUTE_METHOD[match[2]]:
+    if not match:
         return error(404, "NOT_FOUND", "This endpoint does not exist.")
-    run_id, route = match.groups()
-    operation = "approve" if route == "plans/approve" else route
+    run_id, route, site_id = match.groups()
+    expected_method, route_operation = ("PUT", "offer") if site_id else ROUTES[route]
+    if method != expected_method:
+        return error(404, "NOT_FOUND", "This endpoint does not exist.")
+    operation = route_operation
     credential = GRANT_HEADER.fullmatch(headers.get("authorization", ""))
     if not credential:
         return error(401, "AUTH_REQUIRED", "Open a current trial invitation.")
@@ -170,28 +220,29 @@ def handle(event, get_item, now, commit=None, clock=None):
         role == "CARETAKER" and not grant.get("allowedShelterId")
     ):
         return error(403, "ROLE_FORBIDDEN", "This invitation cannot access this board.")
-    if route != "board" and (role != "COORDINATOR" or "allowedShelterId" in grant):
-        return error(403, "ROLE_FORBIDDEN", "Only a coordinator can access this plan.")
-
-    if route == "plans/approve":
+    if operation in WRITE_FIELDS:
         key = headers.get("idempotency-key", "")
-        if not COMMAND_KEY.fullmatch(key):
-            return error(400, "INVALID_KEY", "Supply a valid Idempotency-Key.")
         try:
-            body = approval_body(event)
-        except (ValueError, UnicodeError, binascii.Error):
-            return error(400, "INVALID_APPROVAL", "Supply expectedVersion and the preview fingerprint.")
-        try:
-            return respond(200, reservation.approve(
-                run_id, request_id, auth_key, key, body, get_item, commit, clock,
+            commands.authorize(grant, run_id, operation, now, site_id)
+            if not COMMAND_KEY.fullmatch(key):
+                return error(400, "INVALID_KEY", "Supply a valid Idempotency-Key.")
+            try:
+                body = command_body(event, operation)
+            except (ValueError, UnicodeError, binascii.Error):
+                code = "INVALID_APPROVAL" if operation == "approve" else "INVALID_COMMAND"
+                return error(400, code, "Supply valid JSON with the expected command fields.")
+            return respond(200, commands.mutate(
+                run_id, request_id, auth_key, key, operation, body, get_item, commit, clock, site_id,
             ))
-        except reservation.ApprovalError as failure:
+        except commands.Error as failure:
             return error(failure.status, failure.code, str(failure), failure.version)
         except reservation.PlanningLimit as failure:
             return error(409, "PLANNING_LIMIT", str(failure))
         except reservation.TransactionUnknown:
             return error(503, "OUTCOME_UNKNOWN", "Retry this request with its original key and body.")
 
+    if operation == "plan" and (role != "COORDINATOR" or "allowedShelterId" in grant):
+        return error(403, "ROLE_FORBIDDEN", "Only a coordinator can access this plan.")
     board = get_item(f"RUN#{run_id}", "STATE")
     now = clock()
     if not reservation.active(board, now):

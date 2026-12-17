@@ -73,7 +73,9 @@ def staggered(board, now):
     for method in METHODS:
         follow_up = deepcopy(board)
         hold, = phase_one[method]["assignments"]
-        follow_up["groups"][first].update(status="HELD", referral={"shelterId": hold["shelterId"]})
+        follow_up["groups"][first].update(status="HELD", referral={
+            "shelterId": hold["shelterId"], "holdUntil": (now + timedelta(minutes=5)).isoformat(),
+        })
         phase_two = solve(follow_up, now + timedelta(minutes=1))[2]["comparisons"][method]
         coverage[method] = {
             "peopleCovered": hold["size"] + phase_two["peopleProposed"],

@@ -14,7 +14,7 @@ Resources:
     Properties:
       CorsConfiguration:
         AllowOrigins: !Ref AllowedOrigins
-        AllowMethods: [GET, POST, OPTIONS]
+        AllowMethods: [GET, POST, PUT, OPTIONS]
         AllowHeaders: [Authorization, Content-Type, Idempotency-Key]
         ExposeHeaders: [X-Request-Id]
         MaxAge: 300
@@ -106,6 +106,24 @@ Resources:
           Properties:
             ApiId: !Ref RelayApi
             Path: /v1/runs/{runId}/plans/approve
+            Method: POST
+        CreateGroup:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref RelayApi
+            Path: /v1/runs/{runId}/groups
+            Method: POST
+        UpdateOffer:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref RelayApi
+            Path: /v1/runs/{runId}/shelters/{shelterId}/offer
+            Method: PUT
+        Reconcile:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref RelayApi
+            Path: /v1/runs/{runId}/reconcile
             Method: POST
 Outputs:
   ApiUrl:

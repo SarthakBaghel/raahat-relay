@@ -4,6 +4,11 @@ from itertools import combinations
 from math import asin, cos, radians, sin, sqrt
 from time import perf_counter
 
+if __package__:
+    from .deadlines import offer_deadline_issue, timestamp
+else:
+    from deadlines import offer_deadline_issue, timestamp
+
 
 COMMITTED = {"HELD", "ACCEPTED", "IN_TRANSIT", "REVIEW", "ARRIVED"}
 CATEGORIES = {"FAMILY", "GENERAL"}
@@ -16,21 +21,10 @@ class PlanningLimit(ValueError):
     """The board exceeds the supported number of groups or shelters."""
 
 
-def timestamp(value):
-    parsed = datetime.fromisoformat(value)
-    if parsed.tzinfo is None:
-        raise ValueError("Expected a timestamp with a timezone")
-    return parsed.astimezone(timezone.utc)
-
-
 def offer_state(site, now, committed):
-    if site.get("offerStatus") == "WITHDRAWN":
-        return "OFFER_WITHDRAWN"
-    if (site.get("offerStatus") != "ACTIVE" or not site.get("offerId")
-            or not site.get("validUntil") or site.get("offeredTotal") is None):
-        return "NO_CONFIRMED_OFFER"
-    if timestamp(site["validUntil"]) <= now:
-        return "OFFER_EXPIRED"
+    issue = offer_deadline_issue(site, now)
+    if issue:
+        return issue
     if site.get("reviewReason") or int(site["offeredTotal"]) < committed:
         return "SITE_REVIEW"
     return "CURRENT"

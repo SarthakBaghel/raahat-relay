@@ -29,3 +29,9 @@ See [Phase 2 reproduction and evidence](evidence/README.md) for the deployed che
 ## Allocation checks
 
 Run `python3.13 -B -m scripts.phase4_cases` for both batch examples and both staggered arrival examples. Run the unit suite for the independent enumeration, eligibility, fairness and atomic write checks. Follow the [Phase 4 verification notes](evidence/phase4-allocation.md) to repeat the deployed test.
+
+## Requests, offers and expiry
+
+Volunteers and coordinators can create a request using `POST /v1/runs/{runId}/groups`. Send `expectedVersion`, `size`, `requirement` and a landmark ID listed in that run. The assigned caretaker can call `PUT /v1/runs/{runId}/shelters/{shelterId}/offer` with `expectedVersion`, `offeredTotal`, `category` and the current `offerId` when replacing a prior offer. The total includes existing commitments.
+
+The coordinator can use `POST /v1/runs/{runId}/reconcile` with `expectedVersion` to record due releases. All three routes accept the same idempotency header as approval. If a command reports `BOARD_RECONCILED`, refresh before forming a new command. See [Phase 5 verification](evidence/phase5-deadlines.md).

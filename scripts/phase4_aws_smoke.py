@@ -49,14 +49,14 @@ class Smoke:
         require(not result.get("UnprocessedItems"), "DynamoDB did not seed all the isolated runs")
         return runs
 
-    def http(self, path, expected, *, token=None, body=None, command_key=None):
+    def http(self, path, expected, *, token=None, body=None, command_key=None, method=None):
         headers = {"Origin": self.args.origin}
         if token:
             headers["Authorization"] = f"Bearer {token}"
         if body is not None:
             headers.update({"Content-Type": "application/json", "Idempotency-Key": command_key})
         request = Request(self.args.api.rstrip("/") + path, headers=headers,
-                          data=json.dumps(body).encode() if body is not None else None)
+                          data=json.dumps(body).encode() if body is not None else None, method=method)
         time.sleep(0.23)
         try:
             response = urlopen(request, timeout=12)
