@@ -121,10 +121,11 @@ def prepare_action(board, grant, group_id, body, now):
     if action == "decline":
         reason = "CARETAKER_DECLINED"
         current_offer = state["shelters"][site_id].get("offerId")
-        declined = changed.setdefault("declinedOfferIds", [])
-        if current_offer and current_offer not in declined:
-            # Only the offer currently being declined can affect future eligibility.
-            declined[:] = [current_offer]
+        if current_offer:
+            # Retain declines at other sites while their offers are still current.
+            offer_ids = {candidate.get("offerId") for candidate in state["shelters"].values()}
+            previous = set(changed.get("declinedOfferIds", []))
+            changed["declinedOfferIds"] = sorted((previous & offer_ids) | {current_offer})
     elif action == "cancel":
         reason = "CANCELLED_PREDEPARTURE"
     elif action == "refuse_arrival":

@@ -2,7 +2,7 @@
 
 The assigned caretaker can accept, decline, confirm arrival or report refusal. The submitting volunteer or coordinator can request departure or cancel before departure. Each action is scoped to the current referral. The board version and durable receipt share the same transaction. A retained receipt describes the action at its original version. The current board controls what can happen next.
 
-Withdrawal reopens unstarted referrals and places travelling referrals in manual review with their capacity protected. A reduced offer reopens unstarted groups if the new total cannot cover them. If the new total falls below protected commitments, the affected travelling referrals enter review. The site exposes the shortfall and blocks new holds. Arrivals and groups at other sites remain intact.
+Withdrawal reopens unstarted referrals and places travelling referrals in manual review with their capacity protected. A reduced offer reopens unstarted groups if the new total cannot cover them. If the new total falls below protected commitments, the affected travelling referrals enter review. The site exposes the shortfall and blocks new holds. Arrivals and groups at other sites remain intact. A refused intake blocks new holds at that site while the affected family is in review. Each per-family decline remains attached to its current offer. A later decline at a different shelter preserves the earlier exclusion until that shelter issues a new offer.
 
 ## Reproduce
 
@@ -23,4 +23,4 @@ python3.13 -B -m scripts.phase6_aws_smoke \
   --output "$raahat_test_dir/phase6.json"
 ```
 
-The live test creates a complete synthetic referral through the API and verifies the ordered ledger and request trace. It also tests both withdrawal orders, the two walk-in branches, a targeted refusal, and cancellation. Eight separate seeded fixtures compare actual server times before and after the offer and hold boundaries. The precise equality checks run locally through the same route handlers. The deployed test uses wall-clock time and verifies that every late write records expiry cleanup alone.
+The live test creates a complete synthetic referral through the API and verifies the ordered ledger and request trace. It also tests both withdrawal orders, the two walk-in branches, a fresh replacement referral, a targeted refusal, repeated declines, and cancellation. Eight separate seeded fixtures compare actual server times before and after the offer and hold boundaries. The precise equality checks run locally through the same route handlers. The deployed test uses wall-clock time and verifies that every late write records expiry cleanup alone.

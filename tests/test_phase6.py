@@ -96,6 +96,25 @@ class PhaseSixTests(PhaseFiveHarness, unittest.TestCase):
         self.assertEqual(self.board["groups"][f3]["createdAt"], original)
         self.assertEqual(self.call("plan")[1]["eligibility"][f3]["A"]["reason"], "OFFER_PREVIOUSLY_DECLINED")
 
+    def test_declines_at_two_sites_keep_both_exclusions_until_reoffer(self):
+        group, ref, _ = self.held()
+        self.action(group, "decline", 3, referral=ref)
+        offered = self.call("shelters/B/offer", "caretaker-b", "PUT", {
+            "expectedVersion": 4, "offeredTotal": 4, "category": "FAMILY",
+        })[1]
+        plan = self.call("plan")[1]
+        self.assertEqual(plan["assignments"][0]["shelterId"], "B")
+        second = self.approve(plan)[1]["outcome"]["holds"][0]["referralId"]
+        self.action(group, "decline", 6, "caretaker-b", second)
+        view = self.call("plan")[1]
+        self.assertFalse(view["assignments"])
+        self.assertEqual(view["eligibility"][group]["A"]["reason"], "OFFER_PREVIOUSLY_DECLINED")
+        self.assertEqual(view["eligibility"][group]["B"]["reason"], "OFFER_PREVIOUSLY_DECLINED")
+        self.call("shelters/B/offer", "caretaker-b", "PUT", {
+            "expectedVersion": 7, "offeredTotal": 4, "category": "FAMILY", "offerId": offered["outcome"]["offerId"],
+        })
+        self.assertEqual(self.call("plan")[1]["assignments"][0]["shelterId"], "B")
+
     def test_walk_in_reduction_before_and_after_departure(self):
         for departed in (False, True):
             with self.subTest(departed=departed):

@@ -133,6 +133,28 @@ def recovery_flows(smoke, trials):
     require(call("plan")["eligibility"]["F3"]["A"]["reason"] == "OFFER_PREVIOUSLY_DECLINED", "Decline exclusion absent")
     outcomes["twoFamilies"] = {"F4": "ACCEPTED", "F3": "OPEN", "committed": 4, "usable": 3}
 
+    call = board_api(smoke, trials["repeat-decline"])
+    action(call, "caretaker-a", "decline", 0)
+    new_offer = call("shelters/B/offer", actor="caretaker-b", method="PUT", body={
+        "expectedVersion": 1, "offeredTotal": 6, "category": "FAMILY",
+    })["outcome"]
+    preview = call("plan")
+    selected, = preview["assignments"]
+    require(selected["shelterId"] == "B", "Expected B after A declined")
+    approved = call("plans/approve", body={"expectedVersion": 2, "fingerprint": preview["fingerprint"]})
+    second_referral, = approved["outcome"]["holds"]
+    action(call, "caretaker-b", "decline", 3, second_referral["referralId"])
+    after = call("plan")
+    require(not after["assignments"] and all(
+        after["eligibility"]["F4"][site]["reason"] == "OFFER_PREVIOUSLY_DECLINED" for site in ("A", "B")
+    ), "A later decline dropped an earlier exclusion")
+    call("shelters/B/offer", actor="caretaker-b", method="PUT", body={
+        "expectedVersion": 4, "offerId": new_offer["offerId"], "offeredTotal": 6, "category": "FAMILY",
+    })
+    eligible = call("plan")["assignments"]
+    require([row["shelterId"] for row in eligible] == ["B"], "A fresh offer did not clear only its own exclusion")
+    outcomes["repeatedDeclines"] = {"bothSitesExcludedAfterDeclines": True, "eligibleAfterRefresh": "B"}
+
     for branch, departed in (("walk-in-before", False), ("walk-in-after", True)):
         trial = trials[branch]
         call = board_api(smoke, trial)
@@ -308,6 +330,7 @@ def main():
             ("journey", None), ("two-families", "HELD"), ("walk-in-before", "ACCEPTED"),
             ("walk-in-after", "IN_TRANSIT"), ("withdraw-before", "ACCEPTED"),
             ("withdraw-after", "ACCEPTED"), ("refusal", "IN_TRANSIT"), ("cancel", "HELD"),
+            ("repeat-decline", "HELD"),
         )
     }
     trials = smoke.seed_boards(fixtures, now)
