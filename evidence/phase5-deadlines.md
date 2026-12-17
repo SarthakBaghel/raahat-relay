@@ -21,3 +21,7 @@ python3.13 -B -m scripts.phase5_aws_smoke \
   --profile "$raahat_profile" --region "$raahat_region" \
   --revision "$raahat_revision" --output "$raahat_test_dir/phase5.json"
 ```
+
+## Recorded verification
+
+All 41 local tests passed. The deployed smoke verified the PUT preflight, site scoping, intake and offer retries, and the real 15-minute and five-minute durations. The old preview returned HTTP 409 with the board still at version 0. A live read treated the expired hold as OPEN while the offer was fresh. Reconciliation released it once, preserved the original wait and pinned arrival, and returned the same release on retry. A subsequent offer did not revive the closed hold. All five Phase 4 AWS cases passed again, including the traced stale approval and retry. [Recorded results](phase5-deadline-results.json)

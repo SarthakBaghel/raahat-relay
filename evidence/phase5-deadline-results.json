@@ -1,0 +1,69 @@
+{
+  "environment": "Deployed AWS API",
+  "region": "ap-south-1",
+  "deploymentRevision": "9d8be3f9fbf7",
+  "requestsAndOffers": {
+    "putPreflight": 204,
+    "groupReplay": true,
+    "offerReplay": true,
+    "crossSiteDenied": true,
+    "offerDurationSeconds": 900,
+    "holdDurationSeconds": 300,
+    "refreshPreservedHold": true,
+    "version": 4
+  },
+  "expiry": {
+    "shortDeadlines": "Synthetic fixture deadlines evaluated against live API server time",
+    "expiredOfferHttp": 409,
+    "expiredOfferVersion": 0,
+    "heldGroupProjectedOpenWhileOfferFresh": true,
+    "readWasSideEffectFree": true,
+    "expiryEventCount": 1,
+    "originalWaitPreserved": true,
+    "pinnedArrivalPreserved": true,
+    "noopReconciliation": true,
+    "retryReturnedOriginalRelease": true,
+    "replacementReconciledFirstHttp": 409,
+    "replacementRevivedHold": false
+  },
+  "checkedAtUtc": "2026-12-17T17:56:01.895586+00:00",
+  "sourceRevision": "f3feb0266cda3104b43e2a5a12d9c7f9dc4d85fb",
+  "local": {
+    "unitTestsPassed": 41,
+    "clock": "Injected in unit tests only",
+    "boundaries": [
+      "one second before",
+      "at deadline",
+      "one second after"
+    ]
+  },
+  "phase4Regression": {
+    "passed": true,
+    "checkedAtUtc": "2026-12-17T17:56:31.185484+00:00",
+    "scenarios": [
+      "directory-only",
+      "fairness",
+      "fifteen",
+      "last-four",
+      "nine"
+    ],
+    "lastFourTrace": [
+      {
+        "requestAlias": "request-01",
+        "status": 200,
+        "replayed": false,
+        "originalRequestAlias": "request-01"
+      },
+      {
+        "requestAlias": "request-02",
+        "status": 409
+      },
+      {
+        "requestAlias": "request-03",
+        "status": 200,
+        "replayed": true,
+        "originalRequestAlias": "request-01"
+      }
+    ]
+  }
+}

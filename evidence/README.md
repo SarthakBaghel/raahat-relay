@@ -38,3 +38,8 @@ Expected results include a successful POST preflight, a denied foreign invitatio
 
 - [Allocation methods, results and reproduction](phase4-allocation.md)
 - [Measured local results and redacted AWS verification](phase4-allocation-results.json)
+
+## Phase 5 requests, offers and expiry
+
+- [Deadline rules and reproduction](phase5-deadlines.md)
+- [Local boundary and live AWS results](phase5-deadline-results.json)
