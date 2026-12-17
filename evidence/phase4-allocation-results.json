@@ -1,0 +1,157 @@
+{
+  "sourceRevision": "a891e10c3881807f37d2b03b788b92858ba41626",
+  "local": {
+    "environment": "local controlled clock",
+    "fixtureVersion": "phase4-fixtures-v1",
+    "fixtureClock": "2026-12-17T14:30:00+00:00",
+    "unitTestsPassed": 33,
+    "independentEnumerationCases": 20,
+    "methods": [
+      "nearestFirst",
+      "bestFit",
+      "raahat"
+    ],
+    "cases": {
+      "nine": {
+        "batch": [
+          5,
+          9,
+          9
+        ],
+        "twoWaves": [
+          5,
+          9,
+          5
+        ]
+      },
+      "fifteen": {
+        "batch": [
+          12,
+          12,
+          15
+        ],
+        "twoWaves": [
+          12,
+          12,
+          12
+        ]
+      }
+    }
+  },
+  "aws": {
+    "checkedAtUtc": "2026-12-17T17:46:24.453614+00:00",
+    "environment": "deployed AWS API",
+    "region": "ap-south-1",
+    "deploymentRevision": "dd70be1a4dfe",
+    "fixtureVersion": "phase4-fixtures-v1",
+    "methods": [
+      "nearestFirst",
+      "bestFit",
+      "raahat"
+    ],
+    "scenarios": {
+      "nine": {
+        "peopleProposed": [
+          5,
+          9,
+          9
+        ],
+        "previewIsReadOnly": true
+      },
+      "fifteen": {
+        "peopleProposed": [
+          12,
+          12,
+          15
+        ],
+        "previewIsReadOnly": true,
+        "approval": {
+          "heldPeople": 15,
+          "heldGroups": 4,
+          "events": 1,
+          "version": 1
+        }
+      },
+      "fairness": {
+        "peopleProposed": [
+          4,
+          4,
+          4
+        ],
+        "previewIsReadOnly": true,
+        "waiting": {
+          "groupId": "F4",
+          "size": 4,
+          "originalRequestedAt": "2026-12-17T17:25:46.433691+00:00",
+          "waitSeconds": 1212,
+          "olderWaitAlert": true,
+          "reason": "ELIGIBLE_WAITING_IN_PLAN",
+          "eligibleShelterIds": [
+            "A"
+          ],
+          "nextStep": "REVIEW_PENDING_FAMILY",
+          "verifiedTradeOff": {
+            "objective": "WHOLE_GROUP_COUNT",
+            "shelterId": "A",
+            "newerGroupIds": [
+              "P2a",
+              "P2b"
+            ],
+            "peopleInEitherOption": 4
+          }
+        }
+      },
+      "last-four": {
+        "peopleProposed": [
+          4,
+          4,
+          4
+        ],
+        "previewIsReadOnly": true,
+        "heldPeople": 4,
+        "heldGroups": 1,
+        "approvalEvents": 1,
+        "boardVersion": 1,
+        "usableAtA": 0,
+        "pending": "G4",
+        "pinnedArrival": "P2",
+        "trace": [
+          {
+            "requestAlias": "request-01",
+            "status": 200,
+            "replayed": false,
+            "originalRequestAlias": "request-01"
+          },
+          {
+            "requestAlias": "request-02",
+            "status": 409
+          },
+          {
+            "requestAlias": "request-03",
+            "status": 200,
+            "replayed": true,
+            "originalRequestAlias": "request-01"
+          }
+        ]
+      },
+      "directory-only": {
+        "peopleProposed": [
+          0,
+          0,
+          0
+        ],
+        "previewIsReadOnly": true,
+        "emptyApproval": 409
+      }
+    }
+  },
+  "phase2Compatibility": {
+    "checkedAtUtc": "2026-12-17T17:46:57.658140+00:00",
+    "status": "passed",
+    "boardVersion": 1,
+    "heldGroups": 1,
+    "approvalEvents": 1,
+    "staleApprovalHttp": 409,
+    "replayHttp": 200
+  }
+}

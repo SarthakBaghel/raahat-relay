@@ -36,3 +36,7 @@ The test covers both batch previews, a fairness warning, an empty plan from a di
 Batch counts are proposed placements. In the two-wave cases, the counts include each policy's earlier fixed commitment and its second-wave proposal. The results use synthetic requests. The best-fit win illustrates the effect of a binding earlier decision when future requests are unknown.
 
 The 20-minute fairness fixture identifies the older family left waiting while two newer pairs fit the same four places. The warning explains this trade-off because that exact swap is feasible in the fixture. These outcomes do not measure confirmed arrivals.
+
+## Recorded results
+
+All 33 local tests passed, including 20 independent exhaustive comparisons. In AWS, both batch previews agreed with the local fixtures and left the board untouched. The 15-person approval reserved all four families in one transaction and one event. In the last-place test, the second coordinator received HTTP 409, G4 remained pending, P2 stayed arrived, and the exact retry recovered the first receipt with the board still at version 1. The directory-only preview stayed empty and its approval was rejected. The Phase 2 smoke test also passed on this deployment. [Recorded results and redacted CloudWatch correlation](phase4-allocation-results.json)

@@ -33,3 +33,8 @@ Expected results include a successful POST preflight, a denied foreign invitatio
 ## Phase 3 source validation
 
 - [Shelter snapshot provenance and reproduction](shelter-snapshot.md)
+
+## Phase 4 planner verification
+
+- [Allocation methods, results and reproduction](phase4-allocation.md)
+- [Measured local results and redacted AWS verification](phase4-allocation-results.json)
