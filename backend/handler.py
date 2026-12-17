@@ -13,7 +13,7 @@ logger.setLevel(logging.INFO)
 BOARD_PATH = re.compile(r"/v1/runs/([A-Za-z0-9_-]{1,64})/board")
 GRANT_HEADER = re.compile(r"Bearer ([A-Za-z0-9_-]{32,128})", re.IGNORECASE)
 
-GROUP_FIELDS = ("size", "requirement", "landmarkId", "createdAt", "status")
+GROUP_FIELDS = ("requirement", "landmarkId", "createdAt", "status")
 SHELTER_FIELDS = ("category", "landmarkId", "offerStatus", "confirmedAt", "validUntil")
 REFERRAL_FIELDS = ("referralId", "shelterId", "holdUntil")
 
@@ -69,7 +69,7 @@ def visible_board(board, grant):
 
     visible_groups = {}
     for group_id, group in groups.items():
-        visible_groups[group_id] = pick(group, GROUP_FIELDS)
+        visible_groups[group_id] = {"size": int(group["size"]), **pick(group, GROUP_FIELDS)}
         if group.get("referral") and (
             role != "VOLUNTEER" or group["status"] in {"ACCEPTED", "IN_TRANSIT", "ARRIVED"}
         ):

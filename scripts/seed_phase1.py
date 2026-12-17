@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import secrets
 import subprocess
+from tempfile import TemporaryDirectory
 from urllib.parse import urlencode
 
 
@@ -74,12 +75,14 @@ def main():
     _, secondary, secondary_tokens, _ = make_run()
     records = primary + secondary
     items = [{"PutRequest": {"Item": dynamodb_value(record)["M"]}} for record in records]
-    response = subprocess.run(
-        ["aws", "dynamodb", "batch-write-item", "--profile", args.profile, "--region", args.region,
-         "--no-cli-pager", "--cli-input-json", "file:///dev/stdin", "--output", "json"],
-        input=json.dumps({"RequestItems": {args.table: items}}),
-        capture_output=True, text=True, check=False,
-    )
+    with TemporaryDirectory(prefix="raahat-seed-") as directory:
+        payload = Path(directory) / "items.json"
+        payload.write_text(json.dumps({"RequestItems": {args.table: items}}), encoding="utf-8")
+        response = subprocess.run(
+            ["aws", "dynamodb", "batch-write-item", "--profile", args.profile, "--region", args.region,
+             "--no-cli-pager", "--cli-input-json", payload.as_uri(), "--output", "json"],
+            capture_output=True, text=True, check=False,
+        )
     if response.returncode:
         raise SystemExit(response.stderr.strip() or "DynamoDB rejected the fixture.")
     if json.loads(response.stdout).get("UnprocessedItems"):

@@ -1,6 +1,7 @@
 import hashlib
 import json
 import unittest
+from decimal import Decimal
 from datetime import datetime, timezone
 
 from backend.handler import handle
@@ -16,10 +17,10 @@ class PhaseOneTests(unittest.TestCase):
             "expiresAt": self.expires,
         }
         self.board = {
-            "expiresAt": self.expires, "version": 0, "mode": "TRIAL",
+            "expiresAt": self.expires, "version": Decimal(0), "mode": "TRIAL",
             "groups": {
-                "F4": {"creatorId": "v1", "status": "OPEN", "size": 4},
-                "F2": {"creatorId": "v2", "status": "OPEN", "size": 2},
+                "F4": {"creatorId": "v1", "status": "OPEN", "size": Decimal(4)},
+                "F2": {"creatorId": "v2", "status": "OPEN", "size": Decimal(2)},
             },
             "shelters": {"A": {"offerStatus": "NONE", "offeredTotal": None}},
         }

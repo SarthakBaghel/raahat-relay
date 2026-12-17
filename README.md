@@ -20,6 +20,6 @@ Supply the backend origin as `VITE_API_URL` for a deployed build. The Amplify an
 
 ## Testing a deployed stack
 
-Run `python3.13 scripts/seed_phase1.py --help` for fixture options. The seeder creates two isolated runs for role and cross-run checks. Save the generated file outside the repository. The file contains temporary invitation links. Use `python3.13 scripts/phase1_smoke.py --help` to exercise health, CORS, scope isolation and repeat board reads. Match its request IDs to the Lambda log group. Review the phone layout with a private volunteer invite.
+Run `python3.13 scripts/seed_phase1.py --help` for fixture options. The seeder creates two isolated runs for role and cross-run checks. Save the generated file outside the repository. The file contains temporary invitation links. Use `python3.13 scripts/phase1_smoke.py --help` to exercise health, CORS, scope isolation and repeat board reads. Match its request IDs to the Lambda log group. Review the phone layout with a private volunteer invite. If a macOS Python installation lacks a default CA bundle, run the smoke checks with `SSL_CERT_FILE=/etc/ssl/cert.pem`.
 
 The current entry contains no real placement data. No application endpoint can write or reserve capacity in Phase 1.

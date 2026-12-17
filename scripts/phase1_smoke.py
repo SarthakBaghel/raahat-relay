@@ -2,7 +2,7 @@
 import argparse
 import json
 from pathlib import Path
-from urllib.error import HTTPError
+from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 
@@ -29,6 +29,8 @@ def main():
             response = urlopen(request, timeout=10)
         except HTTPError as error:
             response = error
+        except URLError as error:
+            raise SystemExit(f"{label}: transport error: {error.reason}") from None
         with response:
             data = response.read()
             if response.status != expected:
