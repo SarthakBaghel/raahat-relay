@@ -79,7 +79,7 @@ class PhaseOneTests(unittest.TestCase):
         self.board["expiresAt"] = self.now.isoformat()
         self.assertEqual(self.request(token=self.token)[0], 404)
 
-    def test_write_route_is_absent(self):
+    def test_board_remains_read_only(self):
         self.assertEqual(self.request(token=self.token, method="POST")[0], 404)
 
 

@@ -14,8 +14,8 @@ Resources:
     Properties:
       CorsConfiguration:
         AllowOrigins: !Ref AllowedOrigins
-        AllowMethods: [GET, OPTIONS]
-        AllowHeaders: [Authorization, Content-Type]
+        AllowMethods: [GET, POST, OPTIONS]
+        AllowHeaders: [Authorization, Content-Type, Idempotency-Key]
         ExposeHeaders: [X-Request-Id]
         MaxAge: 300
       DefaultRouteSettings:
@@ -76,6 +76,12 @@ Resources:
             - Effect: Allow
               Action: dynamodb:GetItem
               Resource: !GetAtt RelayTable.Arn
+            - Effect: Allow
+              Action: [dynamodb:PutItem, dynamodb:ConditionCheckItem]
+              Resource: !GetAtt RelayTable.Arn
+              Condition:
+                StringEquals:
+                  dynamodb:EnclosingOperation: TransactWriteItems
       Events:
         Health:
           Type: HttpApi
@@ -89,6 +95,18 @@ Resources:
             ApiId: !Ref RelayApi
             Path: /v1/runs/{runId}/board
             Method: GET
+        Preview:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref RelayApi
+            Path: /v1/runs/{runId}/plan
+            Method: GET
+        Approve:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref RelayApi
+            Path: /v1/runs/{runId}/plans/approve
+            Method: POST
 Outputs:
   ApiUrl:
     Value: !Sub https://${RelayApi}.execute-api.${AWS::Region}.${AWS::URLSuffix}

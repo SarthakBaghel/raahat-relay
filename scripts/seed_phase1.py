@@ -14,12 +14,18 @@ from urllib.parse import urlencode
 FIXTURE = Path(__file__).resolve().parents[1] / "fixtures" / "phase1.json"
 
 
-def make_run():
+def make_run(phase2=False):
     now = datetime.now(timezone.utc)
     end = now + timedelta(hours=4)
     run_id = f"trial-{secrets.token_hex(6)}"
     board = json.loads(FIXTURE.read_text(encoding="utf-8"))
     board["groups"]["F4"]["createdAt"] = now.isoformat()
+    if phase2:
+        board["scenarioId"] = "phase2-last-four"
+        board["shelters"]["A"].update(
+            offerId=f"offer-{secrets.token_hex(6)}", offeredTotal=4, offerStatus="ACTIVE",
+            confirmedAt=now.isoformat(), validUntil=(now + timedelta(minutes=15)).isoformat(),
+        )
     board.update(
         PK=f"RUN#{run_id}", SK="STATE", updatedAt=now.isoformat(),
         expiresAt=end.isoformat(), purgeAt=int((end + timedelta(days=1)).timestamp()),
@@ -60,6 +66,7 @@ def dynamodb_value(value):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--phase2", action="store_true", help="Seed a fresh 15-minute offer for the Phase 2 smoke test.")
     parser.add_argument("--table", required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--web-url", required=True)
@@ -71,7 +78,7 @@ def main():
     if args.output.resolve().is_relative_to(FIXTURE.parent.parent):
         parser.error("Keep the invitation file outside the repository.")
 
-    run_id, primary, invitations, expires_at = make_run()
+    run_id, primary, invitations, expires_at = make_run(args.phase2)
     _, secondary, secondary_tokens, _ = make_run()
     records = primary + secondary
     items = [{"PutRequest": {"Item": dynamodb_value(record)["M"]}} for record in records]
@@ -95,6 +102,7 @@ def main():
         "run": run_id, "expiresAt": expires_at, "links": links,
         "volunteerToken": invitations["volunteer-a"],
         "coordinatorToken": invitations["coordinator-a"],
+        "secondCoordinatorToken": invitations["coordinator-b"],
         "foreignToken": secondary_tokens["volunteer-a"],
     }
     with os.fdopen(os.open(args.output, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600), "w") as destination:

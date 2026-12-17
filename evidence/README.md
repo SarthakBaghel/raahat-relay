@@ -1,0 +1,26 @@
+# Phase 2 evidence
+
+The test uses a synthetic family of four and a staged four-place offer. Two coordinators preview the same version. One approval writes a hold and receipt together. The stale approval receives a conflict. Repeating the winning command returns its receipt. A changed request under that key fails. The test uses ordered requests.
+
+## Reproduce
+
+Run unit tests with `python3.13 -B -m unittest discover -s tests -v`. To reproduce the deployed check, use a deployed stack in your AWS account, working AWS CLI credentials and an Amplify origin configured in `AllowedOrigins`. Read the API URL, table name and log group from the SAM stack outputs. Use the build revision configured at deploy time.
+
+```sh
+raahat_test_dir="$(mktemp -d)"
+python3.13 scripts/seed_phase1.py --phase2 \
+  --table "$raahat_table" --web-url "$raahat_origin" \
+  --profile "$raahat_profile" --region "$raahat_region" \
+  --output "$raahat_test_dir/invites.local.json"
+
+SSL_CERT_FILE=/etc/ssl/cert.pem python3.13 scripts/phase2_smoke.py \
+  --api "$raahat_api" --origin "$raahat_origin" --table "$raahat_table" \
+  --log-group "$raahat_log_group" --revision "$raahat_revision" \
+  --profile "$raahat_profile" --region "$raahat_region" \
+  --invites "$raahat_test_dir/invites.local.json" \
+  --output "$raahat_test_dir/phase2-result.json"
+```
+
+Run the smoke check soon after seeding. The offer lasts 15 minutes. Use a new temporary directory and fixture for another attempt. Keep the invitation file private. On a system with a working Python trust store, omit the `SSL_CERT_FILE` override. Stack deployment and the smoke run use AWS resources and may consume credits.
+
+Expected results include a successful POST preflight, a denied foreign invitation, four places committed once, zero places available and one version increment. Strongly consistent DynamoDB reads verify one event and an unchanged state after retry. An HTTP request alias links the winning approval and its replay to CloudWatch and the durable event. When finished with a reproduction stack, revoke trial grants and clean up resources you provisioned.
