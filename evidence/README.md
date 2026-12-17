@@ -43,3 +43,8 @@ Expected results include a successful POST preflight, a denied foreign invitatio
 
 - [Deadline rules and reproduction](phase5-deadlines.md)
 - [Local boundary and live AWS results](phase5-deadline-results.json)
+
+## Phase 6 referral handoff
+
+- [Handoff and deadline test reproduction](phase6-handoff.md)
+- [Deployed handoff, redacted trace and deadline results](phase6-handoff-results.json)

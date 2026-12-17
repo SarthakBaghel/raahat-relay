@@ -24,3 +24,9 @@ python3.13 -B -m scripts.phase6_aws_smoke \
 ```
 
 The live test creates a complete synthetic referral through the API and verifies the ordered ledger and request trace. It also tests both withdrawal orders, the two walk-in branches, a fresh replacement referral, a targeted refusal, repeated declines, and cancellation. Eight separate seeded fixtures compare actual server times before and after the offer and hold boundaries. The precise equality checks run locally through the same route handlers. The deployed test uses wall-clock time and verifies that every late write records expiry cleanup alone.
+
+## Recorded verification
+
+The deployed journey recorded one four-person arrival in six ordered events. Usable capacity stayed at zero from hold through arrival. An identical arrival retry recovered the original receipt. Early departure, premature and duplicate arrival, stale referral IDs and another site's caretaker were rejected. History pagination and role denials passed.
+
+All four pre-deadline cases succeeded on AWS. All four post-deadline cases returned HTTP 409 with the applicable hold or offer reason. The 12 local route boundary checks included exact equality. The live tests also covered independent family decisions, refusal, cancellation, withdrawal and reduction, a replacement with fresh acceptance and continued review for a travelling family. A decline at a second site preserved the first site's exclusion. All 52 local tests passed, and the Phase 4 and Phase 5 deployed smoke suites passed on the final revision. [Recorded results](phase6-handoff-results.json)
