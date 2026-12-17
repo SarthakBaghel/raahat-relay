@@ -3,6 +3,7 @@ from datetime import datetime, timedelta, timezone
 from decimal import Decimal
 from hashlib import sha256
 import json
+from pathlib import Path
 import unittest
 
 from backend.handler import handle
@@ -117,6 +118,18 @@ class PhaseTwoTests(unittest.TestCase):
         self.assertEqual(board["shelters"]["A"]["usablePlaces"], 0)
         self.assertEqual(board["version"], 1)
         self.assertEqual(sum(sk.startswith("EVT#") for _, sk in self.items), 1)
+
+    def test_directory_snapshot_without_offer_cannot_create_hold(self):
+        fixture = Path(__file__).resolve().parents[1] / "fixtures" / "directory_only.json"
+        self.items[self.board_key].update(json.loads(fixture.read_text()))
+        before = deepcopy(self.items)
+        status, plan = self.request()
+        self.assertEqual(status, 200)
+        self.assertEqual(plan["assignments"], [])
+        result = self.approval({"expectedVersion": plan["version"], "fingerprint": plan["fingerprint"]})
+        self.assertEqual(result[0], 409)
+        self.assertEqual(result[1]["code"], "PLAN_CHANGED")
+        self.assertEqual(self.items, before)
 
     def test_deadline_guard_at_exact_offer_expiry(self):
         command = self.command()

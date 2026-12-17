@@ -29,3 +29,7 @@ Expected results include a successful POST preflight, a denied foreign invitatio
 
 - [AWS results with tested Git and deployment revisions](concurrency-results.json)
 - [CloudWatch and DynamoDB receipt correlation](aws-trace.md)
+
+## Phase 3 source validation
+
+- [Shelter snapshot provenance and reproduction](shelter-snapshot.md)

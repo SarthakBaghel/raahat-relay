@@ -1,0 +1,29 @@
+{
+  "mode": "TRIAL",
+  "scenarioId": "synthetic-directory-without-offer",
+  "version": 0,
+  "shelters": {
+    "directory-example": {
+      "category": "FAMILY",
+      "landmarkId": "synthetic-directory-landmark",
+      "offerStatus": "NONE",
+      "offeredTotal": null,
+      "directoryContext": {
+        "listedCapacity": 50,
+        "revisedCapacity": 20,
+        "observation": {"date": "2026-12-16", "shift": "NIGHT", "occupancy": 26},
+        "currentAvailability": "UNKNOWN"
+      }
+    }
+  },
+  "groups": {
+    "F4": {
+      "creatorId": "volunteer-a",
+      "size": 4,
+      "requirement": "FAMILY",
+      "landmarkId": "synthetic-request-landmark",
+      "status": "OPEN",
+      "declinedOfferIds": []
+    }
+  }
+}
