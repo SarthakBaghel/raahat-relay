@@ -48,3 +48,9 @@ Write to `POST /v1/runs/{runId}/groups/{groupId}/actions` with `expectedVersion`
 For `refuse_arrival`, include `reason` with value `UNABLE_TO_ADMIT`, `AT_CAPACITY`, `SITE_UNSAFE` or `OTHER`. To withdraw an offer, use the existing caretaker offer route with `action: "withdraw"`, `offerId`, `expectedVersion` and a `reason` of `SITE_CLOSED`, `SITE_UNSAFE`, `UNABLE_TO_ADMIT` or `OTHER`. A reduction uses the existing replacement-offer body.
 
 Coordinator-only `GET /v1/runs/{runId}/events` accepts `limit` (1–50), `afterVersion` and optional `throughVersion`. Use the returned `nextAfterVersion` and `throughVersion` for a stable follow-up page. See [Phase 6 verification](evidence/phase6-handoff.md).
+
+## Browser trial
+
+Build the React app with `VITE_API_URL` pointing to the stack's API URL. The coordinator compares allocations, reviews dated shelter information and approves the current Raahat preview. The volunteer sees the next safe action for their case. The caretaker manages their own offers and responds to each referral separately.
+
+The public shell opens with a private role invitation. After loading it, the app removes the fragment and polls the API while visible. If a write has an unknown outcome, the app retains the exact command for retry and refreshes the authoritative board after a receipt. The directory source remains version-pinned and read-only. See [Phase 7 browser verification](evidence/phase7-views.md).

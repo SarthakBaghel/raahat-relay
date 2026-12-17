@@ -8,6 +8,16 @@ Parameters:
   BuildRevision:
     Type: String
     Default: local
+  DirectorySnapshotKey:
+    Type: String
+    Default: ''
+  DirectorySnapshotVersion:
+    Type: String
+    Default: ''
+Conditions:
+  HasDirectorySnapshot: !And
+    - !Not [!Equals [!Ref DirectorySnapshotKey, '']]
+    - !Not [!Equals [!Ref DirectorySnapshotVersion, '']]
 Resources:
   RelayApi:
     Type: AWS::Serverless::HttpApi
@@ -71,7 +81,17 @@ Resources:
         Variables:
           RELAY_TABLE: !Ref RelayTable
           BUILD_REVISION: !Ref BuildRevision
+          DIRECTORY_BUCKET: !Ref Snapshots
+          DIRECTORY_KEY: !Ref DirectorySnapshotKey
+          DIRECTORY_VERSION: !Ref DirectorySnapshotVersion
       Policies:
+        - !If
+          - HasDirectorySnapshot
+          - Statement:
+              - Effect: Allow
+                Action: s3:GetObjectVersion
+                Resource: !Sub arn:${AWS::Partition}:s3:::${Snapshots}/${DirectorySnapshotKey}
+          - !Ref AWS::NoValue
         - Statement:
             - Effect: Allow
               Action: [dynamodb:GetItem, dynamodb:Query]

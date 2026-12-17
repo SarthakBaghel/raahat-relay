@@ -11,13 +11,14 @@ import os
 import re
 
 if __package__:
-    from . import commands, deadlines, handoff, history, reservation, store
+    from . import commands, deadlines, handoff, history, reservation, source_data, store
 else:
     import commands
     import deadlines
     import handoff
     import history
     import reservation
+    import source_data
     import store
 
 
@@ -95,6 +96,9 @@ def visible_board(board, grant, now):
             role != "VOLUNTEER" or group["status"] in {"ACCEPTED", "IN_TRANSIT", "ARRIVED"}
         ):
             visible_groups[group_id]["referral"] = pick(group["referral"], REFERRAL_FIELDS)
+            if role == "VOLUNTEER" and group["status"] == "IN_TRANSIT":
+                site = board["shelters"].get(group["referral"]["shelterId"], {})
+                visible_groups[group_id]["travelLandmark"] = site.get("landmarkId")
     if role == "CARETAKER":
         visible_due = [
             group_id for group_id in due if raw_board["groups"][group_id]["referral"]["shelterId"] in shelter_ids
@@ -106,13 +110,18 @@ def visible_board(board, grant, now):
         "mode": board["mode"],
         "role": role,
         "groups": visible_groups,
+        "requestLandmarks": sorted(
+            set(board.get("landmarkPoints", {})) | {
+                group["landmarkId"] for group in groups.values() if group.get("landmarkId")
+            }
+        ) if role != "CARETAKER" else [],
         "permittedActions": {
             group_id: handoff.permitted_actions(board, grant, group, now)
             for group_id, group in groups.items()
         },
         "shelters": {
             shelter_id: {
-                **pick(shelter, SHELTER_FIELDS),
+                **pick(shelter, SHELTER_FIELDS if role != "VOLUNTEER" else ("category", "validUntil")),
                 **({
                     **handoff.capacity_detail(board, shelter_id, now),
                     "freshness": deadlines.deadline_label(shelter, now), "offerId": shelter.get("offerId"),
@@ -187,7 +196,7 @@ def json_number(value):
     raise TypeError(f"Unexpected JSON value type {type(value).__name__}")
 
 
-def handle(event, get_item, now, commit=None, clock=None, event_reader=None):
+def handle(event, get_item, now, commit=None, clock=None, event_reader=None, source_reader=None):
     clock = clock or (lambda: now)
     request_context = event.get("requestContext") or {}
     request_id = request_context.get("requestId", "local")
@@ -297,6 +306,8 @@ def handle(event, get_item, now, commit=None, clock=None, event_reader=None):
         payload = history.event_page(event_reader(run_id), *page)
     else:
         payload = visible_board(board, grant, now)
+        if role == "COORDINATOR" and source_reader:
+            payload["directory"] = source_reader()
     payload.update(runId=run_id, serverTime=now.isoformat(), requestId=request_id)
     return respond(200, payload)
 
@@ -317,7 +328,8 @@ def lambda_handler(event, context):
         return datetime.now(timezone.utc)
 
     return handle(event, get_item, clock(), commit=commit, clock=clock,
-                  event_reader=lambda run_id: history.query_events(relay_table(), run_id))
+                  event_reader=lambda run_id: history.query_events(relay_table(), run_id),
+                  source_reader=source_data.directory_context)
 
 
 @lru_cache
