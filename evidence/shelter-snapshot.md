@@ -28,9 +28,9 @@ python3.13 -B -m unittest discover -s tests -v
 
 ## S3 verification
 
-Pending a fresh AWS session. The exit test requires a private versioned upload, retrieval by the returned version ID, and matching bytes and SHA-256.
+The private bucket in Mumbai stored six rows at `directory/dusib-jama-masjid-2026-12-16-765c0e925ee2.json`. The verification retrieved the exact version returned by S3. The downloaded bytes, SHA-256 and object version matched. S3 reported AES-256 server-side encryption. All four bucket public-access blocks were enabled and an unsigned request was denied. The local descriptor retains the version ID for later phases. [Redacted AWS verification](shelter-snapshot-s3.json)
 
-With AWS CLI access restored, run the versioned upload and read-back check. It will verify the existing private bucket and conditionally create the content-specific object. It will also retry verification against that version if the object was already uploaded.
+The verification command checks the bucket and conditionally creates the object. If the key already exists, it verifies that object's version and compares the bytes.
 
 ```sh
 zsh scripts/verify_shelter_snapshot_s3.sh "$raahat_snapshot" "$(mktemp -d)"

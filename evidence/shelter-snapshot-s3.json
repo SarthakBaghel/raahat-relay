@@ -1,0 +1,14 @@
+{
+  "key": "directory/dusib-jama-masjid-2026-12-16-765c0e925ee2.json",
+  "sha256": "b4604f3f8be8e67991ee8d341ff2830267be861fae84781881274e124038e07b",
+  "region": "ap-south-1",
+  "readBackMatched": true,
+  "publicAccessBlocked": true,
+  "anonymousReadDenied": true,
+  "serverSideEncryption": "AES256",
+  "checkedAtUtc": "2026-12-17T17:34:26Z",
+  "snapshotId": "dusib-jama-masjid-2026-12-16-765c0e925ee2",
+  "sourceRevision": "c6f26336b12b2b14960f6ad5a703033b8a12c1b4",
+  "siteCount": 6,
+  "localTestsPassed": 22
+}
