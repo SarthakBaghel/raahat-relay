@@ -35,3 +35,16 @@ Run `python3.13 -B -m scripts.phase4_cases` for both batch examples and both sta
 Volunteers and coordinators can create a request using `POST /v1/runs/{runId}/groups`. Send `expectedVersion`, `size`, `requirement` and a landmark ID listed in that run. The assigned caretaker can call `PUT /v1/runs/{runId}/shelters/{shelterId}/offer` with `expectedVersion`, `offeredTotal`, `category` and the current `offerId` when replacing a prior offer. The total includes existing commitments.
 
 The coordinator can use `POST /v1/runs/{runId}/reconcile` with `expectedVersion` to record due releases. All three routes accept the same idempotency header as approval. If a command reports `BOARD_RECONCILED`, refresh before forming a new command. See [Phase 5 verification](evidence/phase5-deadlines.md).
+
+## Referral handoff and history
+
+Write to `POST /v1/runs/{runId}/groups/{groupId}/actions` with `expectedVersion`, `action` and the current `referralId`. When cancelling an open group with no referral, omit `referralId`. Use the same idempotency header as approval.
+
+| Action value | Who can use it |
+| --- | --- |
+| `accept`, `decline`, `arrive`, `refuse_arrival` | The assigned caretaker |
+| `depart`, `cancel` | The volunteer who opened the request or a coordinator |
+
+For `refuse_arrival`, include `reason` with value `UNABLE_TO_ADMIT`, `AT_CAPACITY`, `SITE_UNSAFE` or `OTHER`. To withdraw an offer, use the existing caretaker offer route with `action: "withdraw"`, `offerId`, `expectedVersion` and a `reason` of `SITE_CLOSED`, `SITE_UNSAFE`, `UNABLE_TO_ADMIT` or `OTHER`. A reduction uses the existing replacement-offer body.
+
+Coordinator-only `GET /v1/runs/{runId}/events` accepts `limit` (1–50), `afterVersion` and optional `throughVersion`. Use the returned `nextAfterVersion` and `throughVersion` for a stable follow-up page. See [Phase 6 verification](evidence/phase6-handoff.md).

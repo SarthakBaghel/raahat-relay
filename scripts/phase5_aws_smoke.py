@@ -57,9 +57,12 @@ class PhaseFiveSmoke(Smoke):
     def seed_named(self, *names):
         now = datetime.now(timezone.utc)
         expiry = now + timedelta(seconds=22)
+        return self.seed_boards({name: synthetic_board(name, now, expiry) for name in names}, now)
+
+    def seed_boards(self, boards, now):
         runs, records = {}, []
-        for name in names:
-            run, items, grants, end = make_run(initial_board=synthetic_board(name, now, expiry), now=now)
+        for name, board in boards.items():
+            run, items, grants, end = make_run(initial_board=board, now=now)
             runs[name] = (run, grants)
             for site_id in ("A", "B"):
                 key = f"caretaker-{site_id.lower()}"
@@ -71,25 +74,26 @@ class PhaseFiveSmoke(Smoke):
                     "expiresAt": end, "revoked": False, "purgeAt": items[0]["purgeAt"],
                 })
             records.extend({"PutRequest": {"Item": dynamodb_value(item)["M"]}} for item in items)
-        with TemporaryDirectory(prefix="raahat-phase5-") as directory:
-            payload = Path(directory) / "items.json"
-            payload.write_text(json.dumps({"RequestItems": {self.args.table: records}}))
-            seeded = self.aws("dynamodb", "batch-write-item", "--cli-input-json", payload.as_uri())
-        require(not seeded.get("UnprocessedItems"), "Some synthetic rows could not be seeded")
+        with TemporaryDirectory(prefix="raahat-synthetic-") as directory:
+            for start in range(0, len(records), 25):
+                payload = Path(directory) / "items.json"
+                payload.write_text(json.dumps({"RequestItems": {self.args.table: records[start:start + 25]}}))
+                seeded = self.aws("dynamodb", "batch-write-item", "--cli-input-json", payload.as_uri())
+                require(not seeded.get("UnprocessedItems"), "Some synthetic rows could not be seeded")
         return runs
 
-    def preflight(self, path):
+    def preflight(self, path, method="PUT"):
         request = Request(self.args.api.rstrip("/") + path, method="OPTIONS", headers={
-            "Origin": self.args.origin, "Access-Control-Request-Method": "PUT",
+            "Origin": self.args.origin, "Access-Control-Request-Method": method,
             "Access-Control-Request-Headers": "authorization,content-type,idempotency-key",
         })
         with urlopen(request, timeout=12) as response:
             headers = response.headers
             require(response.status == 204 and headers.get("Access-Control-Allow-Origin") == self.args.origin,
-                    "Unexpected PUT preflight status or origin")
+                    "Unexpected preflight status or origin")
             allowed = {value.strip().lower() for value in headers.get("Access-Control-Allow-Headers", "").split(",")}
-            require("PUT" in headers.get("Access-Control-Allow-Methods", "") and
-                    {"authorization", "content-type", "idempotency-key"} <= allowed, "PUT or required headers missing")
+            require(method in headers.get("Access-Control-Allow-Methods", "") and
+                    {"authorization", "content-type", "idempotency-key"} <= allowed, "Method or required headers missing")
             return response.status
 
 

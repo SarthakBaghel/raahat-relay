@@ -74,7 +74,7 @@ Resources:
       Policies:
         - Statement:
             - Effect: Allow
-              Action: dynamodb:GetItem
+              Action: [dynamodb:GetItem, dynamodb:Query]
               Resource: !GetAtt RelayTable.Arn
             - Effect: Allow
               Action: [dynamodb:PutItem, dynamodb:ConditionCheckItem]
@@ -125,6 +125,18 @@ Resources:
             ApiId: !Ref RelayApi
             Path: /v1/runs/{runId}/reconcile
             Method: POST
+        ReferralAction:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref RelayApi
+            Path: /v1/runs/{runId}/groups/{groupId}/actions
+            Method: POST
+        History:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref RelayApi
+            Path: /v1/runs/{runId}/events
+            Method: GET
 Outputs:
   ApiUrl:
     Value: !Sub https://${RelayApi}.execute-api.${AWS::Region}.${AWS::URLSuffix}

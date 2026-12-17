@@ -10,7 +10,7 @@ from backend.handler import handle
 from backend.reservation import TransactionConflict
 
 
-class PhaseFiveTests(unittest.TestCase):
+class PhaseFiveHarness:
     def setUp(self):
         self.now = datetime(2026, 12, 18, 3, 0, tzinfo=timezone.utc)
         self.tokens = dict(zip(("coordinator", "volunteer", "caretaker-a", "caretaker-b", "foreign"), "abcde"))
@@ -55,14 +55,15 @@ class PhaseFiveTests(unittest.TestCase):
         self.items[self.board_key] = state
         self.items[receipt] = event
 
-    def call(self, route, actor="coordinator", method="GET", body=None, key=None):
+    def call(self, route, actor="coordinator", method="GET", body=None, key=None, query=None):
         headers = {"authorization": "Bearer " + self.tokens[actor]} if actor else {}
         if body is not None:
             headers["idempotency-key"] = key or uuid4().hex
         response = handle({
             "rawPath": "/v1/runs/trial/" + route, "headers": headers, "body": json.dumps(body),
             "requestContext": {"http": {"method": method}, "requestId": uuid4().hex},
-        }, self.read, self.now, self.commit, lambda: self.now)
+            "queryStringParameters": query,
+        }, self.read, self.now, self.commit, lambda: self.now, lambda run: iter(reversed(self.events())))
         return response["statusCode"], json.loads(response["body"])
 
     def intake(self, version=0, actor="volunteer", key=None, **overrides):
@@ -91,6 +92,8 @@ class PhaseFiveTests(unittest.TestCase):
         self.assertEqual(status, 200)
         return group, site, plan, key, receipt
 
+
+class PhaseFiveTests(PhaseFiveHarness, unittest.TestCase):
     def test_group_and_offer_validate_scope_and_replay(self):
         key = uuid4().hex
         self.assertEqual(self.intake(actor="caretaker-a")[0], 403)
@@ -206,11 +209,9 @@ class PhaseFiveTests(unittest.TestCase):
         self.assertEqual(self.board["version"], 4)
         self.assertEqual([event["operation"] for event in self.events()].count("RECONCILE_EXPIRY"), 1)
 
-    def test_refresh_preserves_hold_and_arrival_and_rejects_undercut(self):
+    def test_refresh_preserves_hold_and_arrival(self):
         group, site, _, _, _ = self.hold()
         referral = deepcopy(self.board["groups"][group]["referral"])
-        status, too_small = self.offer(3, site["offerId"], offeredTotal=3)
-        self.assertEqual((status, too_small["code"]), (409, "COMMITMENTS_EXCEED_OFFER"))
         self.now += timedelta(minutes=1)
         self.assertEqual(self.offer(3, site["offerId"])[0], 200)
         self.assertEqual(self.board["groups"][group]["referral"], referral)

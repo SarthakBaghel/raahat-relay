@@ -83,7 +83,7 @@ class Smoke:
                 "Unexpected board version or approval-event count")
         return state, events
 
-    def trace(self, reply, expected_code, replayed=None):
+    def trace(self, reply, expected_code, replayed=None, operation="approve"):
         raw_id = reply["requestId"]
         for _ in range(16):
             events = self.aws("logs", "filter-log-events", "--log-group-name", self.args.log_group,
@@ -95,7 +95,7 @@ class Smoke:
                     continue
                 if message.get("requestId") != raw_id:
                     continue
-                require(message.get("status") == expected_code and message.get("operation") == "approve",
+                require(message.get("status") == expected_code and message.get("operation") == operation,
                         "Unexpected approval log")
                 summary = {"requestAlias": self.alias(raw_id), "status": expected_code}
                 if replayed is not None:

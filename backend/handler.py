@@ -11,10 +11,12 @@ import os
 import re
 
 if __package__:
-    from . import commands, deadlines, reservation, store
+    from . import commands, deadlines, handoff, history, reservation, store
 else:
     import commands
     import deadlines
+    import handoff
+    import history
     import reservation
     import store
 
@@ -23,22 +25,22 @@ logger = logging.getLogger(__name__)
 logger.setLevel(logging.INFO)
 
 IDENTIFIER = r"[A-Za-z0-9_-]{1,64}"
-RUN_PATH = re.compile(rf"/v1/runs/({IDENTIFIER})/(board|plan|plans/approve|groups|reconcile|shelters/({IDENTIFIER})/offer)")
+RUN_PATH = re.compile(rf"/v1/runs/({IDENTIFIER})/(board|plan|plans/approve|groups|reconcile|events|shelters/({IDENTIFIER})/offer|groups/({IDENTIFIER})/actions)")
 COMMAND_KEY = re.compile(r"[A-Za-z0-9_-]{16,128}")
 PREVIEW_FINGERPRINT = re.compile(r"[a-f0-9]{64}")
 ROUTES = {
     "board": ("GET", "board"), "plan": ("GET", "plan"), "plans/approve": ("POST", "approve"),
-    "groups": ("POST", "group"), "reconcile": ("POST", "reconcile"),
+    "groups": ("POST", "group"), "reconcile": ("POST", "reconcile"), "events": ("GET", "events"),
 }
 WRITE_FIELDS = {
     "approve": {"fingerprint"}, "group": {"size", "requirement", "landmarkId"},
-    "offer": {"offeredTotal", "category"}, "reconcile": set(),
+    "offer": {"offeredTotal", "category"}, "reconcile": set(), "action": {"action"},
 }
 GRANT_HEADER = re.compile(r"Bearer ([A-Za-z0-9_-]{32,128})", re.IGNORECASE)
 
 GROUP_FIELDS = ("requirement", "landmarkId", "createdAt", "status")
 SHELTER_FIELDS = ("category", "landmarkId", "offerStatus", "confirmedAt", "validUntil")
-REFERRAL_FIELDS = ("referralId", "shelterId", "holdUntil")
+REFERRAL_FIELDS = ("referralId", "shelterId", "holdUntil", "acceptedAt", "departedAt", "arrivedAt", "reason")
 
 
 @lru_cache
@@ -87,6 +89,8 @@ def visible_board(board, grant, now):
         visible_groups[group_id] = {"size": int(group["size"]), **pick(group, GROUP_FIELDS)}
         if group_id in due:
             visible_groups[group_id]["expiryCleanupPending"] = True
+        if group["status"] == "REVIEW" and group.get("referral"):
+            visible_groups[group_id]["reviewReason"] = group["referral"].get("reason")
         if group.get("referral") and (
             role != "VOLUNTEER" or group["status"] in {"ACCEPTED", "IN_TRANSIT", "ARRIVED"}
         ):
@@ -102,11 +106,15 @@ def visible_board(board, grant, now):
         "mode": board["mode"],
         "role": role,
         "groups": visible_groups,
+        "permittedActions": {
+            group_id: handoff.permitted_actions(board, grant, group, now)
+            for group_id, group in groups.items()
+        },
         "shelters": {
             shelter_id: {
                 **pick(shelter, SHELTER_FIELDS),
                 **({
-                    **reservation.shelter_capacity(board, shelter_id, now),
+                    **handoff.capacity_detail(board, shelter_id, now),
                     "freshness": deadlines.deadline_label(shelter, now), "offerId": shelter.get("offerId"),
                 } if role != "VOLUNTEER" else {}),
             }
@@ -124,7 +132,11 @@ def command_body(event, operation):
         raw = base64.b64decode(raw, validate=True)
     body = json.loads(raw)
     required = {"expectedVersion"} | WRITE_FIELDS[operation]
-    optional = {"offerId"} if operation == "offer" else set()
+    optional = {"offerId"} if operation == "offer" else {"referralId", "reason"} if operation == "action" else set()
+    withdrawing = operation == "offer" and isinstance(body, dict) and body.get("action") == "withdraw"
+    if withdrawing:
+        required = {"expectedVersion", "action", "offerId", "reason"}
+        optional = set()
     if not isinstance(body, dict) or not required <= body.keys() or not body.keys() <= required | optional:
         raise ValueError("Supply only the expected fields for this command.")
     if type(body["expectedVersion"]) is not int or body["expectedVersion"] < 0:
@@ -139,14 +151,33 @@ def command_body(event, operation):
         and isinstance(body["landmarkId"], str) and re.fullmatch(IDENTIFIER, body["landmarkId"])
     ):
         raise commands.Error(422, "INVALID_GROUP", "Choose a landmark identifier, category and group size from 1 to 10.")
-    if operation == "offer" and not (
-        type(body["offeredTotal"]) is int and 0 <= body["offeredTotal"] < 10**38
-        and body["category"] in ("FAMILY", "GENERAL")
-        and (body.get("offerId") is None or (
-            isinstance(body["offerId"], str) and re.fullmatch(IDENTIFIER, body["offerId"])
-        ))
-    ):
-        raise commands.Error(422, "INVALID_OFFER", "Supply a valid offer total, category and observed offer ID.")
+    if operation == "offer":
+        observed = body.get("offerId")
+        valid_id = isinstance(observed, str) and re.fullmatch(IDENTIFIER, observed)
+        if withdrawing:
+            if not valid_id or body["reason"] not in handoff.WITHDRAW_REASONS:
+                raise commands.Error(422, "INVALID_WITHDRAWAL", "Supply the current offer ID and a withdrawal reason.")
+        elif not (
+            type(body["offeredTotal"]) is int and 0 <= body["offeredTotal"] < 10**38
+            and body["category"] in ("FAMILY", "GENERAL") and (observed is None or valid_id)
+        ):
+            raise commands.Error(422, "INVALID_OFFER", "Supply a valid offer total, category and observed offer ID.")
+    if operation == "action":
+        action = body["action"]
+        if not isinstance(action, str) or action not in handoff.ACTIONS:
+            raise commands.Error(422, "INVALID_ACTION", "Supply a supported referral action.")
+        referral_id = body.get("referralId")
+        if referral_id is not None and (
+            not isinstance(referral_id, str) or not re.fullmatch(IDENTIFIER, referral_id)
+        ):
+            raise commands.Error(422, "INVALID_REFERRAL", "Supply the current referral ID.")
+        if referral_id is None and action != "cancel":
+            raise commands.Error(422, "INVALID_REFERRAL", "Supply the current referral ID.")
+        if action == "refuse_arrival":
+            if body.get("reason") not in handoff.REFUSAL_REASONS:
+                raise commands.Error(422, "INVALID_REASON", "Choose a supported refusal reason.")
+        elif "reason" in body:
+            raise commands.Error(422, "INVALID_REASON", "Only refusal requires a reason on this route.")
     return body
 
 
@@ -156,7 +187,7 @@ def json_number(value):
     raise TypeError(f"Unexpected JSON value type {type(value).__name__}")
 
 
-def handle(event, get_item, now, commit=None, clock=None):
+def handle(event, get_item, now, commit=None, clock=None, event_reader=None):
     clock = clock or (lambda: now)
     request_context = event.get("requestContext") or {}
     request_id = request_context.get("requestId", "local")
@@ -199,8 +230,13 @@ def handle(event, get_item, now, commit=None, clock=None):
     match = RUN_PATH.fullmatch(path)
     if not match:
         return error(404, "NOT_FOUND", "This endpoint does not exist.")
-    run_id, route, site_id = match.groups()
-    expected_method, route_operation = ("PUT", "offer") if site_id else ROUTES[route]
+    run_id, route, site_id, group_id = match.groups()
+    if site_id:
+        expected_method, route_operation = "PUT", "offer"
+    elif group_id:
+        expected_method, route_operation = "POST", "action"
+    else:
+        expected_method, route_operation = ROUTES[route]
     if method != expected_method:
         return error(404, "NOT_FOUND", "This endpoint does not exist.")
     operation = route_operation
@@ -223,7 +259,8 @@ def handle(event, get_item, now, commit=None, clock=None):
     if operation in WRITE_FIELDS:
         key = headers.get("idempotency-key", "")
         try:
-            commands.authorize(grant, run_id, operation, now, site_id)
+            if operation != "action":
+                commands.authorize(grant, run_id, operation, now, site_id)
             if not COMMAND_KEY.fullmatch(key):
                 return error(400, "INVALID_KEY", "Supply a valid Idempotency-Key.")
             try:
@@ -232,7 +269,7 @@ def handle(event, get_item, now, commit=None, clock=None):
                 code = "INVALID_APPROVAL" if operation == "approve" else "INVALID_COMMAND"
                 return error(400, code, "Supply valid JSON with the expected command fields.")
             return respond(200, commands.mutate(
-                run_id, request_id, auth_key, key, operation, body, get_item, commit, clock, site_id,
+                run_id, request_id, auth_key, key, operation, body, get_item, commit, clock, site_id, group_id,
             ))
         except commands.Error as failure:
             return error(failure.status, failure.code, str(failure), failure.version)
@@ -241,8 +278,8 @@ def handle(event, get_item, now, commit=None, clock=None):
         except reservation.TransactionUnknown:
             return error(503, "OUTCOME_UNKNOWN", "Retry this request with its original key and body.")
 
-    if operation == "plan" and (role != "COORDINATOR" or "allowedShelterId" in grant):
-        return error(403, "ROLE_FORBIDDEN", "Only a coordinator can access this plan.")
+    if operation in {"plan", "events"} and (role != "COORDINATOR" or "allowedShelterId" in grant):
+        return error(403, "ROLE_FORBIDDEN", "Only a coordinator can access this resource.")
     board = get_item(f"RUN#{run_id}", "STATE")
     now = clock()
     if not reservation.active(board, now):
@@ -252,6 +289,12 @@ def handle(event, get_item, now, commit=None, clock=None):
             payload = reservation.preview(run_id, board, now)
         except reservation.PlanningLimit as failure:
             return error(409, "PLANNING_LIMIT", str(failure), int(board["version"]))
+    elif operation == "events":
+        try:
+            page = history.page_parameters(event.get("queryStringParameters"), int(board["version"]))
+        except (TypeError, ValueError):
+            return error(400, "INVALID_HISTORY_PAGE", "Supply a valid history limit and version range.")
+        payload = history.event_page(event_reader(run_id), *page)
     else:
         payload = visible_board(board, grant, now)
     payload.update(runId=run_id, serverTime=now.isoformat(), requestId=request_id)
@@ -273,7 +316,8 @@ def lambda_handler(event, context):
     def clock():
         return datetime.now(timezone.utc)
 
-    return handle(event, get_item, clock(), commit=commit, clock=clock)
+    return handle(event, get_item, clock(), commit=commit, clock=clock,
+                  event_reader=lambda run_id: history.query_events(relay_table(), run_id))
 
 
 @lru_cache
