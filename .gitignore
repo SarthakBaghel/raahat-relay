@@ -1,0 +1,14 @@
+.aws-sam/
+samconfig.toml
+.venv/
+__pycache__/
+.pytest_cache/
+node_modules/
+dist/
+*.zip
+.env
+.env.*
+!.env.example
+*.local.json
+.DS_Store
+/Raahat Relay _ Four-day implementation plan.md

@@ -1,0 +1,100 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Raahat Relay winter shelter simulation
+Parameters:
+  AllowedOrigins:
+    Type: CommaDelimitedList
+    Default: http://localhost:5173
+  BuildRevision:
+    Type: String
+    Default: local
+Resources:
+  RelayApi:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      CorsConfiguration:
+        AllowOrigins: !Ref AllowedOrigins
+        AllowMethods: [GET, OPTIONS]
+        AllowHeaders: [Authorization, Content-Type]
+        ExposeHeaders: [X-Request-Id]
+        MaxAge: 300
+      DefaultRouteSettings:
+        ThrottlingBurstLimit: 10
+        ThrottlingRateLimit: 5
+  RelayTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: PK
+          AttributeType: S
+        - AttributeName: SK
+          AttributeType: S
+      KeySchema:
+        - AttributeName: PK
+          KeyType: HASH
+        - AttributeName: SK
+          KeyType: RANGE
+      TimeToLiveSpecification:
+        AttributeName: purgeAt
+        Enabled: true
+  Snapshots:
+    Type: AWS::S3::Bucket
+    Properties:
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+      VersioningConfiguration:
+        Status: Enabled
+  RelayLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub /aws/lambda/${AWS::StackName}-api
+      RetentionInDays: 7
+  RelayFunction:
+    Type: AWS::Serverless::Function
+    DependsOn: RelayLogs
+    Properties:
+      FunctionName: !Sub ${AWS::StackName}-api
+      CodeUri: backend/
+      Handler: handler.lambda_handler
+      Runtime: python3.13
+      MemorySize: 512
+      Timeout: 8
+      Environment:
+        Variables:
+          RELAY_TABLE: !Ref RelayTable
+          BUILD_REVISION: !Ref BuildRevision
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action: dynamodb:GetItem
+              Resource: !GetAtt RelayTable.Arn
+      Events:
+        Health:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref RelayApi
+            Path: /v1/health
+            Method: GET
+        Board:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref RelayApi
+            Path: /v1/runs/{runId}/board
+            Method: GET
+Outputs:
+  ApiUrl:
+    Value: !Sub https://${RelayApi}.execute-api.${AWS::Region}.${AWS::URLSuffix}
+  TableName:
+    Value: !Ref RelayTable
+  SnapshotBucket:
+    Value: !Ref Snapshots
+  LogGroup:
+    Value: !Ref RelayLogs

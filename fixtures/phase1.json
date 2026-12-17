@@ -1,0 +1,23 @@
+{
+  "mode": "TRIAL",
+  "scenarioId": "phase1-smoke-test",
+  "version": 0,
+  "shelters": {
+    "A": {
+      "category": "FAMILY",
+      "landmarkId": "staged-shelter-a",
+      "offerStatus": "NONE",
+      "offeredTotal": null
+    }
+  },
+  "groups": {
+    "F4": {
+      "creatorId": "volunteer-a",
+      "size": 4,
+      "requirement": "FAMILY",
+      "landmarkId": "staged-landmark",
+      "status": "OPEN",
+      "declinedOfferIds": []
+    }
+  }
+}
