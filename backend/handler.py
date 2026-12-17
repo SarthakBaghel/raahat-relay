@@ -187,6 +187,8 @@ def handle(event, get_item, now, commit=None, clock=None):
             ))
         except reservation.ApprovalError as failure:
             return error(failure.status, failure.code, str(failure), failure.version)
+        except reservation.PlanningLimit as failure:
+            return error(409, "PLANNING_LIMIT", str(failure))
         except reservation.TransactionUnknown:
             return error(503, "OUTCOME_UNKNOWN", "Retry this request with its original key and body.")
 
@@ -195,7 +197,10 @@ def handle(event, get_item, now, commit=None, clock=None):
     if not reservation.active(board, now):
         return error(404, "RUN_UNAVAILABLE", "This trial is unavailable.")
     if route == "plan":
-        payload = reservation.preview(run_id, board, now)
+        try:
+            payload = reservation.preview(run_id, board, now)
+        except reservation.PlanningLimit as failure:
+            return error(409, "PLANNING_LIMIT", str(failure), int(board["version"]))
     else:
         payload = visible_board(board, grant, now)
     payload.update(runId=run_id, serverTime=now.isoformat(), requestId=request_id)

@@ -14,12 +14,13 @@ from urllib.parse import urlencode
 FIXTURE = Path(__file__).resolve().parents[1] / "fixtures" / "phase1.json"
 
 
-def make_run(phase2=False):
-    now = datetime.now(timezone.utc)
+def make_run(phase2=False, *, initial_board=None, now=None):
+    now = now or datetime.now(timezone.utc)
     end = now + timedelta(hours=4)
     run_id = f"trial-{secrets.token_hex(6)}"
-    board = json.loads(FIXTURE.read_text(encoding="utf-8"))
-    board["groups"]["F4"]["createdAt"] = now.isoformat()
+    board = initial_board if initial_board is not None else json.loads(FIXTURE.read_text(encoding="utf-8"))
+    if initial_board is None:
+        board["groups"]["F4"]["createdAt"] = now.isoformat()
     if phase2:
         board["scenarioId"] = "phase2-last-four"
         board["shelters"]["A"].update(

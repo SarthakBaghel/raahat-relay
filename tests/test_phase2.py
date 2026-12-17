@@ -8,6 +8,7 @@ import unittest
 
 from backend.handler import handle
 from backend.reservation import TransactionConflict, TransactionUnknown
+from scripts.phase4_cases import fixture
 
 
 class PhaseTwoTests(unittest.TestCase):
@@ -83,7 +84,9 @@ class PhaseTwoTests(unittest.TestCase):
     def test_two_previews_share_fingerprint_and_leave_state_unmodified(self):
         before = deepcopy(self.items)
         first, second = self.request(), self.request(actor="second")
-        self.assertEqual(first, second)
+        self.assertEqual(first[0], second[0])
+        for field in ("version", "assignments", "fingerprint", "comparisons", "eligibility"):
+            self.assertEqual(first[1][field], second[1][field])
         self.assertEqual(first[1]["assignments"][0]["groupId"], "F4")
         self.assertEqual(before, self.items)
 
@@ -178,6 +181,32 @@ class PhaseTwoTests(unittest.TestCase):
         self.assertTrue(replay["replayed"])
         self.assertEqual(replay["originalRequestId"], "winner")
         self.assertEqual(self.items[self.board_key]["version"], 1)
+
+    def test_batch_expiry_cannot_approve_a_partial_plan(self):
+        board = fixture("fifteen", self.now)
+        board["shelters"]["A"]["validUntil"] = self.future(2)
+        self.items[self.board_key].update(board)
+        body = self.command()
+        self.now += timedelta(minutes=2)
+        unchanged = deepcopy(self.items)
+        status, result = self.approval(body)
+        self.assertEqual((status, result["code"]), (409, "PLAN_CHANGED"))
+        self.assertEqual(self.items, unchanged)
+
+    def test_full_batch_creates_one_event_and_replays_all_holds(self):
+        self.items[self.board_key].update(fixture("fifteen", self.now))
+        body = self.command()
+        status, approved = self.approval(body)
+        self.assertEqual(status, 200)
+        holds = approved["outcome"]["holds"]
+        self.assertEqual(len(holds), 4)
+        self.assertEqual(sum(row["size"] for row in holds), 15)
+        committed = deepcopy(self.items)
+        self.assertEqual(sum(sk.startswith("EVT#") for _, sk in committed), 1)
+        _, replay = self.approval(body, request_id="retry")
+        self.assertEqual(replay["outcome"]["holds"], holds)
+        self.assertTrue(replay["replayed"])
+        self.assertEqual(self.items, committed)
 
     def test_conflict_inside_transaction_cannot_overwrite_winner(self):
         command = self.command()

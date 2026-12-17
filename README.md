@@ -20,8 +20,12 @@ Supply the backend origin as `VITE_API_URL` for a deployed frontend build. The A
 
 ## Reservation API
 
-Coordinators use `GET /v1/runs/{runId}/plan` to preview the seeded single-family match. `POST /v1/runs/{runId}/plans/approve` takes `expectedVersion` and `fingerprint` from that preview and a client-generated `Idempotency-Key` header. Both routes require a bearer invitation for the same run. Only approval creates a hold.
+Coordinators use `GET /v1/runs/{runId}/plan` to preview the exact allocation and compare it with nearest-first and largest-first best fit. `POST /v1/runs/{runId}/plans/approve` takes `expectedVersion` and `fingerprint` from that preview and a client-generated `Idempotency-Key` header. Both routes require a coordinator invitation for the same run. The preview also returns pending families, eligibility reasons, wait alerts and per-site capacity segments. Approval creates the whole exact batch in one transaction.
 
 Approval checks the board version, the current grant and the absence of an existing receipt in one DynamoDB transaction. A stale approval returns `409`. If a reply is lost, reuse the exact command key, version and body. A recovered receipt describes the original approval. Read `GET /board` for the current state.
 
 See [Phase 2 reproduction and evidence](evidence/README.md) for the deployed checks. For the read-only Phase 1 checks, use `scripts/seed_phase1.py` without `--phase2` and run `scripts/phase1_smoke.py`.
+
+## Allocation checks
+
+Run `python3.13 -B -m scripts.phase4_cases` for both batch examples and both staggered arrival examples. Run the unit suite for the independent enumeration, eligibility, fairness and atomic write checks. Follow the [Phase 4 verification notes](evidence/phase4-allocation.md) to repeat the deployed test.
