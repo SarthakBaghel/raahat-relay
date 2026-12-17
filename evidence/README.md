@@ -24,3 +24,8 @@ SSL_CERT_FILE=/etc/ssl/cert.pem python3.13 scripts/phase2_smoke.py \
 Run the smoke check soon after seeding. The offer lasts 15 minutes. Use a new temporary directory and fixture for another attempt. Keep the invitation file private. On a system with a working Python trust store, omit the `SSL_CERT_FILE` override. Stack deployment and the smoke run use AWS resources and may consume credits.
 
 Expected results include a successful POST preflight, a denied foreign invitation, four places committed once, zero places available and one version increment. Strongly consistent DynamoDB reads verify one event and an unchanged state after retry. An HTTP request alias links the winning approval and its replay to CloudWatch and the durable event. When finished with a reproduction stack, revoke trial grants and clean up resources you provisioned.
+
+## Recorded verification
+
+- [AWS results with tested Git and deployment revisions](concurrency-results.json)
+- [CloudWatch and DynamoDB receipt correlation](aws-trace.md)

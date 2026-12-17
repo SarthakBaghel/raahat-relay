@@ -1,0 +1,172 @@
+{
+  "phase2OrderedChecks": [
+    {
+      "test": "ordered approval and retry",
+      "passed": true,
+      "region": "ap-south-1",
+      "deploymentRevision": "06dc39e59c1d",
+      "runAlias": "phase2-last-four",
+      "fixtureVersion": "phase2-last-four-v1",
+      "checkedAtUtc": "2026-12-17T06:18:21.552784+00:00",
+      "observations": {
+        "health": {
+          "status": 200,
+          "requestAlias": "request-01"
+        },
+        "postPreflight": {
+          "status": 204,
+          "approvedOriginAllowed": true
+        },
+        "otherOriginPreflight": {
+          "status": 204,
+          "unapprovedOriginAllowed": false
+        },
+        "missingGrant": {
+          "status": 401,
+          "requestAlias": "request-02",
+          "code": "AUTH_REQUIRED"
+        },
+        "foreignGrant": {
+          "status": 403,
+          "requestAlias": "request-03",
+          "code": "RUN_FORBIDDEN"
+        },
+        "wrongRole": {
+          "status": 403,
+          "requestAlias": "request-04",
+          "code": "ROLE_FORBIDDEN"
+        },
+        "unauthenticatedApproval": {
+          "status": 401,
+          "requestAlias": "request-05",
+          "code": "AUTH_REQUIRED"
+        },
+        "foreignApproval": {
+          "status": 403,
+          "requestAlias": "request-06",
+          "code": "RUN_FORBIDDEN"
+        },
+        "volunteerApproval": {
+          "status": 403,
+          "requestAlias": "request-07",
+          "code": "ROLE_FORBIDDEN"
+        },
+        "boardBefore": {
+          "status": 200,
+          "requestAlias": "request-08"
+        },
+        "firstPreview": {
+          "status": 200,
+          "requestAlias": "request-09"
+        },
+        "secondPreview": {
+          "status": 200,
+          "requestAlias": "request-10"
+        },
+        "initialLedger": {
+          "version": 0,
+          "heldGroups": 0,
+          "approvalEvents": 0
+        },
+        "forgedPreview": {
+          "status": 409,
+          "requestAlias": "request-11",
+          "code": "PLAN_CHANGED"
+        },
+        "approval": {
+          "status": 200,
+          "requestAlias": "request-12"
+        },
+        "committedLedger": {
+          "version": 1,
+          "heldGroups": 1,
+          "approvalEvents": 1
+        },
+        "staleApproval": {
+          "status": 409,
+          "requestAlias": "request-13",
+          "code": "STALE_VERSION"
+        },
+        "staleLedger": {
+          "version": 1,
+          "heldGroups": 1,
+          "approvalEvents": 1
+        },
+        "sameKeyReplay": {
+          "status": 200,
+          "requestAlias": "request-14"
+        },
+        "replayedLedger": {
+          "version": 1,
+          "heldGroups": 1,
+          "approvalEvents": 1
+        },
+        "changedBody": {
+          "status": 409,
+          "requestAlias": "request-15",
+          "code": "KEY_REUSED"
+        },
+        "foreignReceipt": {
+          "status": 403,
+          "requestAlias": "request-16",
+          "code": "RECEIPT_FORBIDDEN"
+        },
+        "finalLedger": {
+          "version": 1,
+          "heldGroups": 1,
+          "approvalEvents": 1
+        },
+        "boardAfter": {
+          "status": 200,
+          "requestAlias": "request-17"
+        },
+        "volunteerBoardAfter": {
+          "status": 200,
+          "requestAlias": "request-18"
+        }
+      },
+      "capacity": {
+        "before": {
+          "offeredTotal": 4,
+          "committedPlaces": 0,
+          "usablePlaces": 4
+        },
+        "after": {
+          "offeredTotal": 4,
+          "committedPlaces": 4,
+          "usablePlaces": 0
+        }
+      },
+      "offerDurationSeconds": 900,
+      "holdDurationSeconds": 300,
+      "trace": {
+        "approval": {
+          "requestAlias": "request-12",
+          "originalRequestAlias": "request-12",
+          "status": 200,
+          "resultingVersion": 1,
+          "replayed": false
+        },
+        "retry": {
+          "requestAlias": "request-14",
+          "originalRequestAlias": "request-12",
+          "status": 200,
+          "resultingVersion": 1,
+          "replayed": true
+        },
+        "dynamoReceipt": {
+          "originalRequestAlias": "request-12",
+          "resultingVersion": 1
+        }
+      },
+      "gitRevision": "0e16d5c39c7e0b1cde0d62eaa14883b883f261f6",
+      "browserChecks": {
+        "headlessChrome": "passed",
+        "hostedCoordinatorPreview": 200,
+        "hostedStaleApproval": 409,
+        "requestIdExposed": true,
+        "mobileWidthReadAndReload": "passed"
+      }
+    }
+  ]
+}
