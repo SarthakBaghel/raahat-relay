@@ -25,3 +25,9 @@ node scripts/phase7_browser.mjs "$raahat_chrome" \
 ```
 
 The browser check compares segments and totals with the live API, changes methods and cases, exercises both mobile-width roles, and verifies an actual stale approval. It simulates a dropped successful response in the browser so the AWS replay can demonstrate the same command and one recorded departure. The desktop browser emulates a 360 px viewport. Physical phone and mobile-data rehearsals are covered separately by Phase 8.
+
+## Recorded verification
+
+All three hosted role views passed in terminal-driven Chrome. The coordinator saw the S3-pinned six-record snapshot and both allocation comparisons. Both batches matched the API segment for segment. Switching methods and selecting cases did not alter the version or fingerprint. Stale or expired previews could not be approved. At 360 px, the caretaker handled two referrals independently, the volunteer completed the handoff, and the coordinator could distinguish the source observation, device sync and offer expiry in greyscale.
+
+A real approval conflict returned HTTP 409 and the refreshed board explained the current capacity. A simulated lost reply recovered the same request body and key and produced one departure and one arrival. The volunteer's directions were hidden while offline and after withdrawal into review. All 54 local tests and the complete Phase 6 deployed regression passed. [Redacted browser and AWS results](phase7-browser-results.json)

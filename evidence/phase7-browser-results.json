@@ -1,0 +1,73 @@
+{
+  "nine": {
+    "people": [
+      9,
+      5,
+      9
+    ],
+    "allSegmentsMatched": true,
+    "comparisonsReadOnly": true
+  },
+  "fifteen": {
+    "people": [
+      15,
+      12,
+      12
+    ],
+    "allSegmentsMatched": true,
+    "comparisonsReadOnly": true
+  },
+  "fairnessWarning": true,
+  "coordinatorOnlyDirectory": true,
+  "noPlacementAndExpiredApprovalBlocked": true,
+  "caretaker360NoOverflow": true,
+  "volunteer360NoOverflow": true,
+  "greyscaleAndKeyboard": true,
+  "keyboardFocusVisible": true,
+  "independentCaretakerRows": true,
+  "liveConflictHttp": 409,
+  "lostReplySameKeyAndBody": true,
+  "offlineDirectionsBlocked": true,
+  "reviewDirectionsRemoved": true,
+  "noDirectionsBeforeDeparture": true,
+  "arrivalRecordedOnce": true,
+  "volunteerHistoryForbidden": true,
+  "environment": "Terminal-driven headless Chrome on the Amplify site and deployed AWS API",
+  "checkedAtUtc": "2026-12-17T18:56:31.684Z",
+  "sourceRevision": "6264471096bbbea9721f8ad0417d45221d6e05c3",
+  "backendRevision": "0dff8acda1d1",
+  "amplifyJob": "2",
+  "siteUrl": "https://main.d209yzxao6bz3h.amplifyapp.com/",
+  "frontendArchiveSha256": "daa167b1fd86558fb3269d6e0fbc03e91eac38b587707c137588be9da3cdac5e",
+  "localTestsPassed": 54,
+  "viewportChecks": {
+    "desktop": 1050,
+    "mobileEmulation": 360,
+    "physicalDevicesUsed": false,
+    "coordinator360NoOverflow": true,
+    "distinctObservationDeviceSyncOfferExpiry": true
+  },
+  "pinnedDirectory": {
+    "snapshotId": "dusib-jama-masjid-2026-12-16-765c0e925ee2",
+    "rows": 6,
+    "example": {
+      "directoryCode": "113",
+      "label": "Jama Masjid ( iii ) Family",
+      "publishedPurpose": "Families",
+      "listedCapacity": 50,
+      "revisedCapacity": 20,
+      "observation": {
+        "date": "2026-12-16",
+        "shift": "NIGHT",
+        "occupancy": 26
+      },
+      "currentAvailability": "UNKNOWN"
+    },
+    "coordinatorOnly": true
+  },
+  "phase6Regression": {
+    "passed": true,
+    "checkedAtUtc": "2026-12-17T18:58:34.909128+00:00",
+    "liveDeadlineCasesPassed": 8
+  }
+}

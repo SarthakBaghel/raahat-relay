@@ -48,3 +48,8 @@ Expected results include a successful POST preflight, a denied foreign invitatio
 
 - [Handoff and deadline test reproduction](phase6-handoff.md)
 - [Deployed handoff, redacted trace and deadline results](phase6-handoff-results.json)
+
+## Phase 7 role views
+
+- [Role views and browser verification instructions](phase7-views.md)
+- [Hosted desktop, mobile-width and recovery results](phase7-browser-results.json)
