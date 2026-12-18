@@ -19,6 +19,12 @@ def require(condition, label):
         raise RuntimeError(label)
 
 
+class UnexpectedStatus(RuntimeError):
+    def __init__(self, expected, observed, code):
+        super().__init__(f"Expected HTTP {expected}, observed {observed} ({code})")
+        self.observed = observed
+
+
 class Smoke:
     def __init__(self, args):
         self.args = args
@@ -63,9 +69,14 @@ class Smoke:
         except HTTPError as failure:
             response = failure
         with response:
-            data = json.loads(response.read())
-            require(response.status == expected,
-                    f"Expected HTTP {expected}, observed {response.status} ({data.get('code')})")
+            raw = response.read()
+            if response.status != expected:
+                try:
+                    code = json.loads(raw).get("code")
+                except (ValueError, AttributeError):
+                    code = None
+                raise UnexpectedStatus(expected, response.status, code)
+            data = json.loads(raw)
             require(response.headers.get("Access-Control-Allow-Origin") == self.args.origin,
                     "Configured origin missing from response")
             return data

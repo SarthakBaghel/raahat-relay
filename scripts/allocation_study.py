@@ -2,7 +2,7 @@
 import argparse
 from collections import Counter
 from copy import deepcopy
-from datetime import timedelta
+from datetime import datetime, timedelta, timezone
 from itertools import product
 import json
 from pathlib import Path
@@ -16,7 +16,9 @@ from scripts.phase4_cases import REFERENCE_TIME, fixture
 
 STATIC = ("spare-capacity", "scarcity", "mixed-sizes", "category-restrictions")
 TIMED = ("staggered", "withdrawal", "delayed-confirmation", "long-waits")
-VERSION = "allocation-study-v1"
+VERSION = "allocation-study-v2"
+INVARIANTS = ("SPLIT_OR_FIXED_GROUP", "EXPIRED_OR_UNAVAILABLE", "INELIGIBLE", "OVER_ALLOCATION",
+              "DISPLACED_PROTECTED_GROUP", "RESET_ORIGINAL_WAIT")
 
 
 def require(condition, reason):
@@ -87,7 +89,8 @@ def validate(board, proposal, now):
         require(group not in seen and groups[group]["status"] == "OPEN"
                 and row["size"] == groups[group]["size"], "SPLIT_OR_FIXED_GROUP")
         remaining, status = room[site]
-        require(status == "CURRENT", "EXPIRED_OR_UNAVAILABLE")
+        require(status == "CURRENT" and row["offerId"] == sites[site]["offerId"] and
+                row["validUntil"] == sites[site]["validUntil"], "EXPIRED_OR_UNAVAILABLE")
         require(exclusion(groups[group], sites[site], status, remaining["usablePlaces"]) is None, "INELIGIBLE")
         used[site] += row["size"]
         require(used[site] <= remaining["usablePlaces"], "OVER_ALLOCATION")
@@ -177,8 +180,9 @@ def timed_policy(base, groups, events, method, end=120):
         for group, row in previous.items():
             current = board["groups"][group]
             if row["status"] in PROTECTED:
-                require(current["status"] in PROTECTED and
-                        current["referral"]["referralId"] == row["referral"]["referralId"],
+                require(current["status"] in PROTECTED and all(
+                    current["referral"][key] == row["referral"][key] for key in ("referralId", "shelterId")
+                ),
                         "DISPLACED_PROTECTED_GROUP")
             require(current["createdAt"] == row["createdAt"], "RESET_ORIGINAL_WAIT")
         details = solve(board, now)[2]
@@ -189,17 +193,20 @@ def timed_policy(base, groups, events, method, end=120):
         reviews = sorted(group for group in fixed if board["groups"][group]["status"] == "REVIEW")
         assignments = targets(proposal)
         covered = (fixed.keys() - set(reviews)) | assignments.keys()
+        distances = [board["groups"][group]["distanceMetres"].get(assignments.get(group, fixed.get(group)))
+                     for group in covered]
         pending = proposal["pendingGroupIds"]
         steps.append({"at": now.isoformat(), "newlyVisible": sorted(board["groups"].keys() - previous.keys()),
                       "reopened": sorted(set(due) | {group for group, row in previous.items()
                           if row["status"] in {"HELD", "ACCEPTED"} and board["groups"][group]["status"] == "OPEN"}),
                       "commitments": fixed, "reviews": reviews, "assignments": proposal["assignments"],
+                      "coveredGroupIds": sorted(covered),
                       "coveredPeople": sum(board["groups"][group]["size"] for group in covered),
                       "coveredGroups": len(covered), "pending": pending,
                       "oldestPendingSeconds": max((int((now - timestamp(board["groups"][group]["createdAt"]))
                                                        .total_seconds()) for group in pending), default=0),
-                      "distanceMetresKnown": sum(board["groups"][group]["distanceMetres"].get(
-                          assignments.get(group, fixed.get(group))) or 0 for group in covered),
+                      "distanceMetresKnown": sum(metres for metres in distances if metres is not None),
+                      "unknownDistanceCount": distances.count(None),
                       "exactSolverMs": details["solverMs"] if method == "raahat" else None})
         if step < end:
             hold(board, proposal, now, step)
@@ -214,6 +221,30 @@ def outcome_tally(rows, cohort, baseline):
         delta = row["counts"]["raahat"] - row["counts"][baseline]
         outcomes["wins" if delta > 0 else "losses" if delta < 0 else "ties"] += 1
     return {key: outcomes[key] for key in ("wins", "ties", "losses")}
+
+
+def distance_comparison(rows, sample, baseline):
+    equal = unknown = changed_groups = 0
+    differences = []
+    for row in rows:
+        if row["sample"] != sample or "counts" not in row or row["counts"]["raahat"] != row["counts"][baseline]:
+            continue
+        equal += 1
+        exact, other = (row["methods"][method] for method in ("raahat", baseline))
+        if sample == "timed":
+            exact, other = exact[-1], other[-1]
+            changed_groups += exact["coveredGroupIds"] != other["coveredGroupIds"]
+        else:
+            changed_groups += targets(exact).keys() != targets(other).keys()
+        if exact["unknownDistanceCount"] or other["unknownDistanceCount"]:
+            unknown += 1
+            continue
+        differences.append(exact["distanceMetresKnown"] - other["distanceMetresKnown"])
+    return {"equalHeadcountCases": equal, "casesWithDifferentSelectedGroups": changed_groups,
+            "excludedWithUnknownDistance": unknown, "fullyKnownCases": len(differences),
+            "raahatShorter": sum(value < 0 for value in differences),
+            "sameTotalMetres": sum(value == 0 for value in differences),
+            "raahatLonger": sum(value > 0 for value in differences)}
 
 
 def report(seed, static_count, timed_count):
@@ -254,6 +285,14 @@ def report(seed, static_count, timed_count):
                             earlier = timed_policy(base, changed, events, method)[0]
                             require(targets(earlier) == targets(steps[0]), "FUTURE_INPUT_LEAK")
                         sample["futureIsolationChecked"] = True
+                    if cohort == "withdrawal":
+                        future = [event for event in events if event["action"] != "withdraw"]
+                        for method, steps in methods.items():
+                            altered = timed_policy(base, groups, future, method)
+                            for step, other in zip(steps[:2], altered[:2]):
+                                require(targets(step) == targets(other) and step["commitments"] == other["commitments"],
+                                        "FUTURE_CLOSURE_LEAK")
+                        sample["futureClosureIsolationChecked"] = True
                     sample.update(methods=methods, counts={method: steps[-1]["coveredPeople"]
                                                            for method, steps in methods.items()})
             except (ValueError, KeyError, TypeError, RuntimeError) as error:
@@ -263,10 +302,17 @@ def report(seed, static_count, timed_count):
                         for baseline in METHODS if baseline != "raahat"} for cohort in ("static", "timed")}
     return {"fixtureVersion": VERSION, "environment": "Local controlled-clock policy simulation",
             "seed": seed, "referenceTimeUtc": REFERENCE_TIME.isoformat(),
+            "checkedAtUtc": datetime.now(timezone.utc).isoformat(),
             "completed": sum("counts" in row for row in samples),
             "failed": sum("failure" in row for row in samples),
             "exhaustiveMatches": sum(row.get("exhaustiveMatchedIncludingShuffledInput", False) for row in samples),
-            "headcountWinTieLoss": summary, "cases": samples}
+            "invariantFailures": {name: sum(row.get("failure") == name for row in samples) for name in INVARIANTS},
+            "headcountWinTieLoss": summary,
+            "distanceAtEqualHeadcount": {
+                category: {baseline: distance_comparison(samples, category, baseline)
+                           for baseline in METHODS if baseline != "raahat"} for category in ("static", "timed")
+            },
+            "cases": samples}
 
 
 def main():

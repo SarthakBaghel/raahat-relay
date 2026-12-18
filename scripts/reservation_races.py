@@ -10,6 +10,7 @@ from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 from uuid import uuid4
 
+from scripts.phase4_aws_smoke import UnexpectedStatus
 from scripts.phase4_cases import FIXTURE_VERSION, fixture
 from scripts.phase5_aws_smoke import PhaseFiveSmoke
 
@@ -44,6 +45,7 @@ def send(api, origin, path, token, key, payload, gate, method="POST"):
                 body = json.loads(response.read())
             except (ValueError, UnicodeError):
                 body = {}
+        observed["receivedAtUtc"] = datetime.now(timezone.utc).isoformat()
         observed["durationMs"] = round((time.monotonic() - t0) * 1000, 2)
         return observed, body
     except BrokenBarrierError:
@@ -91,6 +93,7 @@ def ledger(smoke, run):
 
 
 def run_pair(smoke, mode, result, with_trace=False):
+    result["stage"] = "setup"
     now = datetime.now(timezone.utc)
     trial = smoke.seed_boards({"phase8-race": fixture("last-four", now)}, now)["phase8-race"]
     run, grants = trial
@@ -106,14 +109,19 @@ def run_pair(smoke, mode, result, with_trace=False):
         raise CheckFailed("SETUP_EXPIRED")
     check([row["groupId"] for row in snapshot["assignments"]] == ["F4"] and not old_events,
           "FIXTURE_MISMATCH")
+    result["samePreview"] = True
     payload = {"expectedVersion": snapshot["version"], "fingerprint": snapshot["fingerprint"]}
     path = prefix + "/plans/approve"
     key = uuid4().hex
     credentials = (first, second) if mode == "distinct" else (first, first)
     keys = (key, uuid4().hex) if mode == "distinct" else (key, key)
+    result["stage"] = "pair"
     attempts, responses = synchronized_pair(smoke, path, credentials, keys, payload)
     result.update(attempts=attempts, versionBefore=0)
     state, events = ledger(smoke, run)
+    result["durableBeforeBoardRead"] = {
+        "version": int(state["version"]["N"]), "events": len(events),
+    }
     group_map = state["groups"]["M"]
     board = smoke.http(prefix + "/board", 200, token=first)
     hold_count = sum(row["status"] == "HELD" for row in board["groups"].values())
@@ -122,8 +130,12 @@ def run_pair(smoke, mode, result, with_trace=False):
         "committedAtA": board["shelters"]["A"]["committedPlaces"], "usableAtA": board["shelters"]["A"]["usablePlaces"],
         "g4Unchanged": group_map["G4"] == original["G4"], "p2Unchanged": group_map["P2"] == original["P2"],
     }
+    result["durableApprovalReceipts"] = sum(
+        row["operation"]["S"] == "APPROVE_PLAN" and "payloadHash" in row for row in events
+    )
     if any(row.get("failure") for row in attempts):
-        raise CheckFailed("TRANSPORT_OR_BARRIER_FAILURE")
+        raise CheckFailed("TIMEOUT" if any(row.get("failure") == "TIMEOUT" for row in attempts)
+                          else "TRANSPORT_OR_BARRIER_FAILURE")
     status = sorted(row["http"] for row in attempts)
     if 429 in status:
         raise CheckFailed("THROTTLED")
@@ -138,7 +150,8 @@ def run_pair(smoke, mode, result, with_trace=False):
     check(len(winners) == 1, "EXPECTED_ONE_ORIGINAL_RECEIPT")
     index = winners[0]
     winner = responses[index]
-    check(events[0]["requestId"]["S"] == winner["requestId"], "RECEIPT_CORRELATION_MISMATCH")
+    check(events[0]["requestId"]["S"] == winner["requestId"] and result["durableApprovalReceipts"] == 1,
+          "RECEIPT_CORRELATION_MISMATCH")
     other = responses[1 - index]
     if mode == "distinct":
         check(other["code"] == "STALE_VERSION", "EXPECTED_STALE_VERSION")
@@ -146,6 +159,7 @@ def run_pair(smoke, mode, result, with_trace=False):
         check(other["replayed"] and other["outcome"] == winner["outcome"] and
               other["originalRequestId"] == winner["requestId"], "RACING_RETRY_MISMATCH")
 
+    result["stage"] = "receipt-verification"
     replay = smoke.http(path, 200, token=credentials[index], command_key=keys[index], body=payload)
     check(replay["replayed"] and replay["outcome"] == winner["outcome"]
           and replay["originalRequestId"] == winner["requestId"], "EXACT_RETRY_MISMATCH")
@@ -154,6 +168,7 @@ def run_pair(smoke, mode, result, with_trace=False):
     check(changed["code"] == "KEY_REUSED" and ledger(smoke, run) == (state, events), "RETRY_CHANGED_LEDGER")
     result["retry"] = {"originalReceipt": True, "changedBodyStatus": 409, "ledgerUnchanged": True}
     if with_trace:
+        result["stage"] = "cloudwatch-correlation"
         result["trace"] = {
             "approval": smoke.trace(winner, 200, replayed=False),
             "replay": smoke.trace(replay, 200, replayed=True),
@@ -161,6 +176,8 @@ def run_pair(smoke, mode, result, with_trace=False):
         }
         if mode == "distinct":
             result["trace"]["conflict"] = smoke.trace(other, 409)
+    result.pop("stage")
+    result.pop("durableBeforeBoardRead")
     result["passed"] = True
 
 
@@ -182,17 +199,31 @@ def main():
         "environment": "Deployed AWS API. Common client release barrier.", "region": args.region,
         "deploymentRevision": args.revision, "sourceRevision": args.source_revision,
         "fixtureVersion": FIXTURE_VERSION, "planned": modes, "pairs": [],
+        "startedAtUtc": datetime.now(timezone.utc).isoformat(),
     }
     args.output.parent.mkdir(parents=True, exist_ok=True)
     if smoke.http("/v1/health", 200)["revision"] != args.revision:
         parser.exit(1, "The deployed revision does not match.")
     for mode, count in modes.items():
+        traced = False
         for trial in range(1, count + 1):
             result = {"alias": f"{mode}-{trial:02}", "mode": mode, "passed": False}
             try:
-                run_pair(smoke, mode, result, with_trace=(trial == 1))
+                run_pair(smoke, mode, result, with_trace=not traced)
+                traced = traced or "trace" in result
             except CheckFailed as error:
                 result["failure"] = str(error)
+            except UnexpectedStatus as error:
+                result["failure"] = (
+                    "THROTTLED" if error.observed == 429 else
+                    "SERVER_OR_UNKNOWN_RESULT" if error.observed >= 500 else "UNEXPECTED_HTTP_OUTCOME"
+                )
+                result["unexpectedHttp"] = error.observed
+            except (TimeoutError, URLError) as error:
+                result["failure"] = (
+                    "TIMEOUT" if isinstance(error, TimeoutError) or isinstance(error.reason, TimeoutError)
+                    else "NETWORK_ERROR"
+                )
             except (RuntimeError, ValueError, KeyError, OSError) as error:
                 # The generic smoke helpers can have endpoint or CLI diagnostics.
                 # Do not copy those strings or identifiers into commit-ready evidence.
