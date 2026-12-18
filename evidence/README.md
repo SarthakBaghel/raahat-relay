@@ -59,3 +59,8 @@ Expected results include a successful POST preflight, a denied foreign invitatio
 - [Hosted trial reproduction and physical phone checklist](phase8-rehearsal.md)
 - [Browser handoff, refusal and local study preflight](phase8-results.json)
 - [Synchronized AWS approvals and identical retries](concurrency-results.json)
+
+## Phase 9 expiry and withdrawal recovery
+
+- [Recovery, conflict and expiry verification instructions](phase9-recovery.md)
+- [AWS results, hosted browser results and tested revisions](recovery-results.json)

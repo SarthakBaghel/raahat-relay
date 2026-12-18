@@ -1,0 +1,403 @@
+{
+  "phase": 9,
+  "status": "VERIFIED",
+  "checkedAtUtc": "2026-12-18T06:04:18.326628+00:00",
+  "frontendDeployment": {
+    "sourceRevision": "f0c51201d099f6832e2d5097ee955237c110c8fd",
+    "amplifyJob": 3
+  },
+  "runnerRevision": "a6ba70a07c2cf0e15930c1394d56f00fca7d2fa0",
+  "local": {
+    "unitTestsPassed": 55,
+    "buildPassed": true,
+    "expiryBoundary": "Injected clock at one second before, exactly at, and one second after"
+  },
+  "aws": {
+    "environment": "Deployed AWS API",
+    "deploymentRevision": "366e64b784a4",
+    "fixtureVersion": "phase9-recovery-v1",
+    "region": "ap-south-1",
+    "checks": {
+      "orderedWithdrawalFirst": {
+        "passed": true,
+        "first": "withdrawal-first",
+        "staleHttp": 409,
+        "events": [
+          "WITHDRAW_OFFER"
+        ],
+        "withdrawalReceiptReplayed": true,
+        "before": {
+          "version": 0,
+          "status": "ACCEPTED",
+          "shelter": "A",
+          "offeredAtA": 4,
+          "committedAtA": 4,
+          "usableAtA": 0,
+          "shortfallAtA": 0
+        },
+        "after": {
+          "version": 1,
+          "status": "OPEN",
+          "shelter": null,
+          "offeredAtA": 4,
+          "committedAtA": 0,
+          "usableAtA": 0,
+          "shortfallAtA": 0
+        },
+        "originalWaitPreserved": true,
+        "p2Unchanged": true
+      },
+      "orderedDepartureFirst": {
+        "passed": true,
+        "first": "departure-first",
+        "staleHttp": 409,
+        "events": [
+          "DEPART_REFERRAL",
+          "WITHDRAW_OFFER"
+        ],
+        "withdrawalReceiptReplayed": true,
+        "before": {
+          "version": 0,
+          "status": "ACCEPTED",
+          "shelter": "A",
+          "offeredAtA": 4,
+          "committedAtA": 4,
+          "usableAtA": 0,
+          "shortfallAtA": 0
+        },
+        "after": {
+          "version": 2,
+          "status": "REVIEW",
+          "shelter": "A",
+          "offeredAtA": 4,
+          "committedAtA": 4,
+          "usableAtA": 0,
+          "shortfallAtA": 0
+        },
+        "originalWaitPreserved": true,
+        "p2Unchanged": true
+      },
+      "synchronizedDepartureAndWithdrawal": {
+        "passed": true,
+        "attempts": [
+          {
+            "sentAtUtc": "2026-12-18T05:59:09.200906+00:00",
+            "http": 409,
+            "durationMs": 282.62,
+            "requestAlias": "request-01",
+            "code": "REFERRAL_CHANGED"
+          },
+          {
+            "sentAtUtc": "2026-12-18T05:59:09.200571+00:00",
+            "http": 200,
+            "durationMs": 237.62,
+            "requestAlias": "request-02",
+            "code": null
+          }
+        ],
+        "first": "withdrawal",
+        "after": {
+          "version": 1,
+          "status": "OPEN",
+          "shelter": null,
+          "offeredAtA": 4,
+          "committedAtA": 0,
+          "usableAtA": 0,
+          "shortfallAtA": 0
+        },
+        "events": [
+          "WITHDRAW_OFFER"
+        ],
+        "p2Unchanged": true
+      },
+      "synchronizedExpiry": {
+        "passed": true,
+        "attempts": [
+          {
+            "sentAtUtc": "2026-12-18T05:59:13.104728+00:00",
+            "http": 200,
+            "durationMs": 237.66,
+            "requestAlias": "request-03",
+            "code": null
+          },
+          {
+            "sentAtUtc": "2026-12-18T05:59:13.104597+00:00",
+            "http": 409,
+            "durationMs": 1677.88,
+            "requestAlias": "request-04",
+            "code": "STALE_VERSION"
+          }
+        ],
+        "released": {
+          "F3": "HOLD_EXPIRED",
+          "F4": "HOLD_EXPIRED"
+        },
+        "boardVersion": 1,
+        "eventCount": 1,
+        "newCommandNoop": true,
+        "p2Unchanged": true
+      },
+      "reduction-HELD-3": {
+        "passed": true,
+        "before": {
+          "version": 0,
+          "status": "HELD",
+          "shelter": "A",
+          "offeredAtA": 4,
+          "committedAtA": 4,
+          "usableAtA": 0,
+          "shortfallAtA": 0
+        },
+        "after": {
+          "version": 1,
+          "status": "OPEN",
+          "shelter": null,
+          "offeredAtA": 3,
+          "committedAtA": 0,
+          "usableAtA": 3,
+          "shortfallAtA": 0
+        },
+        "p2Unchanged": true,
+        "originalWaitPreserved": true,
+        "exactRetryReplayed": true,
+        "staleTargetHttp": 409
+      },
+      "reduction-ACCEPTED-3": {
+        "passed": true,
+        "before": {
+          "version": 0,
+          "status": "ACCEPTED",
+          "shelter": "A",
+          "offeredAtA": 4,
+          "committedAtA": 4,
+          "usableAtA": 0,
+          "shortfallAtA": 0
+        },
+        "after": {
+          "version": 1,
+          "status": "OPEN",
+          "shelter": null,
+          "offeredAtA": 3,
+          "committedAtA": 0,
+          "usableAtA": 3,
+          "shortfallAtA": 0
+        },
+        "p2Unchanged": true,
+        "originalWaitPreserved": true,
+        "exactRetryReplayed": true,
+        "staleTargetHttp": 409
+      },
+      "reduction-IN_TRANSIT-3": {
+        "passed": true,
+        "before": {
+          "version": 0,
+          "status": "IN_TRANSIT",
+          "shelter": "A",
+          "offeredAtA": 4,
+          "committedAtA": 4,
+          "usableAtA": 0,
+          "shortfallAtA": 0
+        },
+        "after": {
+          "version": 1,
+          "status": "REVIEW",
+          "shelter": "A",
+          "offeredAtA": 3,
+          "committedAtA": 4,
+          "usableAtA": 0,
+          "shortfallAtA": 1
+        },
+        "p2Unchanged": true,
+        "originalWaitPreserved": true,
+        "exactRetryReplayed": true,
+        "staleTargetHttp": 409
+      },
+      "reduction-IN_TRANSIT-2": {
+        "passed": true,
+        "before": {
+          "version": 0,
+          "status": "IN_TRANSIT",
+          "shelter": "A",
+          "offeredAtA": 4,
+          "committedAtA": 4,
+          "usableAtA": 0,
+          "shortfallAtA": 0
+        },
+        "after": {
+          "version": 1,
+          "status": "REVIEW",
+          "shelter": "A",
+          "offeredAtA": 2,
+          "committedAtA": 4,
+          "usableAtA": 0,
+          "shortfallAtA": 2
+        },
+        "p2Unchanged": true,
+        "originalWaitPreserved": true,
+        "exactRetryReplayed": true,
+        "staleTargetHttp": 409
+      },
+      "withdrawalBeforeApprovalAndRefusal": {
+        "passed": true,
+        "oldPreviewHttp": 409,
+        "reasons": {
+          "A": "OFFER_WITHDRAWN",
+          "B": "OFFER_EXPIRED",
+          "C": "INSUFFICIENT_PLACES"
+        },
+        "originalWaitPreserved": true,
+        "p2Unchanged": true,
+        "threePlacesRejected": true,
+        "fourPlacesProposed": true
+      },
+      "historicalAcceptance": {
+        "passed": true,
+        "historicalAcceptanceVersion": 1,
+        "currentVersion": 4,
+        "currentStatus": "HELD",
+        "freshAcceptanceRequired": true,
+        "oldCaretakerCannotSeeReplacement": true
+      },
+      "replacementHandoff": {
+        "passed": true,
+        "replacement-open": {
+          "status": "ARRIVED",
+          "shelterId": "B",
+          "originalWaitPreserved": true,
+          "pinnedArrivalPreserved": true,
+          "freshAcceptanceRequired": true
+        },
+        "replacement-review": {
+          "status": "REVIEW",
+          "shelterId": "A",
+          "newPlacesAtB": 4
+        }
+      },
+      "expiredOffersAndHolds": {
+        "passed": true,
+        "shortDeadlines": "Synthetic fixture deadlines evaluated against live API server time",
+        "expiredOfferHttp": 409,
+        "expiredOfferVersion": 0,
+        "heldGroupProjectedOpenWhileOfferFresh": true,
+        "readWasSideEffectFree": true,
+        "expiryEventCount": 1,
+        "originalWaitPreserved": true,
+        "pinnedArrivalPreserved": true,
+        "noopReconciliation": true,
+        "retryReturnedOriginalRelease": true,
+        "replacementReconciledFirstHttp": 409,
+        "replacementRevivedHold": false
+      },
+      "liveDeadlineBoundaries": {
+        "passed": true,
+        "accept-HOLD_EXPIRED-before": {
+          "http": 200,
+          "millisecondsFromDeadline": -36281
+        },
+        "accept-OFFER_EXPIRED-before": {
+          "http": 200,
+          "millisecondsFromDeadline": -35795
+        },
+        "depart-HOLD_EXPIRED-before": {
+          "http": 200,
+          "millisecondsFromDeadline": -35320
+        },
+        "depart-OFFER_EXPIRED-before": {
+          "http": 200,
+          "millisecondsFromDeadline": -34832
+        },
+        "accept-HOLD_EXPIRED-after": {
+          "http": 409,
+          "code": "HOLD_EXPIRED",
+          "millisecondsFromDeadline": 1079
+        },
+        "accept-OFFER_EXPIRED-after": {
+          "http": 409,
+          "code": "OFFER_EXPIRED",
+          "millisecondsFromDeadline": 2524
+        },
+        "depart-HOLD_EXPIRED-after": {
+          "http": 409,
+          "code": "HOLD_EXPIRED",
+          "millisecondsFromDeadline": 3719
+        },
+        "depart-OFFER_EXPIRED-after": {
+          "http": 409,
+          "code": "OFFER_EXPIRED",
+          "millisecondsFromDeadline": 4875
+        }
+      },
+      "historicalApprovalAfterRefusal": {
+        "passed": true,
+        "newKeyForOldPreviewHttp": 409,
+        "oldKeyReturnedHistoricalVersion": 1,
+        "currentVersion": 2,
+        "holdsRestored": false
+      }
+    },
+    "checkedAtUtc": "2026-12-18T06:01:09.322874+00:00",
+    "supplementCheckedAtUtc": "2026-12-18T06:03:25.735037+00:00"
+  },
+  "browser": {
+    "environment": "Hosted site and AWS API, terminal-driven Chrome",
+    "checks": {
+      "expiry": {
+        "automaticVersion": 1,
+        "beforeVisibilityVersion": 0,
+        "events": 1,
+        "released": [
+          "F3",
+          "F4"
+        ],
+        "originalWaitPreserved": true,
+        "p2Unchanged": true,
+        "passed": true
+      },
+      "conflict": {
+        "conflictHttp": 409,
+        "unresolvedSurvivedReload": true,
+        "explicitReconfirmation": true,
+        "finalStatus": "REVIEW",
+        "committedPlaces": 4,
+        "lostWithdrawalReceiptReplayed": true,
+        "withdrawalEvents": 1,
+        "passed": true
+      },
+      "refusal": {
+        "originalWaitPreserved": true,
+        "reasonsPersistedAfterRefresh": true,
+        "p2Unchanged": true,
+        "inadequateOfferRejected": true,
+        "freshApprovalAndAcceptanceRequired": true,
+        "passed": true
+      },
+      "walk-in": {
+        "status": "REVIEW",
+        "committedPlaces": 4,
+        "shortfall": 1,
+        "redirected": false,
+        "passed": true
+      },
+      "lost-acceptance": {
+        "historicalVersion": 1,
+        "currentVersion": 2,
+        "exactKeyAndVersionRecovered": true,
+        "olderBoardResponseRejected": true,
+        "departureAvailable": false,
+        "passed": true
+      },
+      "reduction-conflict": {
+        "conflictHttp": 409,
+        "offerReplacedBeforeReview": true,
+        "draftRetained": true,
+        "explicitReconfirmation": true,
+        "committedPlaces": 4,
+        "shortfall": 1,
+        "passed": true
+      }
+    },
+    "checkedAtUtc": "2026-12-18T06:02:29.947Z",
+    "recoveryConflictRerunAtUtc": "2026-12-18T06:03:53.117Z"
+  },
+  "physicalDevicesUsed": false
+}
