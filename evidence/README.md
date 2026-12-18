@@ -82,3 +82,8 @@ Expected results include a successful POST preflight, a denied foreign invitatio
 
 - [Participant scorecard and scripted workflow notes](usability-results.md)
 - [Separate manual stand-in and hosted Relay verification, including the retest](phase12-scripted-results.json)
+
+## Phase 13 release freeze
+
+- [Release checks, timed rehearsal and failure evidence](phase13-freeze.md)
+- [Candidate, media timing and restored backup verification](phase13-freeze-results.json)

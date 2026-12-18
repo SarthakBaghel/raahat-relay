@@ -1,0 +1,246 @@
+{
+  "phase": 13,
+  "status": "VERIFIED_RELEASE_FREEZE",
+  "candidateTag": "v0.1.0-rc.1",
+  "testedSourceCommit": "56f9d41b0bf121f50264dca7ff7001796aece82d",
+  "phase12Gate": {
+    "status": "COMPLETE_SCRIPTED_FALLBACK",
+    "participantCount": 0,
+    "manualScriptedWorkflow": true,
+    "hostedRetest": true
+  },
+  "deployment": {
+    "apiRevision": "366e64b784a4",
+    "region": "ap-south-1",
+    "amplifyJob": 3,
+    "apiDigestMatched": true,
+    "frontendAssetsByteMatched": true,
+    "frontendAssetPaths": [
+      "/assets/index-BDoqtUC3.js",
+      "/assets/index-BLsA3hS1.css"
+    ]
+  },
+  "local": {
+    "unitTestsPassed": 55,
+    "productionBuildPassed": true,
+    "sameApplicationAsPhase11": true
+  },
+  "liveCapture": {
+    "directory": {
+      "record": "113",
+      "values": [
+        "50",
+        "20",
+        "26"
+      ],
+      "observation": "Observation \u00b7 16 December 2026 \u00b7 night"
+    },
+    "openingRole": "VOLUNTEER",
+    "openingCase": "F4",
+    "openingInstruction": "Wait for confirmation"
+  },
+  "trialFailureEvidence": "phase12-scripted-results.json",
+  "backendFailureEvidence": {
+    "regression": "tests/test_phase2.py",
+    "awsRetest": "concurrency-results.json"
+  },
+  "rehearsal": {
+    "targetSeconds": 160,
+    "scenes": [
+      {
+        "startSeconds": 0,
+        "endSeconds": 12,
+        "title": "Can this family leave for shelter yet?",
+        "evidence": "Live volunteer view captured from Amplify job 3",
+        "narration": [
+          "It\u2019s a cold night in Delhi. F four is a family of four looking for shelter.",
+          "Raahat Relay helps the volunteer know when they can set out together."
+        ]
+      },
+      {
+        "startSeconds": 12,
+        "endSeconds": 25,
+        "title": "The directory is a dated public record",
+        "evidence": "Captured deployed S3-backed Delhi shelter record",
+        "narration": [
+          "The directory lists fifty places, revises that to twenty, and reports twenty-six occupants on December sixteenth.",
+          "The coordinator still needs a current offer before promising space."
+        ]
+      },
+      {
+        "startSeconds": 25,
+        "endSeconds": 45,
+        "title": "Keep whole groups together",
+        "evidence": "Phase 10 hosted comparison and independent two-wave run",
+        "narration": [
+          "In a separate fifteen-person batch, nearest first and best fit each propose twelve places.",
+          "Raahat fits all fifteen without splitting a group.",
+          "Across two waves, five places are already reserved, and final coverage drops to twelve."
+        ]
+      },
+      {
+        "startSeconds": 45,
+        "endSeconds": 68,
+        "title": "One reservation for the last four places",
+        "evidence": "Phase 10 hosted stale-state response and first acceptance",
+        "narration": [
+          "Back with F four, shelter A confirms its last four places.",
+          "Both coordinators get the same preview. One approval succeeds, and AWS rejects the stale approval.",
+          "Four places are committed. G four keeps waiting. A\u2019s caretaker accepts F four."
+        ]
+      },
+      {
+        "startSeconds": 68,
+        "endSeconds": 92,
+        "title": "A withdraws before departure",
+        "evidence": "Phase 10 hosted refusal and replacement preview",
+        "narration": [
+          "Before the volunteer sets out, A withdraws. F four goes back to waiting and keeps its original request time.",
+          "B\u2019s earlier offer has expired, and C is full.",
+          "When B\u2019s caretaker confirms four fresh places, the coordinator can approve a new plan."
+        ]
+      },
+      {
+        "startSeconds": 92,
+        "endSeconds": 114,
+        "title": "B accepts and confirms arrival",
+        "evidence": "Phase 10 hosted arrival plus labelled Phase 12 scripted pending-state check",
+        "narration": [
+          "B\u2019s caretaker accepts the new referral. The volunteer requests departure and waits for the server.",
+          "Once departure is confirmed, the staged landmark appears.",
+          "B\u2019s caretaker confirms F four\u2019s arrival. All four places stay committed."
+        ]
+      },
+      {
+        "startSeconds": 114,
+        "endSeconds": 133,
+        "title": "What we verified",
+        "evidence": "Phase 11 results and Phase 12 scripted reload failure and retest",
+        "narration": [
+          "We ran sixty static and forty timed allocation cases.",
+          "In a separate scripted handoff, a browser reload timed out after AWS recorded arrival.",
+          "Pacing the reloads and repeating the trial brought all four role sessions to the final board."
+        ]
+      },
+      {
+        "startSeconds": 133,
+        "endSeconds": 152,
+        "title": "One request, one durable hold",
+        "evidence": "Phase 11 live CloudWatch and DynamoDB evidence, distinct-01",
+        "narration": [
+          "The redacted request alias links the winning approval in CloudWatch to one Dynamo D B receipt.",
+          "The stale request returned four oh nine. An exact retry recovered the original receipt.",
+          "Fifty paced distinct-key pairs each left one hold."
+        ]
+      },
+      {
+        "startSeconds": 152,
+        "endSeconds": 160,
+        "title": "F4 arrived together at shelter B",
+        "evidence": "Phase 10 final volunteer capture and observed rollout limits",
+        "narration": [
+          "F four arrived at B. G four still waits. Live use needs shelter staff agreement on holds and walk-ins."
+        ]
+      }
+    ],
+    "visualCheckpoints": 20,
+    "scratchVoice": "macOS Samantha",
+    "renderedAtUtc": "2026-12-18T17:52:33.442465+00:00",
+    "media": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1600,
+          "height": 900
+        },
+        {
+          "codec_name": "aac",
+          "codec_type": "audio"
+        },
+        {
+          "codec_name": "mov_text",
+          "codec_type": "subtitle"
+        }
+      ],
+      "format": {
+        "duration": "160.000000"
+      }
+    },
+    "stopwatch": {
+      "startedAtUtc": "2026-12-18T17:52:55.527549+00:00",
+      "finishedAtUtc": "2026-12-18T17:55:35.022040+00:00",
+      "wallClockSeconds": 159.497,
+      "method": "Monotonic stopwatch around a complete FFmpeg 1x decode",
+      "decodedToEndWithoutError": true
+    },
+    "smallFrameOcrAt640x360": {
+      "5": {
+        "recognized": [
+          "f4",
+          "wait"
+        ],
+        "expected": [
+          "f4",
+          "wait"
+        ],
+        "secretMarkersAbsent": true
+      },
+      "18": {
+        "recognized": [
+          "record 113",
+          "availability unknown"
+        ],
+        "expected": [
+          "record 113",
+          "availability unknown"
+        ],
+        "secretMarkersAbsent": true
+      },
+      "75": {
+        "recognized": [
+          "withdraw",
+          "no usable"
+        ],
+        "expected": [
+          "withdraw",
+          "no usable"
+        ],
+        "secretMarkersAbsent": true
+      },
+      "110": {
+        "recognized": [
+          "arrival",
+          "caretaker"
+        ],
+        "expected": [
+          "arrival",
+          "caretaker"
+        ],
+        "secretMarkersAbsent": true
+      },
+      "141": {
+        "recognized": [
+          "cloudwatch",
+          "dynamodb",
+          "one hold"
+        ],
+        "expected": [
+          "cloudwatch",
+          "dynamodb",
+          "one hold"
+        ],
+        "secretMarkersAbsent": true
+      }
+    },
+    "firstTimeViewerReview": "UNAVAILABLE",
+    "audioPeakDb": -1.8
+  },
+  "cleanBackup": {
+    "restoredAndDecoded": true,
+    "sha256": "d77567ea5987a013dc86d5c8249b4c4d46bfc004206f795ffaf1735568accf6a",
+    "localFile": "artifacts/phase13/phase13-clean-backup.zip"
+  }
+}
