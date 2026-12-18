@@ -227,7 +227,16 @@
   },
   "arrivalTrace": {
     "browserResponseMatchedEventHistory": true,
-    "secondIndependentCloudWatchAndDynamoDbLookup": "PENDING_AWS_TERMINAL_LOGIN"
+    "secondIndependentCloudWatchAndDynamoDbLookup": "VERIFIED",
+    "checkedAtUtc": "2026-12-18T05:54:21.096663+00:00",
+    "requestAlias": "request-01",
+    "status": 200,
+    "replayed": false,
+    "originalRequestAlias": "request-01",
+    "receiptRequestAlias": "request-01",
+    "resultingVersion": 6,
+    "operation": "CONFIRM_ARRIVAL",
+    "matchingReceipts": 1
   },
   "screenRecording": {
     "captureSource": "Hosted browser checkpoints, no microphone recording",
@@ -298,8 +307,7 @@
     }
   ],
   "remaining": [
-    "Independent AWS arrival receipt lookup",
-    "Unused physical phone fixture",
-    "Physical phone and mobile data rehearsal"
-  ]
+    "Physical phone and mobile data rehearsal deferred"
+  ],
+  "phase8Status": "COMPLETE_WITH_BROWSER_SUBSTITUTE"
 }
