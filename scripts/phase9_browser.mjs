@@ -18,6 +18,11 @@ async function version(browser, page, number) {
   await browser.text(page, ` · v${number}`, ".sync-strip");
 }
 
+function setOffline(browser, page, offline) {
+  return browser.command("Network.emulateNetworkConditions",
+    { offline, latency: 0, downloadThroughput: -1, uploadThroughput: -1 }, page.sessionId);
+}
+
 async function withdraw(browser, page) {
   await browser.click(page, "Withdraw offer");
   await browser.click(page, "Confirm withdrawal");
@@ -100,6 +105,11 @@ async function conflict() {
   await keeper.text(shelter, "Withdrawal unresolved", "[data-testid=unresolved-offer]");
   await keeper.text(shelter, "4 committed", "[data-testid=unresolved-offer]");
   assert.equal(await keeper.buttonState(shelter, "Confirm withdrawal"), null);
+  await setOffline(keeper, shelter, true);
+  await keeper.text(shelter, "Offline. Wait for confirmation");
+  await keeper.text(shelter, "Withdrawal unresolved", "[data-testid=unresolved-offer]");
+  assert.equal((await keeper.buttonState(shelter, "Review latest offer for withdrawal")).disabled, true);
+  await setOffline(keeper, shelter, false);
   await keeper.evaluate(shelter, () => {
     const native = window.fetch.bind(window);
     window.recoveryWithdrawals = [];
@@ -135,7 +145,7 @@ async function conflict() {
   const history = (await desk.apiRead(planner, "events")).body.events;
   assert.deepEqual(history.map((event) => event.operation), ["DEPART_REFERRAL", "WITHDRAW_OFFER"]);
   await Promise.all([desk.close(planner), keeper.close(shelter), volunteer.close(requester)]);
-  return { conflictHttp: 409, unresolvedSurvivedReload: true, explicitReconfirmation: true,
+  return { conflictHttp: 409, unresolvedSurvivedReload: true, unresolvedPreservedOffline: true, explicitReconfirmation: true,
     finalStatus: "REVIEW", committedPlaces: 4, lostWithdrawalReceiptReplayed: true, withdrawalEvents: 1 };
 }
 
@@ -254,17 +264,18 @@ async function degradedService() {
   const shelter = await keeper.page("walk-in", "caretaker-a", 360);
   const planner = await desk.page("walk-in", "coordinator-a");
   const roles = [[volunteer, requester], [keeper, shelter], [desk, planner]];
-  const setOffline = (browser, page, offline) => browser.command("Network.emulateNetworkConditions",
-    { offline, latency: 0, downloadThroughput: -1, uploadThroughput: -1 }, page.sessionId);
   await volunteer.text(requester, "Proceed together", "[data-testid=travel]");
   await desk.text(planner, "Delhi shelter directory");
+  assert.equal((await desk.buttonState(planner, "Create request")).disabled, false);
+  assert.equal((await keeper.buttonState(shelter, "Update total")).disabled, false);
   await Promise.all(roles.map(([browser, page]) => setOffline(browser, page, true)));
   await Promise.all(roles.map(([browser, page]) => browser.text(page, "Offline. Wait for confirmation")));
   assert.equal(await volunteer.evaluate(requester, () => Boolean(document.querySelector("[data-testid=travel]"))), false);
   assert.equal((await keeper.buttonState(shelter, "Update total")).disabled, true);
-  assert.equal((await desk.buttonState(planner, "Approve Raahat plan")).disabled, true);
+  assert.equal((await desk.buttonState(planner, "Create request")).disabled, true);
   await desk.text(planner, "Last known board · v0", ".sync-strip");
   await desk.text(planner, "Current availability unknown.");
+  await desk.text(planner, "Observation ·");
   await Promise.all(roles.map(([browser, page]) => setOffline(browser, page, false)));
   await volunteer.text(requester, "Proceed together", "[data-testid=travel]");
   await desk.text(planner, "Synced to AWS · v0", ".sync-strip");
