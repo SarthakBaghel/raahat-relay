@@ -16,3 +16,15 @@ Before approval, A offered four places, had zero committed and had four usable. 
 On 18 December 2026, deployment `366e64b784a4` used the existing Mumbai API. Two distinct-key pairs each returned one 200 and one stale 409. In two matching-key pairs both calls returned 200, with one original receipt and one replay in each pair. A strongly consistent DynamoDB query verified one approval event and hold per pair. The first pair in each category also links the original approval and replay in CloudWatch to its DynamoDB receipt. Request aliases in the export are scoped to these tests. [Synchronized results](concurrency-results.json)
 
 The browser’s HTTP 200 arrival response, coordinator event history, CloudWatch action log and independent strongly consistent DynamoDB read all matched the same request. The board reached version 6 and DynamoDB stored one arrival receipt. The alias `request-01` in the rehearsal is separate from the race-test aliases. [Hosted rehearsal](phase8-results.json)
+
+## Phase 11 paced approvals
+
+API revision `366e64b784a4` in Mumbai. In sample `distinct-01`, CloudWatch recorded the winning approval
+`request-02` as HTTP 200 and `request-01` as stale HTTP 409.
+The later replay, `request-03`, returned the receipt for `request-02`.
+A strongly consistent DynamoDB query found one approval receipt and one hold at version 1, including after a changed-body retry.
+
+In matching-key sample `identical-01`, the original approval alias for the two parallel responses is
+`request-103`. The request remained the only durable approval receipt. The additional
+exact verification retry is `request-104`. Request aliases here are scoped to the Phase 11 run.
+[Paced concurrency results](concurrency-results.json)

@@ -378,5 +378,2504 @@
     "checkedAtUtc": "2026-12-18T05:32:56.216938+00:00",
     "passed": 4,
     "failed": 0
+  },
+  "phase11PacedChecks": {
+    "environment": "Deployed AWS API. Common client release barrier.",
+    "region": "ap-south-1",
+    "deploymentRevision": "366e64b784a4",
+    "sourceRevision": "703c56043fff80b26828d390096dd1b198f2ee2e",
+    "fixtureVersion": "phase4-fixtures-v1",
+    "planned": {
+      "distinct": 50,
+      "identical": 5
+    },
+    "pairs": [
+      {
+        "alias": "distinct-01",
+        "mode": "distinct",
+        "passed": true,
+        "samePreview": true,
+        "attempts": [
+          {
+            "sentAtUtc": "2026-12-18T06:34:41.569465+00:00",
+            "http": 409,
+            "receivedAtUtc": "2026-12-18T06:34:41.870631+00:00",
+            "durationMs": 301.24,
+            "requestAlias": "request-01",
+            "originalRequestAlias": null,
+            "replayed": null,
+            "code": "STALE_VERSION"
+          },
+          {
+            "sentAtUtc": "2026-12-18T06:34:41.569103+00:00",
+            "http": 200,
+            "receivedAtUtc": "2026-12-18T06:34:41.819218+00:00",
+            "durationMs": 250.18,
+            "requestAlias": "request-02",
+            "originalRequestAlias": "request-02",
+            "replayed": false,
+            "code": null
+          }
+        ],
+        "versionBefore": 0,
+        "ledger": {
+          "version": 1,
+          "events": 1,
+          "holds": 1,
+          "committedAtA": 4,
+          "usableAtA": 0,
+          "g4Unchanged": true,
+          "p2Unchanged": true
+        },
+        "durableApprovalReceipts": 1,
+        "retry": {
+          "originalReceipt": true,
+          "changedBodyStatus": 409,
+          "ledgerUnchanged": true
+        },
+        "trace": {
+          "approval": {
+            "requestAlias": "request-02",
+            "status": 200,
+            "replayed": false,
+            "originalRequestAlias": "request-02"
+          },
+          "replay": {
+            "requestAlias": "request-03",
+            "status": 200,
+            "replayed": true,
+            "originalRequestAlias": "request-02"
+          },
+          "storedReceiptRequestAlias": "request-02",
+          "conflict": {
+            "requestAlias": "request-01",
+            "status": 409
+          }
+        }
+      },
+      {
+        "alias": "distinct-02",
+        "mode": "distinct",
+        "passed": true,
+        "samePreview": true,
+        "attempts": [
+          {
+            "sentAtUtc": "2026-12-18T06:34:56.622459+00:00",
+            "http": 409,
+            "receivedAtUtc": "2026-12-18T06:34:56.840616+00:00",
+            "durationMs": 218.19,
+            "requestAlias": "request-04",
+            "originalRequestAlias": null,
+            "replayed": null,
+            "code": "STALE_VERSION"
+          },
+          {
+            "sentAtUtc": "2026-12-18T06:34:56.622209+00:00",
+            "http": 200,
+            "receivedAtUtc": "2026-12-18T06:34:56.830231+00:00",
+            "durationMs": 208.06,
+            "requestAlias": "request-05",
+            "originalRequestAlias": "request-05",
+            "replayed": false,
+            "code": null
+          }
+        ],
+        "versionBefore": 0,
+        "ledger": {
+          "version": 1,
+          "events": 1,
+          "holds": 1,
+          "committedAtA": 4,
+          "usableAtA": 0,
+          "g4Unchanged": true,
+          "p2Unchanged": true
+        },
+        "durableApprovalReceipts": 1,
+        "retry": {
+          "originalReceipt": true,
+          "changedBodyStatus": 409,
+          "ledgerUnchanged": true
+        }
+      },
+      {
+        "alias": "distinct-03",
+        "mode": "distinct",
+        "passed": true,
+        "samePreview": true,
+        "attempts": [
+          {
+            "sentAtUtc": "2026-12-18T06:35:02.154922+00:00",
+            "http": 409,
+            "receivedAtUtc": "2026-12-18T06:35:02.401591+00:00",
+            "durationMs": 246.73,
+            "requestAlias": "request-06",
+            "originalRequestAlias": null,
+            "replayed": null,
+            "code": "STALE_VERSION"
+          },
+          {
+            "sentAtUtc": "2026-12-18T06:35:02.154535+00:00",
+            "http": 200,
+            "receivedAtUtc": "2026-12-18T06:35:02.377076+00:00",
+            "durationMs": 222.6,
+            "requestAlias": "request-07",
+            "originalRequestAlias": "request-07",
+            "replayed": false,
+            "code": null
+          }
+        ],
+        "versionBefore": 0,
+        "ledger": {
+          "version": 1,
+          "events": 1,
+          "holds": 1,
+          "committedAtA": 4,
+          "usableAtA": 0,
+          "g4Unchanged": true,
+          "p2Unchanged": true
+        },
+        "durableApprovalReceipts": 1,
+        "retry": {
+          "originalReceipt": true,
+          "changedBodyStatus": 409,
+          "ledgerUnchanged": true
+        }
+      },
+      {
+        "alias": "distinct-04",
+        "mode": "distinct",
+        "passed": true,
+        "samePreview": true,
+        "attempts": [
+          {
+            "sentAtUtc": "2026-12-18T06:35:07.866437+00:00",
+            "http": 409,
+            "receivedAtUtc": "2026-12-18T06:35:08.098763+00:00",
+            "durationMs": 232.35,
+            "requestAlias": "request-08",
+            "originalRequestAlias": null,
+            "replayed": null,
+            "code": "STALE_VERSION"
+          },
+          {
+            "sentAtUtc": "2026-12-18T06:35:07.866109+00:00",
+            "http": 200,
+            "receivedAtUtc": "2026-12-18T06:35:08.073677+00:00",
+            "durationMs": 207.6,
+            "requestAlias": "request-09",
+            "originalRequestAlias": "request-09",
+            "replayed": false,
+            "code": null
+          }
+        ],
+        "versionBefore": 0,
+        "ledger": {
+          "version": 1,
+          "events": 1,
+          "holds": 1,
+          "committedAtA": 4,
+          "usableAtA": 0,
+          "g4Unchanged": true,
+          "p2Unchanged": true
+        },
+        "durableApprovalReceipts": 1,
+        "retry": {
+          "originalReceipt": true,
+          "changedBodyStatus": 409,
+          "ledgerUnchanged": true
+        }
+      },
+      {
+        "alias": "distinct-05",
+        "mode": "distinct",
+        "passed": true,
+        "samePreview": true,
+        "attempts": [
+          {
+            "sentAtUtc": "2026-12-18T06:35:13.359594+00:00",
+            "http": 409,
+            "receivedAtUtc": "2026-12-18T06:35:13.715456+00:00",
+            "durationMs": 355.9,
+            "requestAlias": "request-10",
+            "originalRequestAlias": null,
+            "replayed": null,
+            "code": "STALE_VERSION"
+          },
+          {
+            "sentAtUtc": "2026-12-18T06:35:13.359350+00:00",
+            "http": 200,
+            "receivedAtUtc": "2026-12-18T06:35:13.675538+00:00",
+            "durationMs": 316.26,
+            "requestAlias": "request-11",
+            "originalRequestAlias": "request-11",
+            "replayed": false,
+            "code": null
+          }
+        ],
+        "versionBefore": 0,
+        "ledger": {
+          "version": 1,
+          "events": 1,
+          "holds": 1,
+          "committedAtA": 4,
+          "usableAtA": 0,
+          "g4Unchanged": true,
+          "p2Unchanged": true
+        },
+        "durableApprovalReceipts": 1,
+        "retry": {
+          "originalReceipt": true,
+          "changedBodyStatus": 409,
+          "ledgerUnchanged": true
+        }
+      },
+      {
+        "alias": "distinct-06",
+        "mode": "distinct",
+        "passed": true,
+        "samePreview": true,
+        "attempts": [
+          {
+            "sentAtUtc": "2026-12-18T06:35:19.116037+00:00",
+            "http": 409,
+            "receivedAtUtc": "2026-12-18T06:35:19.373956+00:00",
+            "durationMs": 257.95,
+            "requestAlias": "request-12",
+            "originalRequestAlias": null,
+            "replayed": null,
+            "code": "STALE_VERSION"
+          },
+          {
+            "sentAtUtc": "2026-12-18T06:35:19.115762+00:00",
+            "http": 200,
+            "receivedAtUtc": "2026-12-18T06:35:19.330607+00:00",
+            "durationMs": 214.87,
+            "requestAlias": "request-13",
+            "originalRequestAlias": "request-13",
+            "replayed": false,
+            "code": null
+          }
+        ],
+        "versionBefore": 0,
+        "ledger": {
+          "version": 1,
+          "events": 1,
+          "holds": 1,
+          "committedAtA": 4,
+          "usableAtA": 0,
+          "g4Unchanged": true,
+          "p2Unchanged": true
+        },
+        "durableApprovalReceipts": 1,
+        "retry": {
+          "originalReceipt": true,
+          "changedBodyStatus": 409,
+          "ledgerUnchanged": true
+        }
+      },
+      {
+        "alias": "distinct-07",
+        "mode": "distinct",
+        "passed": true,
+        "samePreview": true,
+        "attempts": [
+          {
+            "sentAtUtc": "2026-12-18T06:35:24.901393+00:00",
+            "http": 409,
+            "receivedAtUtc": "2026-12-18T06:35:25.143702+00:00",
+            "durationMs": 242.35,
+            "requestAlias": "request-14",
+            "originalRequestAlias": null,
+            "replayed": null,
+            "code": "STALE_VERSION"
+          },
+          {
+            "sentAtUtc": "2026-12-18T06:35:24.901089+00:00",
+            "http": 200,
+            "receivedAtUtc": "2026-12-18T06:35:25.115255+00:00",
+            "durationMs": 214.19,
+            "requestAlias": "request-15",
+            "originalRequestAlias": "request-15",
+            "replayed": false,
+            "code": null
+          }
+        ],
+        "versionBefore": 0,
+        "ledger": {
+          "version": 1,
+          "events": 1,
+          "holds": 1,
+          "committedAtA": 4,
+          "usableAtA": 0,
+          "g4Unchanged": true,
+          "p2Unchanged": true
+        },
+        "durableApprovalReceipts": 1,
+        "retry": {
+          "originalReceipt": true,
+          "changedBodyStatus": 409,
+          "ledgerUnchanged": true
+        }
+      },
+      {
+        "alias": "distinct-08",
+        "mode": "distinct",
+        "passed": true,
+        "samePreview": true,
+        "attempts": [
+          {
+            "sentAtUtc": "2026-12-18T06:35:31.070144+00:00",
+            "http": 200,
+            "receivedAtUtc": "2026-12-18T06:35:31.305930+00:00",
+            "durationMs": 235.82,
+            "requestAlias": "request-16",
+            "originalRequestAlias": "request-16",
+            "replayed": false,
+            "code": null
+          },
+          {
+            "sentAtUtc": "2026-12-18T06:35:31.069925+00:00",
+            "http": 409,
+            "receivedAtUtc": "2026-12-18T06:35:31.345066+00:00",
+            "durationMs": 275.21,
+            "requestAlias": "request-17",
+            "originalRequestAlias": null,
+            "replayed": null,
+            "code": "STALE_VERSION"
+          }
+        ],
+        "versionBefore": 0,
+        "ledger": {
+          "version": 1,
+          "events": 1,
+          "holds": 1,
+          "committedAtA": 4,
+          "usableAtA": 0,
+          "g4Unchanged": true,
+          "p2Unchanged": true
+        },
+        "durableApprovalReceipts": 1,
+        "retry": {
+          "originalReceipt": true,
+          "changedBodyStatus": 409,
+          "ledgerUnchanged": true
+        }
+      },
+      {
+        "alias": "distinct-09",
+        "mode": "distinct",
+        "passed": true,
+        "samePreview": true,
+        "attempts": [
+          {
+            "sentAtUtc": "2026-12-18T06:35:36.848412+00:00",
+            "http": 200,
+            "receivedAtUtc": "2026-12-18T06:35:37.071054+00:00",
+            "durationMs": 222.69,
+            "requestAlias": "request-18",
+            "originalRequestAlias": "request-18",
+            "replayed": false,
+            "code": null
+          },
+          {
+            "sentAtUtc": "2026-12-18T06:35:36.848044+00:00",
+            "http": 409,
+            "receivedAtUtc": "2026-12-18T06:35:37.089545+00:00",
+            "durationMs": 241.53,
+            "requestAlias": "request-19",
+            "originalRequestAlias": null,
+            "replayed": null,
+            "code": "STALE_VERSION"
+          }
+        ],
+        "versionBefore": 0,
+        "ledger": {
+          "version": 1,
+          "events": 1,
+          "holds": 1,
+          "committedAtA": 4,
+          "usableAtA": 0,
+          "g4Unchanged": true,
+          "p2Unchanged": true
+        },
+        "durableApprovalReceipts": 1,
+        "retry": {
+          "originalReceipt": true,
+          "changedBodyStatus": 409,
+          "ledgerUnchanged": true
+        }
+      },
+      {
+        "alias": "distinct-10",
+        "mode": "distinct",
+        "passed": true,
+        "samePreview": true,
+        "attempts": [
+          {
+            "sentAtUtc": "2026-12-18T06:35:42.590281+00:00",
+            "http": 409,
+            "receivedAtUtc": "2026-12-18T06:35:42.838723+00:00",
+            "durationMs": 248.48,
+            "requestAlias": "request-20",
+            "originalRequestAlias": null,
+            "replayed": null,
+            "code": "STALE_VERSION"
+          },
+          {
+            "sentAtUtc": "2026-12-18T06:35:42.590096+00:00",
+            "http": 200,
+            "receivedAtUtc": "2026-12-18T06:35:42.810727+00:00",
+            "durationMs": 220.67,
+            "requestAlias": "request-21",
+            "originalRequestAlias": "request-21",
+            "replayed": false,
+            "code": null
+          }
+        ],
+        "versionBefore": 0,
+        "ledger": {
+          "version": 1,
+          "events": 1,
+          "holds": 1,
+          "committedAtA": 4,
+          "usableAtA": 0,
+          "g4Unchanged": true,
+          "p2Unchanged": true
+        },
+        "durableApprovalReceipts": 1,
+        "retry": {
+          "originalReceipt": true,
+          "changedBodyStatus": 409,
+          "ledgerUnchanged": true
+        }
+      },
+      {
+        "alias": "distinct-11",
+        "mode": "distinct",
+        "passed": true,
+        "samePreview": true,
+        "attempts": [
+          {
+            "sentAtUtc": "2026-12-18T06:35:48.209925+00:00",
+            "http": 409,
+            "receivedAtUtc": "2026-12-18T06:35:48.456523+00:00",
+            "durationMs": 246.64,
+            "requestAlias": "request-22",
+            "originalRequestAlias": null,
+            "replayed": null,
+            "code": "STALE_VERSION"
+          },
+          {
+            "sentAtUtc": "2026-12-18T06:35:48.209579+00:00",
+            "http": 200,
+            "receivedAtUtc": "2026-12-18T06:35:48.414165+00:00",
+            "durationMs": 204.64,
+            "requestAlias": "request-23",
+            "originalRequestAlias": "request-23",
+            "replayed": false,
+            "code": null
+          }
+        ],
+        "versionBefore": 0,
+        "ledger": {
+          "version": 1,
+          "events": 1,
+          "holds": 1,
+          "committedAtA": 4,
+          "usableAtA": 0,
+          "g4Unchanged": true,
+          "p2Unchanged": true
+        },
+        "durableApprovalReceipts": 1,
+        "retry": {
+          "originalReceipt": true,
+          "changedBodyStatus": 409,
+          "ledgerUnchanged": true
+        }
+      },
+      {
+        "alias": "distinct-12",
+        "mode": "distinct",
+        "passed": true,
+        "samePreview": true,
+        "attempts": [
+          {
+            "sentAtUtc": "2026-12-18T06:35:53.698730+00:00",
+            "http": 200,
+            "receivedAtUtc": "2026-12-18T06:35:53.909803+00:00",
+            "durationMs": 211.13,
+            "requestAlias": "request-24",
+            "originalRequestAlias": "request-24",
+            "replayed": false,
+            "code": null
+          },
+          {
+            "sentAtUtc": "2026-12-18T06:35:53.698354+00:00",
+            "http": 409,
+            "receivedAtUtc": "2026-12-18T06:35:53.939629+00:00",
+            "durationMs": 241.33,
+            "requestAlias": "request-25",
+            "originalRequestAlias": null,
+            "replayed": null,
+            "code": "STALE_VERSION"
+          }
+        ],
+        "versionBefore": 0,
+        "ledger": {
+          "version": 1,
+          "events": 1,
+          "holds": 1,
+          "committedAtA": 4,
+          "usableAtA": 0,
+          "g4Unchanged": true,
+          "p2Unchanged": true
+        },
+        "durableApprovalReceipts": 1,
+        "retry": {
+          "originalReceipt": true,
+          "changedBodyStatus": 409,
+          "ledgerUnchanged": true
+        }
+      },
+      {
+        "alias": "distinct-13",
+        "mode": "distinct",
+        "passed": true,
+        "samePreview": true,
+        "attempts": [
+          {
+            "sentAtUtc": "2026-12-18T06:35:59.233749+00:00",
+            "http": 200,
+            "receivedAtUtc": "2026-12-18T06:35:59.458612+00:00",
+            "durationMs": 224.9,
+            "requestAlias": "request-26",
+            "originalRequestAlias": "request-26",
+            "replayed": false,
+            "code": null
+          },
+          {
+            "sentAtUtc": "2026-12-18T06:35:59.233142+00:00",
+            "http": 409,
+            "receivedAtUtc": "2026-12-18T06:35:59.477956+00:00",
+            "durationMs": 244.86,
+            "requestAlias": "request-27",
+            "originalRequestAlias": null,
+            "replayed": null,
+            "code": "STALE_VERSION"
+          }
+        ],
+        "versionBefore": 0,
+        "ledger": {
+          "version": 1,
+          "events": 1,
+          "holds": 1,
+          "committedAtA": 4,
+          "usableAtA": 0,
+          "g4Unchanged": true,
+          "p2Unchanged": true
+        },
+        "durableApprovalReceipts": 1,
+        "retry": {
+          "originalReceipt": true,
+          "changedBodyStatus": 409,
+          "ledgerUnchanged": true
+        }
+      },
+      {
+        "alias": "distinct-14",
+        "mode": "distinct",
+        "passed": true,
+        "samePreview": true,
+        "attempts": [
+          {
+            "sentAtUtc": "2026-12-18T06:36:04.677982+00:00",
+            "http": 200,
+            "receivedAtUtc": "2026-12-18T06:36:04.889180+00:00",
+            "durationMs": 211.27,
+            "requestAlias": "request-28",
+            "originalRequestAlias": "request-28",
+            "replayed": false,
+            "code": null
+          },
+          {
+            "sentAtUtc": "2026-12-18T06:36:04.677534+00:00",
+            "http": 409,
+            "receivedAtUtc": "2026-12-18T06:36:04.932966+00:00",
+            "durationMs": 255.49,
+            "requestAlias": "request-29",
+            "originalRequestAlias": null,
+            "replayed": null,
+            "code": "STALE_VERSION"
+          }
+        ],
+        "versionBefore": 0,
+        "ledger": {
+          "version": 1,
+          "events": 1,
+          "holds": 1,
+          "committedAtA": 4,
+          "usableAtA": 0,
+          "g4Unchanged": true,
+          "p2Unchanged": true
+        },
+        "durableApprovalReceipts": 1,
+        "retry": {
+          "originalReceipt": true,
+          "changedBodyStatus": 409,
+          "ledgerUnchanged": true
+        }
+      },
+      {
+        "alias": "distinct-15",
+        "mode": "distinct",
+        "passed": true,
+        "samePreview": true,
+        "attempts": [
+          {
+            "sentAtUtc": "2026-12-18T06:36:10.508467+00:00",
+            "http": 409,
+            "receivedAtUtc": "2026-12-18T06:36:10.779379+00:00",
+            "durationMs": 270.97,
+            "requestAlias": "request-30",
+            "originalRequestAlias": null,
+            "replayed": null,
+            "code": "STALE_VERSION"
+          },
+          {
+            "sentAtUtc": "2026-12-18T06:36:10.507988+00:00",
+            "http": 200,
+            "receivedAtUtc": "2026-12-18T06:36:10.748859+00:00",
+            "durationMs": 240.91,
+            "requestAlias": "request-31",
+            "originalRequestAlias": "request-31",
+            "replayed": false,
+            "code": null
+          }
+        ],
+        "versionBefore": 0,
+        "ledger": {
+          "version": 1,
+          "events": 1,
+          "holds": 1,
+          "committedAtA": 4,
+          "usableAtA": 0,
+          "g4Unchanged": true,
+          "p2Unchanged": true
+        },
+        "durableApprovalReceipts": 1,
+        "retry": {
+          "originalReceipt": true,
+          "changedBodyStatus": 409,
+          "ledgerUnchanged": true
+        }
+      },
+      {
+        "alias": "distinct-16",
+        "mode": "distinct",
+        "passed": true,
+        "samePreview": true,
+        "attempts": [
+          {
+            "sentAtUtc": "2026-12-18T06:36:16.318724+00:00",
+            "http": 409,
+            "receivedAtUtc": "2026-12-18T06:36:16.555047+00:00",
+            "durationMs": 236.34,
+            "requestAlias": "request-32",
+            "originalRequestAlias": null,
+            "replayed": null,
+            "code": "STALE_VERSION"
+          },
+          {
+            "sentAtUtc": "2026-12-18T06:36:16.318513+00:00",
+            "http": 200,
+            "receivedAtUtc": "2026-12-18T06:36:16.534559+00:00",
+            "durationMs": 216.07,
+            "requestAlias": "request-33",
+            "originalRequestAlias": "request-33",
+            "replayed": false,
+            "code": null
+          }
+        ],
+        "versionBefore": 0,
+        "ledger": {
+          "version": 1,
+          "events": 1,
+          "holds": 1,
+          "committedAtA": 4,
+          "usableAtA": 0,
+          "g4Unchanged": true,
+          "p2Unchanged": true
+        },
+        "durableApprovalReceipts": 1,
+        "retry": {
+          "originalReceipt": true,
+          "changedBodyStatus": 409,
+          "ledgerUnchanged": true
+        }
+      },
+      {
+        "alias": "distinct-17",
+        "mode": "distinct",
+        "passed": true,
+        "samePreview": true,
+        "attempts": [
+          {
+            "sentAtUtc": "2026-12-18T06:36:22.483656+00:00",
+            "http": 409,
+            "receivedAtUtc": "2026-12-18T06:36:23.201173+00:00",
+            "durationMs": 717.56,
+            "requestAlias": "request-34",
+            "originalRequestAlias": null,
+            "replayed": null,
+            "code": "STALE_VERSION"
+          },
+          {
+            "sentAtUtc": "2026-12-18T06:36:22.483339+00:00",
+            "http": 200,
+            "receivedAtUtc": "2026-12-18T06:36:23.148085+00:00",
+            "durationMs": 664.8,
+            "requestAlias": "request-35",
+            "originalRequestAlias": "request-35",
+            "replayed": false,
+            "code": null
+          }
+        ],
+        "versionBefore": 0,
+        "ledger": {
+          "version": 1,
+          "events": 1,
+          "holds": 1,
+          "committedAtA": 4,
+          "usableAtA": 0,
+          "g4Unchanged": true,
+          "p2Unchanged": true
+        },
+        "durableApprovalReceipts": 1,
+        "retry": {
+          "originalReceipt": true,
+          "changedBodyStatus": 409,
+          "ledgerUnchanged": true
+        }
+      },
+      {
+        "alias": "distinct-18",
+        "mode": "distinct",
+        "passed": true,
+        "samePreview": true,
+        "attempts": [
+          {
+            "sentAtUtc": "2026-12-18T06:36:28.933237+00:00",
+            "http": 409,
+            "receivedAtUtc": "2026-12-18T06:36:29.177495+00:00",
+            "durationMs": 244.31,
+            "requestAlias": "request-36",
+            "originalRequestAlias": null,
+            "replayed": null,
+            "code": "STALE_VERSION"
+          },
+          {
+            "sentAtUtc": "2026-12-18T06:36:28.932912+00:00",
+            "http": 200,
+            "receivedAtUtc": "2026-12-18T06:36:29.154274+00:00",
+            "durationMs": 221.43,
+            "requestAlias": "request-37",
+            "originalRequestAlias": "request-37",
+            "replayed": false,
+            "code": null
+          }
+        ],
+        "versionBefore": 0,
+        "ledger": {
+          "version": 1,
+          "events": 1,
+          "holds": 1,
+          "committedAtA": 4,
+          "usableAtA": 0,
+          "g4Unchanged": true,
+          "p2Unchanged": true
+        },
+        "durableApprovalReceipts": 1,
+        "retry": {
+          "originalReceipt": true,
+          "changedBodyStatus": 409,
+          "ledgerUnchanged": true
+        }
+      },
+      {
+        "alias": "distinct-19",
+        "mode": "distinct",
+        "passed": true,
+        "samePreview": true,
+        "attempts": [
+          {
+            "sentAtUtc": "2026-12-18T06:36:34.862106+00:00",
+            "http": 200,
+            "receivedAtUtc": "2026-12-18T06:36:35.079549+00:00",
+            "durationMs": 217.49,
+            "requestAlias": "request-38",
+            "originalRequestAlias": "request-38",
+            "replayed": false,
+            "code": null
+          },
+          {
+            "sentAtUtc": "2026-12-18T06:36:34.861674+00:00",
+            "http": 409,
+            "receivedAtUtc": "2026-12-18T06:36:35.096070+00:00",
+            "durationMs": 234.46,
+            "requestAlias": "request-39",
+            "originalRequestAlias": null,
+            "replayed": null,
+            "code": "STALE_VERSION"
+          }
+        ],
+        "versionBefore": 0,
+        "ledger": {
+          "version": 1,
+          "events": 1,
+          "holds": 1,
+          "committedAtA": 4,
+          "usableAtA": 0,
+          "g4Unchanged": true,
+          "p2Unchanged": true
+        },
+        "durableApprovalReceipts": 1,
+        "retry": {
+          "originalReceipt": true,
+          "changedBodyStatus": 409,
+          "ledgerUnchanged": true
+        }
+      },
+      {
+        "alias": "distinct-20",
+        "mode": "distinct",
+        "passed": true,
+        "samePreview": true,
+        "attempts": [
+          {
+            "sentAtUtc": "2026-12-18T06:36:40.863282+00:00",
+            "http": 409,
+            "receivedAtUtc": "2026-12-18T06:36:41.163882+00:00",
+            "durationMs": 300.68,
+            "requestAlias": "request-40",
+            "originalRequestAlias": null,
+            "replayed": null,
+            "code": "STALE_VERSION"
+          },
+          {
+            "sentAtUtc": "2026-12-18T06:36:40.863042+00:00",
+            "http": 200,
+            "receivedAtUtc": "2026-12-18T06:36:41.135797+00:00",
+            "durationMs": 272.83,
+            "requestAlias": "request-41",
+            "originalRequestAlias": "request-41",
+            "replayed": false,
+            "code": null
+          }
+        ],
+        "versionBefore": 0,
+        "ledger": {
+          "version": 1,
+          "events": 1,
+          "holds": 1,
+          "committedAtA": 4,
+          "usableAtA": 0,
+          "g4Unchanged": true,
+          "p2Unchanged": true
+        },
+        "durableApprovalReceipts": 1,
+        "retry": {
+          "originalReceipt": true,
+          "changedBodyStatus": 409,
+          "ledgerUnchanged": true
+        }
+      },
+      {
+        "alias": "distinct-21",
+        "mode": "distinct",
+        "passed": true,
+        "samePreview": true,
+        "attempts": [
+          {
+            "sentAtUtc": "2026-12-18T06:36:46.592102+00:00",
+            "http": 200,
+            "receivedAtUtc": "2026-12-18T06:36:46.820171+00:00",
+            "durationMs": 228.1,
+            "requestAlias": "request-42",
+            "originalRequestAlias": "request-42",
+            "replayed": false,
+            "code": null
+          },
+          {
+            "sentAtUtc": "2026-12-18T06:36:46.591889+00:00",
+            "http": 409,
+            "receivedAtUtc": "2026-12-18T06:36:46.846602+00:00",
+            "durationMs": 254.74,
+            "requestAlias": "request-43",
+            "originalRequestAlias": null,
+            "replayed": null,
+            "code": "STALE_VERSION"
+          }
+        ],
+        "versionBefore": 0,
+        "ledger": {
+          "version": 1,
+          "events": 1,
+          "holds": 1,
+          "committedAtA": 4,
+          "usableAtA": 0,
+          "g4Unchanged": true,
+          "p2Unchanged": true
+        },
+        "durableApprovalReceipts": 1,
+        "retry": {
+          "originalReceipt": true,
+          "changedBodyStatus": 409,
+          "ledgerUnchanged": true
+        }
+      },
+      {
+        "alias": "distinct-22",
+        "mode": "distinct",
+        "passed": true,
+        "samePreview": true,
+        "attempts": [
+          {
+            "sentAtUtc": "2026-12-18T06:36:52.370228+00:00",
+            "http": 409,
+            "receivedAtUtc": "2026-12-18T06:36:52.683154+00:00",
+            "durationMs": 312.95,
+            "requestAlias": "request-44",
+            "originalRequestAlias": null,
+            "replayed": null,
+            "code": "STALE_VERSION"
+          },
+          {
+            "sentAtUtc": "2026-12-18T06:36:52.369735+00:00",
+            "http": 200,
+            "receivedAtUtc": "2026-12-18T06:36:52.660070+00:00",
+            "durationMs": 290.37,
+            "requestAlias": "request-45",
+            "originalRequestAlias": "request-45",
+            "replayed": false,
+            "code": null
+          }
+        ],
+        "versionBefore": 0,
+        "ledger": {
+          "version": 1,
+          "events": 1,
+          "holds": 1,
+          "committedAtA": 4,
+          "usableAtA": 0,
+          "g4Unchanged": true,
+          "p2Unchanged": true
+        },
+        "durableApprovalReceipts": 1,
+        "retry": {
+          "originalReceipt": true,
+          "changedBodyStatus": 409,
+          "ledgerUnchanged": true
+        }
+      },
+      {
+        "alias": "distinct-23",
+        "mode": "distinct",
+        "passed": true,
+        "samePreview": true,
+        "attempts": [
+          {
+            "sentAtUtc": "2026-12-18T06:36:58.693158+00:00",
+            "http": 409,
+            "receivedAtUtc": "2026-12-18T06:36:59.006555+00:00",
+            "durationMs": 313.44,
+            "requestAlias": "request-46",
+            "originalRequestAlias": null,
+            "replayed": null,
+            "code": "STALE_VERSION"
+          },
+          {
+            "sentAtUtc": "2026-12-18T06:36:58.692778+00:00",
+            "http": 200,
+            "receivedAtUtc": "2026-12-18T06:36:58.920995+00:00",
+            "durationMs": 228.25,
+            "requestAlias": "request-47",
+            "originalRequestAlias": "request-47",
+            "replayed": false,
+            "code": null
+          }
+        ],
+        "versionBefore": 0,
+        "ledger": {
+          "version": 1,
+          "events": 1,
+          "holds": 1,
+          "committedAtA": 4,
+          "usableAtA": 0,
+          "g4Unchanged": true,
+          "p2Unchanged": true
+        },
+        "durableApprovalReceipts": 1,
+        "retry": {
+          "originalReceipt": true,
+          "changedBodyStatus": 409,
+          "ledgerUnchanged": true
+        }
+      },
+      {
+        "alias": "distinct-24",
+        "mode": "distinct",
+        "passed": true,
+        "samePreview": true,
+        "attempts": [
+          {
+            "sentAtUtc": "2026-12-18T06:37:04.661498+00:00",
+            "http": 409,
+            "receivedAtUtc": "2026-12-18T06:37:04.885832+00:00",
+            "durationMs": 224.36,
+            "requestAlias": "request-48",
+            "originalRequestAlias": null,
+            "replayed": null,
+            "code": "STALE_VERSION"
+          },
+          {
+            "sentAtUtc": "2026-12-18T06:37:04.661352+00:00",
+            "http": 200,
+            "receivedAtUtc": "2026-12-18T06:37:04.876902+00:00",
+            "durationMs": 215.58,
+            "requestAlias": "request-49",
+            "originalRequestAlias": "request-49",
+            "replayed": false,
+            "code": null
+          }
+        ],
+        "versionBefore": 0,
+        "ledger": {
+          "version": 1,
+          "events": 1,
+          "holds": 1,
+          "committedAtA": 4,
+          "usableAtA": 0,
+          "g4Unchanged": true,
+          "p2Unchanged": true
+        },
+        "durableApprovalReceipts": 1,
+        "retry": {
+          "originalReceipt": true,
+          "changedBodyStatus": 409,
+          "ledgerUnchanged": true
+        }
+      },
+      {
+        "alias": "distinct-25",
+        "mode": "distinct",
+        "passed": true,
+        "samePreview": true,
+        "attempts": [
+          {
+            "sentAtUtc": "2026-12-18T06:37:10.983128+00:00",
+            "http": 200,
+            "receivedAtUtc": "2026-12-18T06:37:11.468566+00:00",
+            "durationMs": 485.56,
+            "requestAlias": "request-50",
+            "originalRequestAlias": "request-50",
+            "replayed": false,
+            "code": null
+          },
+          {
+            "sentAtUtc": "2026-12-18T06:37:10.982916+00:00",
+            "http": 409,
+            "receivedAtUtc": "2026-12-18T06:37:11.468867+00:00",
+            "durationMs": 485.98,
+            "requestAlias": "request-51",
+            "originalRequestAlias": null,
+            "replayed": null,
+            "code": "STALE_VERSION"
+          }
+        ],
+        "versionBefore": 0,
+        "ledger": {
+          "version": 1,
+          "events": 1,
+          "holds": 1,
+          "committedAtA": 4,
+          "usableAtA": 0,
+          "g4Unchanged": true,
+          "p2Unchanged": true
+        },
+        "durableApprovalReceipts": 1,
+        "retry": {
+          "originalReceipt": true,
+          "changedBodyStatus": 409,
+          "ledgerUnchanged": true
+        }
+      },
+      {
+        "alias": "distinct-26",
+        "mode": "distinct",
+        "passed": true,
+        "samePreview": true,
+        "attempts": [
+          {
+            "sentAtUtc": "2026-12-18T06:37:17.801937+00:00",
+            "http": 409,
+            "receivedAtUtc": "2026-12-18T06:37:18.039692+00:00",
+            "durationMs": 237.79,
+            "requestAlias": "request-52",
+            "originalRequestAlias": null,
+            "replayed": null,
+            "code": "STALE_VERSION"
+          },
+          {
+            "sentAtUtc": "2026-12-18T06:37:17.801680+00:00",
+            "http": 200,
+            "receivedAtUtc": "2026-12-18T06:37:18.029745+00:00",
+            "durationMs": 228.15,
+            "requestAlias": "request-53",
+            "originalRequestAlias": "request-53",
+            "replayed": false,
+            "code": null
+          }
+        ],
+        "versionBefore": 0,
+        "ledger": {
+          "version": 1,
+          "events": 1,
+          "holds": 1,
+          "committedAtA": 4,
+          "usableAtA": 0,
+          "g4Unchanged": true,
+          "p2Unchanged": true
+        },
+        "durableApprovalReceipts": 1,
+        "retry": {
+          "originalReceipt": true,
+          "changedBodyStatus": 409,
+          "ledgerUnchanged": true
+        }
+      },
+      {
+        "alias": "distinct-27",
+        "mode": "distinct",
+        "passed": true,
+        "samePreview": true,
+        "attempts": [
+          {
+            "sentAtUtc": "2026-12-18T06:37:24.103503+00:00",
+            "http": 409,
+            "receivedAtUtc": "2026-12-18T06:37:24.377475+00:00",
+            "durationMs": 274.03,
+            "requestAlias": "request-54",
+            "originalRequestAlias": null,
+            "replayed": null,
+            "code": "STALE_VERSION"
+          },
+          {
+            "sentAtUtc": "2026-12-18T06:37:24.103002+00:00",
+            "http": 200,
+            "receivedAtUtc": "2026-12-18T06:37:24.335845+00:00",
+            "durationMs": 232.92,
+            "requestAlias": "request-55",
+            "originalRequestAlias": "request-55",
+            "replayed": false,
+            "code": null
+          }
+        ],
+        "versionBefore": 0,
+        "ledger": {
+          "version": 1,
+          "events": 1,
+          "holds": 1,
+          "committedAtA": 4,
+          "usableAtA": 0,
+          "g4Unchanged": true,
+          "p2Unchanged": true
+        },
+        "durableApprovalReceipts": 1,
+        "retry": {
+          "originalReceipt": true,
+          "changedBodyStatus": 409,
+          "ledgerUnchanged": true
+        }
+      },
+      {
+        "alias": "distinct-28",
+        "mode": "distinct",
+        "passed": true,
+        "samePreview": true,
+        "attempts": [
+          {
+            "sentAtUtc": "2026-12-18T06:37:31.272892+00:00",
+            "http": 200,
+            "receivedAtUtc": "2026-12-18T06:37:31.517736+00:00",
+            "durationMs": 244.92,
+            "requestAlias": "request-56",
+            "originalRequestAlias": "request-56",
+            "replayed": false,
+            "code": null
+          },
+          {
+            "sentAtUtc": "2026-12-18T06:37:31.272504+00:00",
+            "http": 409,
+            "receivedAtUtc": "2026-12-18T06:37:31.536628+00:00",
+            "durationMs": 264.21,
+            "requestAlias": "request-57",
+            "originalRequestAlias": null,
+            "replayed": null,
+            "code": "STALE_VERSION"
+          }
+        ],
+        "versionBefore": 0,
+        "ledger": {
+          "version": 1,
+          "events": 1,
+          "holds": 1,
+          "committedAtA": 4,
+          "usableAtA": 0,
+          "g4Unchanged": true,
+          "p2Unchanged": true
+        },
+        "durableApprovalReceipts": 1,
+        "retry": {
+          "originalReceipt": true,
+          "changedBodyStatus": 409,
+          "ledgerUnchanged": true
+        }
+      },
+      {
+        "alias": "distinct-29",
+        "mode": "distinct",
+        "passed": true,
+        "samePreview": true,
+        "attempts": [
+          {
+            "sentAtUtc": "2026-12-18T06:37:37.986595+00:00",
+            "http": 200,
+            "receivedAtUtc": "2026-12-18T06:37:38.220221+00:00",
+            "durationMs": 233.68,
+            "requestAlias": "request-58",
+            "originalRequestAlias": "request-58",
+            "replayed": false,
+            "code": null
+          },
+          {
+            "sentAtUtc": "2026-12-18T06:37:37.986280+00:00",
+            "http": 409,
+            "receivedAtUtc": "2026-12-18T06:37:38.237250+00:00",
+            "durationMs": 251.02,
+            "requestAlias": "request-59",
+            "originalRequestAlias": null,
+            "replayed": null,
+            "code": "STALE_VERSION"
+          }
+        ],
+        "versionBefore": 0,
+        "ledger": {
+          "version": 1,
+          "events": 1,
+          "holds": 1,
+          "committedAtA": 4,
+          "usableAtA": 0,
+          "g4Unchanged": true,
+          "p2Unchanged": true
+        },
+        "durableApprovalReceipts": 1,
+        "retry": {
+          "originalReceipt": true,
+          "changedBodyStatus": 409,
+          "ledgerUnchanged": true
+        }
+      },
+      {
+        "alias": "distinct-30",
+        "mode": "distinct",
+        "passed": true,
+        "samePreview": true,
+        "attempts": [
+          {
+            "sentAtUtc": "2026-12-18T06:37:44.895859+00:00",
+            "http": 409,
+            "receivedAtUtc": "2026-12-18T06:37:45.124413+00:00",
+            "durationMs": 228.6,
+            "requestAlias": "request-60",
+            "originalRequestAlias": null,
+            "replayed": null,
+            "code": "STALE_VERSION"
+          },
+          {
+            "sentAtUtc": "2026-12-18T06:37:44.895361+00:00",
+            "http": 200,
+            "receivedAtUtc": "2026-12-18T06:37:45.117336+00:00",
+            "durationMs": 222.03,
+            "requestAlias": "request-61",
+            "originalRequestAlias": "request-61",
+            "replayed": false,
+            "code": null
+          }
+        ],
+        "versionBefore": 0,
+        "ledger": {
+          "version": 1,
+          "events": 1,
+          "holds": 1,
+          "committedAtA": 4,
+          "usableAtA": 0,
+          "g4Unchanged": true,
+          "p2Unchanged": true
+        },
+        "durableApprovalReceipts": 1,
+        "retry": {
+          "originalReceipt": true,
+          "changedBodyStatus": 409,
+          "ledgerUnchanged": true
+        }
+      },
+      {
+        "alias": "distinct-31",
+        "mode": "distinct",
+        "passed": true,
+        "samePreview": true,
+        "attempts": [
+          {
+            "sentAtUtc": "2026-12-18T06:37:51.064918+00:00",
+            "http": 200,
+            "receivedAtUtc": "2026-12-18T06:37:51.291174+00:00",
+            "durationMs": 226.31,
+            "requestAlias": "request-62",
+            "originalRequestAlias": "request-62",
+            "replayed": false,
+            "code": null
+          },
+          {
+            "sentAtUtc": "2026-12-18T06:37:51.064516+00:00",
+            "http": 409,
+            "receivedAtUtc": "2026-12-18T06:37:51.305781+00:00",
+            "durationMs": 241.29,
+            "requestAlias": "request-63",
+            "originalRequestAlias": null,
+            "replayed": null,
+            "code": "STALE_VERSION"
+          }
+        ],
+        "versionBefore": 0,
+        "ledger": {
+          "version": 1,
+          "events": 1,
+          "holds": 1,
+          "committedAtA": 4,
+          "usableAtA": 0,
+          "g4Unchanged": true,
+          "p2Unchanged": true
+        },
+        "durableApprovalReceipts": 1,
+        "retry": {
+          "originalReceipt": true,
+          "changedBodyStatus": 409,
+          "ledgerUnchanged": true
+        }
+      },
+      {
+        "alias": "distinct-32",
+        "mode": "distinct",
+        "passed": true,
+        "samePreview": true,
+        "attempts": [
+          {
+            "sentAtUtc": "2026-12-18T06:37:59.708701+00:00",
+            "http": 200,
+            "receivedAtUtc": "2026-12-18T06:37:59.934294+00:00",
+            "durationMs": 225.61,
+            "requestAlias": "request-64",
+            "originalRequestAlias": "request-64",
+            "replayed": false,
+            "code": null
+          },
+          {
+            "sentAtUtc": "2026-12-18T06:37:59.708409+00:00",
+            "http": 409,
+            "receivedAtUtc": "2026-12-18T06:37:59.955560+00:00",
+            "durationMs": 247.17,
+            "requestAlias": "request-65",
+            "originalRequestAlias": null,
+            "replayed": null,
+            "code": "STALE_VERSION"
+          }
+        ],
+        "versionBefore": 0,
+        "ledger": {
+          "version": 1,
+          "events": 1,
+          "holds": 1,
+          "committedAtA": 4,
+          "usableAtA": 0,
+          "g4Unchanged": true,
+          "p2Unchanged": true
+        },
+        "durableApprovalReceipts": 1,
+        "retry": {
+          "originalReceipt": true,
+          "changedBodyStatus": 409,
+          "ledgerUnchanged": true
+        }
+      },
+      {
+        "alias": "distinct-33",
+        "mode": "distinct",
+        "passed": true,
+        "samePreview": true,
+        "attempts": [
+          {
+            "sentAtUtc": "2026-12-18T06:38:06.334860+00:00",
+            "http": 409,
+            "receivedAtUtc": "2026-12-18T06:38:06.599156+00:00",
+            "durationMs": 264.42,
+            "requestAlias": "request-66",
+            "originalRequestAlias": null,
+            "replayed": null,
+            "code": "STALE_VERSION"
+          },
+          {
+            "sentAtUtc": "2026-12-18T06:38:06.334523+00:00",
+            "http": 200,
+            "receivedAtUtc": "2026-12-18T06:38:06.566862+00:00",
+            "durationMs": 232.38,
+            "requestAlias": "request-67",
+            "originalRequestAlias": "request-67",
+            "replayed": false,
+            "code": null
+          }
+        ],
+        "versionBefore": 0,
+        "ledger": {
+          "version": 1,
+          "events": 1,
+          "holds": 1,
+          "committedAtA": 4,
+          "usableAtA": 0,
+          "g4Unchanged": true,
+          "p2Unchanged": true
+        },
+        "durableApprovalReceipts": 1,
+        "retry": {
+          "originalReceipt": true,
+          "changedBodyStatus": 409,
+          "ledgerUnchanged": true
+        }
+      },
+      {
+        "alias": "distinct-34",
+        "mode": "distinct",
+        "passed": true,
+        "samePreview": true,
+        "attempts": [
+          {
+            "sentAtUtc": "2026-12-18T06:38:12.296813+00:00",
+            "http": 200,
+            "receivedAtUtc": "2026-12-18T06:38:12.528464+00:00",
+            "durationMs": 231.68,
+            "requestAlias": "request-68",
+            "originalRequestAlias": "request-68",
+            "replayed": false,
+            "code": null
+          },
+          {
+            "sentAtUtc": "2026-12-18T06:38:12.296672+00:00",
+            "http": 409,
+            "receivedAtUtc": "2026-12-18T06:38:12.560896+00:00",
+            "durationMs": 264.26,
+            "requestAlias": "request-69",
+            "originalRequestAlias": null,
+            "replayed": null,
+            "code": "STALE_VERSION"
+          }
+        ],
+        "versionBefore": 0,
+        "ledger": {
+          "version": 1,
+          "events": 1,
+          "holds": 1,
+          "committedAtA": 4,
+          "usableAtA": 0,
+          "g4Unchanged": true,
+          "p2Unchanged": true
+        },
+        "durableApprovalReceipts": 1,
+        "retry": {
+          "originalReceipt": true,
+          "changedBodyStatus": 409,
+          "ledgerUnchanged": true
+        }
+      },
+      {
+        "alias": "distinct-35",
+        "mode": "distinct",
+        "passed": true,
+        "samePreview": true,
+        "attempts": [
+          {
+            "sentAtUtc": "2026-12-18T06:38:18.838881+00:00",
+            "http": 200,
+            "receivedAtUtc": "2026-12-18T06:38:19.111071+00:00",
+            "durationMs": 272.24,
+            "requestAlias": "request-70",
+            "originalRequestAlias": "request-70",
+            "replayed": false,
+            "code": null
+          },
+          {
+            "sentAtUtc": "2026-12-18T06:38:18.838604+00:00",
+            "http": 409,
+            "receivedAtUtc": "2026-12-18T06:38:19.138349+00:00",
+            "durationMs": 299.8,
+            "requestAlias": "request-71",
+            "originalRequestAlias": null,
+            "replayed": null,
+            "code": "STALE_VERSION"
+          }
+        ],
+        "versionBefore": 0,
+        "ledger": {
+          "version": 1,
+          "events": 1,
+          "holds": 1,
+          "committedAtA": 4,
+          "usableAtA": 0,
+          "g4Unchanged": true,
+          "p2Unchanged": true
+        },
+        "durableApprovalReceipts": 1,
+        "retry": {
+          "originalReceipt": true,
+          "changedBodyStatus": 409,
+          "ledgerUnchanged": true
+        }
+      },
+      {
+        "alias": "distinct-36",
+        "mode": "distinct",
+        "passed": true,
+        "samePreview": true,
+        "attempts": [
+          {
+            "sentAtUtc": "2026-12-18T06:38:25.200878+00:00",
+            "http": 409,
+            "receivedAtUtc": "2026-12-18T06:38:25.419561+00:00",
+            "durationMs": 218.73,
+            "requestAlias": "request-72",
+            "originalRequestAlias": null,
+            "replayed": null,
+            "code": "STALE_VERSION"
+          },
+          {
+            "sentAtUtc": "2026-12-18T06:38:25.200396+00:00",
+            "http": 200,
+            "receivedAtUtc": "2026-12-18T06:38:25.422730+00:00",
+            "durationMs": 222.35,
+            "requestAlias": "request-73",
+            "originalRequestAlias": "request-73",
+            "replayed": false,
+            "code": null
+          }
+        ],
+        "versionBefore": 0,
+        "ledger": {
+          "version": 1,
+          "events": 1,
+          "holds": 1,
+          "committedAtA": 4,
+          "usableAtA": 0,
+          "g4Unchanged": true,
+          "p2Unchanged": true
+        },
+        "durableApprovalReceipts": 1,
+        "retry": {
+          "originalReceipt": true,
+          "changedBodyStatus": 409,
+          "ledgerUnchanged": true
+        }
+      },
+      {
+        "alias": "distinct-37",
+        "mode": "distinct",
+        "passed": true,
+        "samePreview": true,
+        "attempts": [
+          {
+            "sentAtUtc": "2026-12-18T06:38:32.817236+00:00",
+            "http": 200,
+            "receivedAtUtc": "2026-12-18T06:38:33.109293+00:00",
+            "durationMs": 292.1,
+            "requestAlias": "request-74",
+            "originalRequestAlias": "request-74",
+            "replayed": false,
+            "code": null
+          },
+          {
+            "sentAtUtc": "2026-12-18T06:38:32.817111+00:00",
+            "http": 409,
+            "receivedAtUtc": "2026-12-18T06:38:33.152977+00:00",
+            "durationMs": 335.89,
+            "requestAlias": "request-75",
+            "originalRequestAlias": null,
+            "replayed": null,
+            "code": "STALE_VERSION"
+          }
+        ],
+        "versionBefore": 0,
+        "ledger": {
+          "version": 1,
+          "events": 1,
+          "holds": 1,
+          "committedAtA": 4,
+          "usableAtA": 0,
+          "g4Unchanged": true,
+          "p2Unchanged": true
+        },
+        "durableApprovalReceipts": 1,
+        "retry": {
+          "originalReceipt": true,
+          "changedBodyStatus": 409,
+          "ledgerUnchanged": true
+        }
+      },
+      {
+        "alias": "distinct-38",
+        "mode": "distinct",
+        "passed": true,
+        "samePreview": true,
+        "attempts": [
+          {
+            "sentAtUtc": "2026-12-18T06:38:38.982655+00:00",
+            "http": 200,
+            "receivedAtUtc": "2026-12-18T06:38:39.229478+00:00",
+            "durationMs": 246.9,
+            "requestAlias": "request-76",
+            "originalRequestAlias": "request-76",
+            "replayed": false,
+            "code": null
+          },
+          {
+            "sentAtUtc": "2026-12-18T06:38:38.982326+00:00",
+            "http": 409,
+            "receivedAtUtc": "2026-12-18T06:38:39.253019+00:00",
+            "durationMs": 270.75,
+            "requestAlias": "request-77",
+            "originalRequestAlias": null,
+            "replayed": null,
+            "code": "STALE_VERSION"
+          }
+        ],
+        "versionBefore": 0,
+        "ledger": {
+          "version": 1,
+          "events": 1,
+          "holds": 1,
+          "committedAtA": 4,
+          "usableAtA": 0,
+          "g4Unchanged": true,
+          "p2Unchanged": true
+        },
+        "durableApprovalReceipts": 1,
+        "retry": {
+          "originalReceipt": true,
+          "changedBodyStatus": 409,
+          "ledgerUnchanged": true
+        }
+      },
+      {
+        "alias": "distinct-39",
+        "mode": "distinct",
+        "passed": true,
+        "samePreview": true,
+        "attempts": [
+          {
+            "sentAtUtc": "2026-12-18T06:38:45.204144+00:00",
+            "http": 409,
+            "receivedAtUtc": "2026-12-18T06:38:45.479722+00:00",
+            "durationMs": 275.66,
+            "requestAlias": "request-78",
+            "originalRequestAlias": null,
+            "replayed": null,
+            "code": "STALE_VERSION"
+          },
+          {
+            "sentAtUtc": "2026-12-18T06:38:45.203840+00:00",
+            "http": 200,
+            "receivedAtUtc": "2026-12-18T06:38:45.441129+00:00",
+            "durationMs": 237.44,
+            "requestAlias": "request-79",
+            "originalRequestAlias": "request-79",
+            "replayed": false,
+            "code": null
+          }
+        ],
+        "versionBefore": 0,
+        "ledger": {
+          "version": 1,
+          "events": 1,
+          "holds": 1,
+          "committedAtA": 4,
+          "usableAtA": 0,
+          "g4Unchanged": true,
+          "p2Unchanged": true
+        },
+        "durableApprovalReceipts": 1,
+        "retry": {
+          "originalReceipt": true,
+          "changedBodyStatus": 409,
+          "ledgerUnchanged": true
+        }
+      },
+      {
+        "alias": "distinct-40",
+        "mode": "distinct",
+        "passed": true,
+        "samePreview": true,
+        "attempts": [
+          {
+            "sentAtUtc": "2026-12-18T06:38:51.508570+00:00",
+            "http": 200,
+            "receivedAtUtc": "2026-12-18T06:38:51.754592+00:00",
+            "durationMs": 246.05,
+            "requestAlias": "request-80",
+            "originalRequestAlias": "request-80",
+            "replayed": false,
+            "code": null
+          },
+          {
+            "sentAtUtc": "2026-12-18T06:38:51.508430+00:00",
+            "http": 409,
+            "receivedAtUtc": "2026-12-18T06:38:51.778831+00:00",
+            "durationMs": 270.43,
+            "requestAlias": "request-81",
+            "originalRequestAlias": null,
+            "replayed": null,
+            "code": "STALE_VERSION"
+          }
+        ],
+        "versionBefore": 0,
+        "ledger": {
+          "version": 1,
+          "events": 1,
+          "holds": 1,
+          "committedAtA": 4,
+          "usableAtA": 0,
+          "g4Unchanged": true,
+          "p2Unchanged": true
+        },
+        "durableApprovalReceipts": 1,
+        "retry": {
+          "originalReceipt": true,
+          "changedBodyStatus": 409,
+          "ledgerUnchanged": true
+        }
+      },
+      {
+        "alias": "distinct-41",
+        "mode": "distinct",
+        "passed": true,
+        "samePreview": true,
+        "attempts": [
+          {
+            "sentAtUtc": "2026-12-18T06:38:58.135745+00:00",
+            "http": 200,
+            "receivedAtUtc": "2026-12-18T06:38:58.381586+00:00",
+            "durationMs": 245.9,
+            "requestAlias": "request-82",
+            "originalRequestAlias": "request-82",
+            "replayed": false,
+            "code": null
+          },
+          {
+            "sentAtUtc": "2026-12-18T06:38:58.135627+00:00",
+            "http": 409,
+            "receivedAtUtc": "2026-12-18T06:38:58.391828+00:00",
+            "durationMs": 256.23,
+            "requestAlias": "request-83",
+            "originalRequestAlias": null,
+            "replayed": null,
+            "code": "STALE_VERSION"
+          }
+        ],
+        "versionBefore": 0,
+        "ledger": {
+          "version": 1,
+          "events": 1,
+          "holds": 1,
+          "committedAtA": 4,
+          "usableAtA": 0,
+          "g4Unchanged": true,
+          "p2Unchanged": true
+        },
+        "durableApprovalReceipts": 1,
+        "retry": {
+          "originalReceipt": true,
+          "changedBodyStatus": 409,
+          "ledgerUnchanged": true
+        }
+      },
+      {
+        "alias": "distinct-42",
+        "mode": "distinct",
+        "passed": true,
+        "samePreview": true,
+        "attempts": [
+          {
+            "sentAtUtc": "2026-12-18T06:39:04.078319+00:00",
+            "http": 200,
+            "receivedAtUtc": "2026-12-18T06:39:04.318499+00:00",
+            "durationMs": 240.23,
+            "requestAlias": "request-84",
+            "originalRequestAlias": "request-84",
+            "replayed": false,
+            "code": null
+          },
+          {
+            "sentAtUtc": "2026-12-18T06:39:04.078001+00:00",
+            "http": 409,
+            "receivedAtUtc": "2026-12-18T06:39:04.338962+00:00",
+            "durationMs": 261.04,
+            "requestAlias": "request-85",
+            "originalRequestAlias": null,
+            "replayed": null,
+            "code": "STALE_VERSION"
+          }
+        ],
+        "versionBefore": 0,
+        "ledger": {
+          "version": 1,
+          "events": 1,
+          "holds": 1,
+          "committedAtA": 4,
+          "usableAtA": 0,
+          "g4Unchanged": true,
+          "p2Unchanged": true
+        },
+        "durableApprovalReceipts": 1,
+        "retry": {
+          "originalReceipt": true,
+          "changedBodyStatus": 409,
+          "ledgerUnchanged": true
+        }
+      },
+      {
+        "alias": "distinct-43",
+        "mode": "distinct",
+        "passed": true,
+        "samePreview": true,
+        "attempts": [
+          {
+            "sentAtUtc": "2026-12-18T06:39:10.156219+00:00",
+            "http": 409,
+            "receivedAtUtc": "2026-12-18T06:39:10.413971+00:00",
+            "durationMs": 257.78,
+            "requestAlias": "request-86",
+            "originalRequestAlias": null,
+            "replayed": null,
+            "code": "STALE_VERSION"
+          },
+          {
+            "sentAtUtc": "2026-12-18T06:39:10.156045+00:00",
+            "http": 200,
+            "receivedAtUtc": "2026-12-18T06:39:10.390183+00:00",
+            "durationMs": 234.16,
+            "requestAlias": "request-87",
+            "originalRequestAlias": "request-87",
+            "replayed": false,
+            "code": null
+          }
+        ],
+        "versionBefore": 0,
+        "ledger": {
+          "version": 1,
+          "events": 1,
+          "holds": 1,
+          "committedAtA": 4,
+          "usableAtA": 0,
+          "g4Unchanged": true,
+          "p2Unchanged": true
+        },
+        "durableApprovalReceipts": 1,
+        "retry": {
+          "originalReceipt": true,
+          "changedBodyStatus": 409,
+          "ledgerUnchanged": true
+        }
+      },
+      {
+        "alias": "distinct-44",
+        "mode": "distinct",
+        "passed": true,
+        "samePreview": true,
+        "attempts": [
+          {
+            "sentAtUtc": "2026-12-18T06:39:16.459331+00:00",
+            "http": 200,
+            "receivedAtUtc": "2026-12-18T06:39:17.071788+00:00",
+            "durationMs": 612.5,
+            "requestAlias": "request-88",
+            "originalRequestAlias": "request-88",
+            "replayed": false,
+            "code": null
+          },
+          {
+            "sentAtUtc": "2026-12-18T06:39:16.458958+00:00",
+            "http": 409,
+            "receivedAtUtc": "2026-12-18T06:39:17.111291+00:00",
+            "durationMs": 652.39,
+            "requestAlias": "request-89",
+            "originalRequestAlias": null,
+            "replayed": null,
+            "code": "STALE_VERSION"
+          }
+        ],
+        "versionBefore": 0,
+        "ledger": {
+          "version": 1,
+          "events": 1,
+          "holds": 1,
+          "committedAtA": 4,
+          "usableAtA": 0,
+          "g4Unchanged": true,
+          "p2Unchanged": true
+        },
+        "durableApprovalReceipts": 1,
+        "retry": {
+          "originalReceipt": true,
+          "changedBodyStatus": 409,
+          "ledgerUnchanged": true
+        }
+      },
+      {
+        "alias": "distinct-45",
+        "mode": "distinct",
+        "passed": true,
+        "samePreview": true,
+        "attempts": [
+          {
+            "sentAtUtc": "2026-12-18T06:39:23.272097+00:00",
+            "http": 200,
+            "receivedAtUtc": "2026-12-18T06:39:23.544081+00:00",
+            "durationMs": 272.03,
+            "requestAlias": "request-90",
+            "originalRequestAlias": "request-90",
+            "replayed": false,
+            "code": null
+          },
+          {
+            "sentAtUtc": "2026-12-18T06:39:23.271826+00:00",
+            "http": 409,
+            "receivedAtUtc": "2026-12-18T06:39:23.620169+00:00",
+            "durationMs": 348.38,
+            "requestAlias": "request-91",
+            "originalRequestAlias": null,
+            "replayed": null,
+            "code": "STALE_VERSION"
+          }
+        ],
+        "versionBefore": 0,
+        "ledger": {
+          "version": 1,
+          "events": 1,
+          "holds": 1,
+          "committedAtA": 4,
+          "usableAtA": 0,
+          "g4Unchanged": true,
+          "p2Unchanged": true
+        },
+        "durableApprovalReceipts": 1,
+        "retry": {
+          "originalReceipt": true,
+          "changedBodyStatus": 409,
+          "ledgerUnchanged": true
+        }
+      },
+      {
+        "alias": "distinct-46",
+        "mode": "distinct",
+        "passed": true,
+        "samePreview": true,
+        "attempts": [
+          {
+            "sentAtUtc": "2026-12-18T06:39:29.490232+00:00",
+            "http": 200,
+            "receivedAtUtc": "2026-12-18T06:39:30.515921+00:00",
+            "durationMs": 1025.77,
+            "requestAlias": "request-92",
+            "originalRequestAlias": "request-92",
+            "replayed": false,
+            "code": null
+          },
+          {
+            "sentAtUtc": "2026-12-18T06:39:29.489959+00:00",
+            "http": 409,
+            "receivedAtUtc": "2026-12-18T06:39:30.535761+00:00",
+            "durationMs": 1045.89,
+            "requestAlias": "request-93",
+            "originalRequestAlias": null,
+            "replayed": null,
+            "code": "STALE_VERSION"
+          }
+        ],
+        "versionBefore": 0,
+        "ledger": {
+          "version": 1,
+          "events": 1,
+          "holds": 1,
+          "committedAtA": 4,
+          "usableAtA": 0,
+          "g4Unchanged": true,
+          "p2Unchanged": true
+        },
+        "durableApprovalReceipts": 1,
+        "retry": {
+          "originalReceipt": true,
+          "changedBodyStatus": 409,
+          "ledgerUnchanged": true
+        }
+      },
+      {
+        "alias": "distinct-47",
+        "mode": "distinct",
+        "passed": true,
+        "samePreview": true,
+        "attempts": [
+          {
+            "sentAtUtc": "2026-12-18T06:39:36.401456+00:00",
+            "http": 409,
+            "receivedAtUtc": "2026-12-18T06:39:36.728963+00:00",
+            "durationMs": 327.56,
+            "requestAlias": "request-94",
+            "originalRequestAlias": null,
+            "replayed": null,
+            "code": "STALE_VERSION"
+          },
+          {
+            "sentAtUtc": "2026-12-18T06:39:36.401112+00:00",
+            "http": 200,
+            "receivedAtUtc": "2026-12-18T06:39:36.681606+00:00",
+            "durationMs": 280.56,
+            "requestAlias": "request-95",
+            "originalRequestAlias": "request-95",
+            "replayed": false,
+            "code": null
+          }
+        ],
+        "versionBefore": 0,
+        "ledger": {
+          "version": 1,
+          "events": 1,
+          "holds": 1,
+          "committedAtA": 4,
+          "usableAtA": 0,
+          "g4Unchanged": true,
+          "p2Unchanged": true
+        },
+        "durableApprovalReceipts": 1,
+        "retry": {
+          "originalReceipt": true,
+          "changedBodyStatus": 409,
+          "ledgerUnchanged": true
+        }
+      },
+      {
+        "alias": "distinct-48",
+        "mode": "distinct",
+        "passed": true,
+        "samePreview": true,
+        "attempts": [
+          {
+            "sentAtUtc": "2026-12-18T06:39:42.776005+00:00",
+            "http": 200,
+            "receivedAtUtc": "2026-12-18T06:39:43.035862+00:00",
+            "durationMs": 259.91,
+            "requestAlias": "request-96",
+            "originalRequestAlias": "request-96",
+            "replayed": false,
+            "code": null
+          },
+          {
+            "sentAtUtc": "2026-12-18T06:39:42.775729+00:00",
+            "http": 409,
+            "receivedAtUtc": "2026-12-18T06:39:43.083455+00:00",
+            "durationMs": 307.81,
+            "requestAlias": "request-97",
+            "originalRequestAlias": null,
+            "replayed": null,
+            "code": "STALE_VERSION"
+          }
+        ],
+        "versionBefore": 0,
+        "ledger": {
+          "version": 1,
+          "events": 1,
+          "holds": 1,
+          "committedAtA": 4,
+          "usableAtA": 0,
+          "g4Unchanged": true,
+          "p2Unchanged": true
+        },
+        "durableApprovalReceipts": 1,
+        "retry": {
+          "originalReceipt": true,
+          "changedBodyStatus": 409,
+          "ledgerUnchanged": true
+        }
+      },
+      {
+        "alias": "distinct-49",
+        "mode": "distinct",
+        "passed": true,
+        "samePreview": true,
+        "attempts": [
+          {
+            "sentAtUtc": "2026-12-18T06:39:48.880013+00:00",
+            "http": 200,
+            "receivedAtUtc": "2026-12-18T06:39:49.098595+00:00",
+            "durationMs": 218.61,
+            "requestAlias": "request-98",
+            "originalRequestAlias": "request-98",
+            "replayed": false,
+            "code": null
+          },
+          {
+            "sentAtUtc": "2026-12-18T06:39:48.879502+00:00",
+            "http": 409,
+            "receivedAtUtc": "2026-12-18T06:39:49.140942+00:00",
+            "durationMs": 261.46,
+            "requestAlias": "request-99",
+            "originalRequestAlias": null,
+            "replayed": null,
+            "code": "STALE_VERSION"
+          }
+        ],
+        "versionBefore": 0,
+        "ledger": {
+          "version": 1,
+          "events": 1,
+          "holds": 1,
+          "committedAtA": 4,
+          "usableAtA": 0,
+          "g4Unchanged": true,
+          "p2Unchanged": true
+        },
+        "durableApprovalReceipts": 1,
+        "retry": {
+          "originalReceipt": true,
+          "changedBodyStatus": 409,
+          "ledgerUnchanged": true
+        }
+      },
+      {
+        "alias": "distinct-50",
+        "mode": "distinct",
+        "passed": true,
+        "samePreview": true,
+        "attempts": [
+          {
+            "sentAtUtc": "2026-12-18T06:39:54.915994+00:00",
+            "http": 200,
+            "receivedAtUtc": "2026-12-18T06:39:55.153939+00:00",
+            "durationMs": 237.98,
+            "requestAlias": "request-100",
+            "originalRequestAlias": "request-100",
+            "replayed": false,
+            "code": null
+          },
+          {
+            "sentAtUtc": "2026-12-18T06:39:54.915617+00:00",
+            "http": 409,
+            "receivedAtUtc": "2026-12-18T06:39:55.200801+00:00",
+            "durationMs": 285.22,
+            "requestAlias": "request-101",
+            "originalRequestAlias": null,
+            "replayed": null,
+            "code": "STALE_VERSION"
+          }
+        ],
+        "versionBefore": 0,
+        "ledger": {
+          "version": 1,
+          "events": 1,
+          "holds": 1,
+          "committedAtA": 4,
+          "usableAtA": 0,
+          "g4Unchanged": true,
+          "p2Unchanged": true
+        },
+        "durableApprovalReceipts": 1,
+        "retry": {
+          "originalReceipt": true,
+          "changedBodyStatus": 409,
+          "ledgerUnchanged": true
+        }
+      },
+      {
+        "alias": "identical-01",
+        "mode": "identical",
+        "passed": true,
+        "samePreview": true,
+        "attempts": [
+          {
+            "sentAtUtc": "2026-12-18T06:40:00.977520+00:00",
+            "http": 200,
+            "receivedAtUtc": "2026-12-18T06:40:01.242701+00:00",
+            "durationMs": 265.25,
+            "requestAlias": "request-102",
+            "originalRequestAlias": "request-103",
+            "replayed": true,
+            "code": null
+          },
+          {
+            "sentAtUtc": "2026-12-18T06:40:00.977098+00:00",
+            "http": 200,
+            "receivedAtUtc": "2026-12-18T06:40:01.212596+00:00",
+            "durationMs": 235.57,
+            "requestAlias": "request-103",
+            "originalRequestAlias": "request-103",
+            "replayed": false,
+            "code": null
+          }
+        ],
+        "versionBefore": 0,
+        "ledger": {
+          "version": 1,
+          "events": 1,
+          "holds": 1,
+          "committedAtA": 4,
+          "usableAtA": 0,
+          "g4Unchanged": true,
+          "p2Unchanged": true
+        },
+        "durableApprovalReceipts": 1,
+        "retry": {
+          "originalReceipt": true,
+          "changedBodyStatus": 409,
+          "ledgerUnchanged": true
+        },
+        "trace": {
+          "approval": {
+            "requestAlias": "request-103",
+            "status": 200,
+            "replayed": false,
+            "originalRequestAlias": "request-103"
+          },
+          "replay": {
+            "requestAlias": "request-104",
+            "status": 200,
+            "replayed": true,
+            "originalRequestAlias": "request-103"
+          },
+          "storedReceiptRequestAlias": "request-103"
+        }
+      },
+      {
+        "alias": "identical-02",
+        "mode": "identical",
+        "passed": true,
+        "samePreview": true,
+        "attempts": [
+          {
+            "sentAtUtc": "2026-12-18T06:40:15.259664+00:00",
+            "http": 200,
+            "receivedAtUtc": "2026-12-18T06:40:15.622022+00:00",
+            "durationMs": 362.41,
+            "requestAlias": "request-105",
+            "originalRequestAlias": "request-106",
+            "replayed": true,
+            "code": null
+          },
+          {
+            "sentAtUtc": "2026-12-18T06:40:15.259460+00:00",
+            "http": 200,
+            "receivedAtUtc": "2026-12-18T06:40:15.592424+00:00",
+            "durationMs": 333.03,
+            "requestAlias": "request-106",
+            "originalRequestAlias": "request-106",
+            "replayed": false,
+            "code": null
+          }
+        ],
+        "versionBefore": 0,
+        "ledger": {
+          "version": 1,
+          "events": 1,
+          "holds": 1,
+          "committedAtA": 4,
+          "usableAtA": 0,
+          "g4Unchanged": true,
+          "p2Unchanged": true
+        },
+        "durableApprovalReceipts": 1,
+        "retry": {
+          "originalReceipt": true,
+          "changedBodyStatus": 409,
+          "ledgerUnchanged": true
+        }
+      },
+      {
+        "alias": "identical-03",
+        "mode": "identical",
+        "passed": true,
+        "samePreview": true,
+        "attempts": [
+          {
+            "sentAtUtc": "2026-12-18T06:40:21.892518+00:00",
+            "http": 200,
+            "receivedAtUtc": "2026-12-18T06:40:22.144891+00:00",
+            "durationMs": 252.41,
+            "requestAlias": "request-107",
+            "originalRequestAlias": "request-107",
+            "replayed": false,
+            "code": null
+          },
+          {
+            "sentAtUtc": "2026-12-18T06:40:21.892100+00:00",
+            "http": 200,
+            "receivedAtUtc": "2026-12-18T06:40:22.184681+00:00",
+            "durationMs": 292.62,
+            "requestAlias": "request-108",
+            "originalRequestAlias": "request-107",
+            "replayed": true,
+            "code": null
+          }
+        ],
+        "versionBefore": 0,
+        "ledger": {
+          "version": 1,
+          "events": 1,
+          "holds": 1,
+          "committedAtA": 4,
+          "usableAtA": 0,
+          "g4Unchanged": true,
+          "p2Unchanged": true
+        },
+        "durableApprovalReceipts": 1,
+        "retry": {
+          "originalReceipt": true,
+          "changedBodyStatus": 409,
+          "ledgerUnchanged": true
+        }
+      },
+      {
+        "alias": "identical-04",
+        "mode": "identical",
+        "passed": true,
+        "samePreview": true,
+        "attempts": [
+          {
+            "sentAtUtc": "2026-12-18T06:40:28.252197+00:00",
+            "http": 200,
+            "receivedAtUtc": "2026-12-18T06:40:28.478963+00:00",
+            "durationMs": 226.83,
+            "requestAlias": "request-109",
+            "originalRequestAlias": "request-109",
+            "replayed": false,
+            "code": null
+          },
+          {
+            "sentAtUtc": "2026-12-18T06:40:28.251892+00:00",
+            "http": 200,
+            "receivedAtUtc": "2026-12-18T06:40:28.499045+00:00",
+            "durationMs": 247.22,
+            "requestAlias": "request-110",
+            "originalRequestAlias": "request-109",
+            "replayed": true,
+            "code": null
+          }
+        ],
+        "versionBefore": 0,
+        "ledger": {
+          "version": 1,
+          "events": 1,
+          "holds": 1,
+          "committedAtA": 4,
+          "usableAtA": 0,
+          "g4Unchanged": true,
+          "p2Unchanged": true
+        },
+        "durableApprovalReceipts": 1,
+        "retry": {
+          "originalReceipt": true,
+          "changedBodyStatus": 409,
+          "ledgerUnchanged": true
+        }
+      },
+      {
+        "alias": "identical-05",
+        "mode": "identical",
+        "passed": true,
+        "samePreview": true,
+        "attempts": [
+          {
+            "sentAtUtc": "2026-12-18T06:40:35.426172+00:00",
+            "http": 200,
+            "receivedAtUtc": "2026-12-18T06:40:35.685921+00:00",
+            "durationMs": 259.81,
+            "requestAlias": "request-111",
+            "originalRequestAlias": "request-112",
+            "replayed": true,
+            "code": null
+          },
+          {
+            "sentAtUtc": "2026-12-18T06:40:35.425777+00:00",
+            "http": 200,
+            "receivedAtUtc": "2026-12-18T06:40:35.666385+00:00",
+            "durationMs": 240.68,
+            "requestAlias": "request-112",
+            "originalRequestAlias": "request-112",
+            "replayed": false,
+            "code": null
+          }
+        ],
+        "versionBefore": 0,
+        "ledger": {
+          "version": 1,
+          "events": 1,
+          "holds": 1,
+          "committedAtA": 4,
+          "usableAtA": 0,
+          "g4Unchanged": true,
+          "p2Unchanged": true
+        },
+        "durableApprovalReceipts": 1,
+        "retry": {
+          "originalReceipt": true,
+          "changedBodyStatus": 409,
+          "ledgerUnchanged": true
+        }
+      }
+    ],
+    "startedAtUtc": "2026-12-18T06:34:38.920013+00:00",
+    "checkedAtUtc": "2026-12-18T06:40:38.336255+00:00",
+    "passed": 55,
+    "failed": 0,
+    "statistics": {
+      "distinct": {
+        "pairs": 50,
+        "cleanPairs": 50,
+        "pairsWithFailure": 0,
+        "recordedAttempts": 100,
+        "httpResponses": 100,
+        "p50ClientElapsedMs": 246.34,
+        "p95ClientElapsedMs": 612.5,
+        "maxClientElapsedMs": 1045.89,
+        "maxClientDispatchGapMs": 0.607,
+        "responsesOverTwoSeconds": [],
+        "failures": []
+      },
+      "identical": {
+        "pairs": 5,
+        "cleanPairs": 5,
+        "pairsWithFailure": 0,
+        "recordedAttempts": 10,
+        "httpResponses": 10,
+        "p50ClientElapsedMs": 256.11,
+        "p95ClientElapsedMs": 362.41,
+        "maxClientElapsedMs": 362.41,
+        "maxClientDispatchGapMs": 0.422,
+        "responsesOverTwoSeconds": [],
+        "failures": []
+      }
+    }
   }
 }

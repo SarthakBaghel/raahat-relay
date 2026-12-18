@@ -69,3 +69,11 @@ Expected results include a successful POST preflight, a denied foreign invitatio
 
 - [Hosted scenario instructions and recording method](phase10-rehearsal.md)
 - [Verified walkthroughs, replay comparison and clip inventory](phase10-results.json)
+
+## Phase 11 evidence tests
+
+- [Results card figures and outcome summary](phase11-results.md)
+- [Claim map and terminal reproduction commands](phase11-tests.md)
+- [All seeded allocation cases with inputs and per-policy outcomes](allocation-results.json)
+- [Paced AWS pairs](concurrency-results.json) and [recovery evidence](recovery-results.json)
+- [Evidence limitations](limitations.md)

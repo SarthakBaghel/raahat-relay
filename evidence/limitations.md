@@ -1,0 +1,8 @@
+# Evidence limits
+
+- The allocation study uses seeded synthetic cases. It measures proposal coverage and simulated commitments under controlled inputs. The hosted tests use staged requests, withheld replies, and expiring invites. The evidence cannot establish effects on real shelter access, waiting, adoption, or outcomes.
+- The directory is a dated public record. Its listed capacity and reported occupancy are historical. Current space requires a trial caretaker offer. Real use would require confirmed operator participation, correct categories, an independently checked entrance or landmark, and a clear emergency handoff.
+- The concurrency sample tests two clients on one versioned DynamoDB board in one AWS region. Timings include the test client and network. A client-side release barrier does not show when work overlapped inside DynamoDB. The prototype uses polling, and large scale or mobile-network latency needs its own study.
+- An offline walk-in only enters the model after a caretaker changes the total. When a group is already travelling, the app keeps its places committed and asks the coordinator and caretaker to resolve the shortfall. The staged tests do not exercise an actual site closure or route.
+- Physical phones and mobile data were deferred. The recorded interface checks use terminal-driven Chrome, mobile-sized viewports and controlled offline sessions. The Phase 11 sample contains no participant comparison. Manual-coordination comparison is tracked in Phase 12.
+- The capacity reconfirmation recommendation remains deferred. The no-placement flow asks a person to check current offers without ranking unconfirmed availability.
