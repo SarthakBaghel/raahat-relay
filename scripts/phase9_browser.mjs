@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { setTimeout as delay } from "node:timers/promises";
 import { browserTrial } from "./browser_trial.mjs";
 
 const [chrome, fixtureFile, api, out, ...selected] = process.argv.slice(2);
@@ -29,6 +30,24 @@ async function withdraw(browser, page) {
   await browser.text(page, "Withdrawal confirmed.");
 }
 
+async function offerConfirmed(browser, page) {
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const outcome = await browser.until(page, "offer confirmed or eligible for original-action retry", () => {
+      if (document.querySelector(".notice.warning")?.textContent.includes("Action outcome unconfirmed")) return "retry";
+      if (/Offer update confirmed|Original receipt recovered/.test(document.querySelector(".notice.info")?.textContent ?? "")) {
+        return "confirmed";
+      }
+      return false;
+    });
+    if (outcome === "confirmed") return;
+    if (attempt < 2) {
+      await delay(1000);
+      await browser.click(page, "Retry original action");
+    }
+  }
+  throw new Error("The original offer command was still pending after two retries.");
+}
+
 async function total(browser, page, value, confirm) {
   await browser.click(page, "Update total");
   await browser.evaluate(page, (value) => {
@@ -38,7 +57,7 @@ async function total(browser, page, value, confirm) {
   }, value);
   await browser.click(page, "Save offer");
   if (confirm) await browser.click(page, "Confirm reduction");
-  await browser.text(page, "Offer update confirmed.");
+  await offerConfirmed(browser, page);
 }
 
 async function expiry() {
@@ -191,7 +210,7 @@ async function reductionConflict() {
   assert.equal(await keeper.evaluate(shelter, () => document.querySelector('input[type="number"]').value), "3");
   await keeper.click(shelter, "Save offer");
   await keeper.click(shelter, "Confirm reduction");
-  await keeper.text(shelter, "Offer update confirmed.");
+  await offerConfirmed(keeper, shelter);
   await keeper.text(shelter, "Shortfall of 1");
   const after = (await keeper.apiRead(shelter, "board")).body;
   assert.equal(after.version, 3);
@@ -266,11 +285,13 @@ async function degradedService() {
   const roles = [[volunteer, requester], [keeper, shelter], [desk, planner]];
   await volunteer.text(requester, "Proceed together", "[data-testid=travel]");
   await desk.text(planner, "Delhi shelter directory");
-  assert.equal((await desk.buttonState(planner, "Create request")).disabled, false);
-  assert.equal((await keeper.buttonState(shelter, "Update total")).disabled, false);
+  const canWrite = (label) => [...document.querySelectorAll("button")]
+    .some((button) => button.textContent.trim() === label && !button.disabled);
+  await desk.until(planner, "online coordinator request button enabled", canWrite, ["Create request"]);
+  await keeper.until(shelter, "online caretaker offer button enabled", canWrite, ["Update total"]);
   await Promise.all(roles.map(([browser, page]) => setOffline(browser, page, true)));
   await Promise.all(roles.map(([browser, page]) => browser.text(page, "Offline. Wait for confirmation")));
-  assert.equal(await volunteer.evaluate(requester, () => Boolean(document.querySelector("[data-testid=travel]"))), false);
+  await volunteer.until(requester, "offline directions hidden", () => !document.querySelector("[data-testid=travel]"));
   assert.equal((await keeper.buttonState(shelter, "Update total")).disabled, true);
   assert.equal((await desk.buttonState(planner, "Create request")).disabled, true);
   await desk.text(planner, "Last known board · v0", ".sync-strip");

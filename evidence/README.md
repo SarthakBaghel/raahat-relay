@@ -87,3 +87,8 @@ Expected results include a successful POST preflight, a denied foreign invitatio
 
 - [Release checks, timed rehearsal and failure evidence](phase13-freeze.md)
 - [Candidate, media timing and restored backup verification](phase13-freeze-results.json)
+
+## Phase 14 candidate regression
+
+- [Frozen-tag checks and reproduction commands](phase14-regression.md)
+- [Recorded local, deployment-identity and AWS permission checks](phase14-regression-results.json)

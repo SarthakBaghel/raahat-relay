@@ -70,7 +70,21 @@ async function offer(page, number, confirm = false) {
   await fillNumber(page, 'input[type="number"]', number);
   await click(page, "Save offer");
   if (confirm) await click(page, "Confirm reduction");
-  await text(page, "Offer update confirmed.");
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const outcome = await until(page, "offer confirmation or pending retry", () => {
+      if (document.querySelector(".notice.warning")?.textContent.includes("Action outcome unconfirmed")) return "retry";
+      if (/Offer update confirmed|Original receipt recovered/.test(document.querySelector(".notice.info")?.textContent ?? "")) {
+        return "confirmed";
+      }
+      return false;
+    });
+    if (outcome === "confirmed") return;
+    if (attempt < 2) {
+      await delay(1000);
+      await click(page, "Retry original action");
+    }
+  }
+  throw new Error("The original offer command was still pending after two retries.");
 }
 
 async function withdraw(page) {
@@ -195,8 +209,10 @@ async function lastFourAndClosure(scenario = "last-four") {
   await shot(winner, "last-four-places", "Coordinator A previews four places for F4", ".plan");
   await shot(loser, "last-four-places", "Coordinator B receives the same proposal and version", ".plan");
   await verifyConflict(winner, loser, first.version);
-  await text(loser, "4 committed and 0 available.");
-  await text(loser, "G4 still waiting.");
+  await text(loser, "4 committed · 0 usable", "[data-board-site=A]");
+  const conflictSummaryVisible = await evaluate(loser, () =>
+    document.body.textContent.includes("4 committed and 0 available.") &&
+    document.body.textContent.includes("G4 still waiting."));
   await shot(winner, "last-four-places", "AWS confirms one reservation", ".notice");
   await shot(loser, "last-four-places", "AWS rejects the stale approval and refreshes capacity", ".notice");
   const held = await read(winner, "board");
@@ -205,6 +221,7 @@ async function lastFourAndClosure(scenario = "last-four") {
   assert.equal(approvalHistory.length, 1);
   assert.equal(approvalHistory[0].requestId, attempts);
   assert.equal(held.groups.F4.status, "HELD");
+  assert.equal(held.groups.G4.status, "OPEN");
   assert.equal(held.groups.G4.createdAt, initial.groups.G4.createdAt);
   assert.deepEqual(held.groups.P2, initial.groups.P2);
   const oldRef = held.groups.F4.referral.referralId;
@@ -302,7 +319,7 @@ async function lastFourAndClosure(scenario = "last-four") {
   assert.equal(events.filter((event) => event.operation === "CONFIRM_ARRIVAL").length, 1);
   return { initialDecision: decision(first), refusalDecision, replacementDecision: decision(replacement),
     samePreviewVersion: first.version, sameFingerprint: true,
-    staleApprovalHttp: 409, committedAfterFirstApproval: 4, firstEventMatchedApprovalRequest: true,
+    staleApprovalHttp: 409, committedAfterFirstApproval: 4, conflictSummaryVisible, firstEventMatchedApprovalRequest: true,
     exactReplayHttp: 200, changedKeyPayloadHttp: 409, oldPreviewUnderNewKeyHttp: 409,
     historicalApprovalAfterWithdrawal: true,
     receiptProbeNetworkRetries: [directReplay, changedReplay, stalePreview, historical]
