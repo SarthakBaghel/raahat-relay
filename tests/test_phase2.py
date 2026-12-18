@@ -208,6 +208,25 @@ class PhaseTwoTests(unittest.TestCase):
         self.assertTrue(replay["replayed"])
         self.assertEqual(self.items, committed)
 
+    def test_same_key_receipt_appears_between_ledger_reads(self):
+        command = self.command()
+        real_read = self.read
+
+        def concurrent_receipt(*key):
+            item = real_read(*key)
+            if key[1].startswith("EVT#") and item is None:
+                self.read = real_read
+                self.assertEqual(self.approval(command, request_id="winner")[0], 200)
+            return item
+
+        self.read = concurrent_receipt
+        status, recovered = self.approval(command, request_id="overlap")
+        self.assertEqual(status, 200)
+        self.assertTrue(recovered["replayed"])
+        self.assertEqual(recovered["originalRequestId"], "winner")
+        self.assertEqual(self.items[self.board_key]["version"], 1)
+        self.assertEqual(sum(sk.startswith("EVT#") for _, sk in self.items), 1)
+
     def test_conflict_inside_transaction_cannot_overwrite_winner(self):
         command = self.command()
         real_write = self.write

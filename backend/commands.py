@@ -99,6 +99,10 @@ def mutate(run_id, request_id, auth_key, command_key, operation, body, read, com
         })
         record = read(partition, receipt_key)
         board = read(partition, "STATE")
+        # A concurrent copy may commit between the receipt and board reads.
+        # A newer board warrants a second receipt lookup before reporting stale.
+        if record is None and board and int(board["version"]) != body["expectedVersion"]:
+            record = read(partition, receipt_key)
         now = clock()
         authorize(grant, run_id, operation, now, site_id, action)
         if not reservation.active(board, now):
