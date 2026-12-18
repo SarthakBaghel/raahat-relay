@@ -147,11 +147,19 @@ try {
   await click(b, "Confirm arrival", family);
   await text(b, "Confirm arrival confirmed.");
 
-  checkpoint = "reload and durable result";
-  for (const target of [desk, requester, a, b]) {
-    await target.browser.command("Page.reload", { ignoreCache: true }, target.page.sessionId);
-    await version(target, 8);
+  const views = [["coordinator", desk], ["volunteer", requester], ["caretaker-a", a], ["caretaker-b", b]];
+  for (const [label, target] of views) {
+    checkpoint = `wait for the ${label} to show arrival version`;
+    await target.browser.text(target.page, " · v8", ".sync-strip", 20000);
   }
+  for (const [label, target] of views) {
+    checkpoint = `reload the ${label} at arrival version`;
+    // Each reload performs a new burst of reads alongside normal polling.
+    await delay(1200);
+    await target.browser.command("Page.reload", { ignoreCache: true }, target.page.sessionId);
+    await target.browser.text(target.page, " · v8", ".sync-strip", 22000);
+  }
+  checkpoint = "verify role views and durable result";
   await text(requester, "Arrival confirmed", ".instruction");
   await text(b, "Confirmed arrivals · 1");
   await frame(requester, "confirmed-arrival.png", ".volunteer-case");
