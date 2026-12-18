@@ -249,6 +249,33 @@ async function walkIn() {
   return { status: "REVIEW", committedPlaces: 4, shortfall: 1, redirected: false };
 }
 
+async function degradedService() {
+  const requester = await volunteer.page("walk-in", "volunteer-a", 360);
+  const shelter = await keeper.page("walk-in", "caretaker-a", 360);
+  const planner = await desk.page("walk-in", "coordinator-a");
+  const roles = [[volunteer, requester], [keeper, shelter], [desk, planner]];
+  const setOffline = (browser, page, offline) => browser.command("Network.emulateNetworkConditions",
+    { offline, latency: 0, downloadThroughput: -1, uploadThroughput: -1 }, page.sessionId);
+  await volunteer.text(requester, "Proceed together", "[data-testid=travel]");
+  await desk.text(planner, "Delhi shelter directory");
+  await Promise.all(roles.map(([browser, page]) => setOffline(browser, page, true)));
+  await Promise.all(roles.map(([browser, page]) => browser.text(page, "Offline. Wait for confirmation")));
+  assert.equal(await volunteer.evaluate(requester, () => Boolean(document.querySelector("[data-testid=travel]"))), false);
+  assert.equal((await keeper.buttonState(shelter, "Update total")).disabled, true);
+  assert.equal((await desk.buttonState(planner, "Approve Raahat plan")).disabled, true);
+  await desk.text(planner, "Last known board · v0", ".sync-strip");
+  await desk.text(planner, "Current availability unknown.");
+  await Promise.all(roles.map(([browser, page]) => setOffline(browser, page, false)));
+  await volunteer.text(requester, "Proceed together", "[data-testid=travel]");
+  await desk.text(planner, "Synced to AWS · v0", ".sync-strip");
+  const board = await desk.apiRead(planner, "board");
+  assert.equal(board.body.version, 0);
+  assert.equal((await desk.apiRead(planner, "events")).body.events.length, 0);
+  await Promise.all(roles.map(([browser, page]) => browser.close(page)));
+  return { directionsHiddenOffline: true, caretakerWritesDisabled: true, coordinatorWritesDisabled: true,
+    datedDirectoryKeptVisible: true, directionsReturnedWithSuccessfulRefresh: true, offlineEvents: 0 };
+}
+
 async function lostAcceptance() {
   const first = await keeper.page("lost-acceptance", "caretaker-a", 360);
   const second = await spare.page("lost-acceptance", "caretaker-a", 360);
@@ -305,7 +332,7 @@ async function lostAcceptance() {
 
 let failures = 0;
 try {
-  const checks = { expiry, conflict, refusal, "walk-in": walkIn, "lost-acceptance": lostAcceptance,
+  const checks = { expiry, conflict, refusal, degraded: degradedService, "walk-in": walkIn, "lost-acceptance": lostAcceptance,
     "reduction-conflict": reductionConflict };
   for (const [name, verify] of Object.entries(checks)) {
     if (selected.length && !selected.includes(name)) continue;

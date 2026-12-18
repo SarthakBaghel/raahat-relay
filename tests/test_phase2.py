@@ -134,13 +134,23 @@ class PhaseTwoTests(unittest.TestCase):
         self.assertEqual(result[1]["code"], "PLAN_CHANGED")
         self.assertEqual(self.items, before)
 
-    def test_deadline_guard_at_exact_offer_expiry(self):
+    def test_approval_before_at_and_after_offer_expiry(self):
         command = self.command()
-        self.now += timedelta(minutes=15)
+        deadline = self.now + timedelta(minutes=15)
         original = deepcopy(self.items)
-        self.assertEqual(self.approval(command)[1]["code"], "PLAN_CHANGED")
-        self.assertEqual(self.request()[1]["assignments"], [])
-        self.assertEqual(self.items, original)
+        for delta, expected in ((-1, 200), (0, 409), (1, 409)):
+            with self.subTest(seconds_from_expiry=delta):
+                self.items = deepcopy(original)
+                self.now = deadline + timedelta(seconds=delta)
+                status, outcome = self.approval(command)
+                self.assertEqual(status, expected)
+                if status == 200:
+                    self.assertEqual(outcome["outcome"]["holds"][0]["holdUntil"], deadline.isoformat())
+                    self.assertEqual(self.items[self.board_key]["version"], 1)
+                else:
+                    self.assertEqual(outcome["code"], "PLAN_CHANGED")
+                    self.assertEqual(self.request()[1]["assignments"], [])
+                    self.assertEqual(self.items, original)
 
     def test_hold_uses_earlier_deadline(self):
         self.items[self.board_key]["shelters"]["A"]["validUntil"] = self.future(2)

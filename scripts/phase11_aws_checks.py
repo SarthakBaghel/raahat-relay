@@ -180,13 +180,14 @@ def revoked_receipt(smoke):
             call("board")["groups"]["F4"]["status"] == "OPEN", "HISTORICAL_ACCEPTANCE_CHANGED_STATE")
     before = smoke.ledger(trial[0], 2, 2)
     digest = sha256(trial[1]["caretaker-a"].encode()).hexdigest()
-    smoke.aws("dynamodb", "update-item", "--table-name", smoke.args.table,
+    updated = smoke.aws("dynamodb", "update-item", "--table-name", smoke.args.table,
               "--key", json.dumps({"PK": {"S": "AUTH#" + digest}, "SK": {"S": "GRANT"}}),
               "--condition-expression", "runId = :run AND expiresAt > :now",
-              "--update-expression", "SET revoked = :yes",
+              "--update-expression", "SET revoked = :yes", "--return-values", "UPDATED_NEW",
               "--expression-attribute-values", json.dumps({
                   ":run": {"S": trial[0]}, ":now": {"S": now.isoformat()}, ":yes": {"BOOL": True},
               }))
+    require(updated["Attributes"]["revoked"]["BOOL"], "TEST_GRANT_NOT_REVOKED")
     denied = action(call, "caretaker-a", "accept", 0, expected=401, key=key)
     require(denied["code"] == "AUTH_INVALID" and smoke.ledger(trial[0], 2, 2) == before,
             "REVOKED_GRANT_READ_HISTORY_OR_CHANGED_STATE")
