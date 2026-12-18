@@ -64,3 +64,8 @@ Expected results include a successful POST preflight, a denied foreign invitatio
 
 - [Recovery, conflict and expiry verification instructions](phase9-recovery.md)
 - [AWS results, hosted browser results and tested revisions](recovery-results.json)
+
+## Phase 10 winter-night rehearsal
+
+- [Hosted scenario instructions and recording method](phase10-rehearsal.md)
+- [Verified walkthroughs, replay comparison and clip inventory](phase10-results.json)

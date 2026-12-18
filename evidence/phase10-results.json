@@ -1,0 +1,1180 @@
+{
+  "phase": 10,
+  "status": "VERIFIED",
+  "fixtureVersion": "phase10-winter-night-v1",
+  "deployment": {
+    "amplifyJob": 3,
+    "apiRevision": "366e64b784a4",
+    "frontendRevision": "f0c51201d099f6832e2d5097ee955237c110c8fd"
+  },
+  "runnerRevision": "b6ac5f7bc7c4b14939a80f3a8af57f83b0f874ad",
+  "checkedAtUtc": "2026-12-18T06:14:53.059Z",
+  "local": {
+    "unitTestsPassed": 55,
+    "frontendBuildPassed": true
+  },
+  "hosted": {
+    "environment": "Deployed app and AWS API, terminal-driven Chrome",
+    "checks": {
+      "last-four": {
+        "initialDecision": {
+          "placements": [
+            {
+              "groupId": "F4",
+              "shelterId": "A",
+              "size": 4
+            }
+          ],
+          "pending": [
+            {
+              "groupId": "G4",
+              "reason": "ELIGIBLE_WAITING_IN_PLAN"
+            }
+          ],
+          "reasons": {
+            "F4": {
+              "A": null,
+              "B": "OFFER_EXPIRED",
+              "C": "INSUFFICIENT_PLACES"
+            },
+            "G4": {
+              "A": null,
+              "B": "OFFER_EXPIRED",
+              "C": "INSUFFICIENT_PLACES"
+            }
+          }
+        },
+        "refusalDecision": {
+          "placements": [],
+          "pending": [
+            {
+              "groupId": "F4",
+              "reason": "NO_ELIGIBLE_CURRENT_OFFER"
+            },
+            {
+              "groupId": "G4",
+              "reason": "NO_ELIGIBLE_CURRENT_OFFER"
+            }
+          ],
+          "reasons": {
+            "F4": {
+              "A": "OFFER_WITHDRAWN",
+              "B": "OFFER_EXPIRED",
+              "C": "INSUFFICIENT_PLACES"
+            },
+            "G4": {
+              "A": "OFFER_WITHDRAWN",
+              "B": "OFFER_EXPIRED",
+              "C": "INSUFFICIENT_PLACES"
+            }
+          }
+        },
+        "replacementDecision": {
+          "placements": [
+            {
+              "groupId": "F4",
+              "shelterId": "B",
+              "size": 4
+            }
+          ],
+          "pending": [
+            {
+              "groupId": "G4",
+              "reason": "ELIGIBLE_WAITING_IN_PLAN"
+            }
+          ],
+          "reasons": {
+            "F4": {
+              "A": "OFFER_WITHDRAWN",
+              "B": null,
+              "C": "INSUFFICIENT_PLACES"
+            },
+            "G4": {
+              "A": "OFFER_WITHDRAWN",
+              "B": null,
+              "C": "INSUFFICIENT_PLACES"
+            }
+          }
+        },
+        "samePreviewVersion": 1,
+        "sameFingerprint": true,
+        "staleApprovalHttp": 409,
+        "committedAfterFirstApproval": 4,
+        "firstEventMatchedApprovalRequest": true,
+        "exactReplayHttp": 200,
+        "changedKeyPayloadHttp": 409,
+        "oldPreviewUnderNewKeyHttp": 409,
+        "historicalApprovalAfterWithdrawal": true,
+        "receiptProbeNetworkRetries": 1,
+        "oldReferralHttp": 409,
+        "originalWaitPreserved": true,
+        "final": {
+          "version": 9,
+          "status": "ARRIVED",
+          "shelter": "B",
+          "attempts": 2,
+          "newArrivals": 1,
+          "p2Unchanged": true
+        },
+        "passed": true
+      },
+      "alternate": {
+        "initialDecision": {
+          "placements": [
+            {
+              "groupId": "F4",
+              "shelterId": "A",
+              "size": 4
+            }
+          ],
+          "pending": [
+            {
+              "groupId": "G4",
+              "reason": "ELIGIBLE_WAITING_IN_PLAN"
+            }
+          ],
+          "reasons": {
+            "F4": {
+              "A": null,
+              "B": "OFFER_EXPIRED",
+              "C": "INSUFFICIENT_PLACES"
+            },
+            "G4": {
+              "A": null,
+              "B": "OFFER_EXPIRED",
+              "C": "INSUFFICIENT_PLACES"
+            }
+          }
+        },
+        "status": "REVIEW",
+        "committedAtA": 4,
+        "p2Unchanged": true,
+        "laterOfferDidNotMoveF4": true,
+        "onlyCaretakerAHasArrivalAction": true,
+        "passed": true
+      },
+      "lost-reply": {
+        "droppedSuccessfulReplyInBrowser": true,
+        "originalReceiptRecovered": true,
+        "version": 2,
+        "approvals": 1,
+        "committed": 4,
+        "passed": true
+      },
+      "stale-batch": {
+        "staleBatchHttp": 409,
+        "originalProposals": 2,
+        "obsoleteHoldsWritten": 0,
+        "freshProposal": [
+          {
+            "groupId": "F4",
+            "shelterId": "B",
+            "size": 4
+          }
+        ],
+        "p2Unchanged": true,
+        "passed": true
+      },
+      "families": {
+        "totals": {
+          "raahat": 15,
+          "nearestFirst": 12,
+          "bestFit": 12
+        },
+        "allSegmentsMatched": true,
+        "switchesWereReadOnly": true,
+        "passed": true
+      },
+      "waves": {
+        "firstCommittedAtA": 5,
+        "laterProposed": 7,
+        "distinctPeopleCovered": 12,
+        "futureGroupsWereAbsentAtFirstDecision": true,
+        "passed": true
+      },
+      "nine": {
+        "totals": {
+          "raahat": 9,
+          "nearestFirst": 5,
+          "bestFit": 9
+        },
+        "allSegmentsMatched": true,
+        "switchesWereReadOnly": true,
+        "passed": true
+      },
+      "fairness": {
+        "observedWaitSeconds": 1295,
+        "samePeopleInEitherChoice": 4,
+        "warnedAbout": "F4",
+        "decisionCommitted": false,
+        "passed": true
+      },
+      "walk-in": {
+        "status": "REVIEW",
+        "site": "A",
+        "committed": 4,
+        "shortfall": 1,
+        "p2Unchanged": true,
+        "passed": true
+      },
+      "untouched": {
+        "version": 0,
+        "eventCount": 0,
+        "offerAtA": "NONE",
+        "remainedIsolated": true,
+        "passed": true
+      },
+      "repeat": {
+        "initialDecision": {
+          "placements": [
+            {
+              "groupId": "F4",
+              "shelterId": "A",
+              "size": 4
+            }
+          ],
+          "pending": [
+            {
+              "groupId": "G4",
+              "reason": "ELIGIBLE_WAITING_IN_PLAN"
+            }
+          ],
+          "reasons": {
+            "F4": {
+              "A": null,
+              "B": "OFFER_EXPIRED",
+              "C": "INSUFFICIENT_PLACES"
+            },
+            "G4": {
+              "A": null,
+              "B": "OFFER_EXPIRED",
+              "C": "INSUFFICIENT_PLACES"
+            }
+          }
+        },
+        "refusalDecision": {
+          "placements": [],
+          "pending": [
+            {
+              "groupId": "F4",
+              "reason": "NO_ELIGIBLE_CURRENT_OFFER"
+            },
+            {
+              "groupId": "G4",
+              "reason": "NO_ELIGIBLE_CURRENT_OFFER"
+            }
+          ],
+          "reasons": {
+            "F4": {
+              "A": "OFFER_WITHDRAWN",
+              "B": "OFFER_EXPIRED",
+              "C": "INSUFFICIENT_PLACES"
+            },
+            "G4": {
+              "A": "OFFER_WITHDRAWN",
+              "B": "OFFER_EXPIRED",
+              "C": "INSUFFICIENT_PLACES"
+            }
+          }
+        },
+        "replacementDecision": {
+          "placements": [
+            {
+              "groupId": "F4",
+              "shelterId": "B",
+              "size": 4
+            }
+          ],
+          "pending": [
+            {
+              "groupId": "G4",
+              "reason": "ELIGIBLE_WAITING_IN_PLAN"
+            }
+          ],
+          "reasons": {
+            "F4": {
+              "A": "OFFER_WITHDRAWN",
+              "B": null,
+              "C": "INSUFFICIENT_PLACES"
+            },
+            "G4": {
+              "A": "OFFER_WITHDRAWN",
+              "B": null,
+              "C": "INSUFFICIENT_PLACES"
+            }
+          }
+        },
+        "samePreviewVersion": 1,
+        "sameFingerprint": true,
+        "staleApprovalHttp": 409,
+        "committedAfterFirstApproval": 4,
+        "firstEventMatchedApprovalRequest": true,
+        "exactReplayHttp": 200,
+        "changedKeyPayloadHttp": 409,
+        "receiptProbeNetworkRetries": 0,
+        "oldReferralHttp": 409,
+        "originalWaitPreserved": true,
+        "final": {
+          "version": 9,
+          "status": "ARRIVED",
+          "shelter": "B",
+          "attempts": 2,
+          "newArrivals": 1,
+          "p2Unchanged": true
+        },
+        "passed": true
+      }
+    },
+    "orderedReplayMatchedAtInitialRefusalReplacementAndArrival": true,
+    "samePrefixBeforeDifferentClosures": true,
+    "physicalDevicesUsed": false,
+    "initialHarnessFailures": {
+      "last-four": {
+        "passed": false,
+        "failure": "Error",
+        "detail": "The post-conflict browser receipt probe failed to fetch."
+      },
+      "stale-batch": {
+        "passed": false,
+        "failure": "Error",
+        "checkpoint": "Timed out: Withdrawal confirmed.",
+        "detail": "Caretaker reconciliation used an older board before the stale batch test."
+      },
+      "waves": {
+        "passed": false,
+        "failure": "Error",
+        "checkpoint": "Timed out: Request confirmed.",
+        "detail": "The third request had no confirmation. Fresh rerun paced same-key recovery and checked each version."
+      }
+    }
+  },
+  "controlledClockComparisons": {
+    "fixtureVersion": "phase4-fixtures-v1",
+    "methods": [
+      "nearestFirst",
+      "bestFit",
+      "raahat"
+    ],
+    "environment": "local controlled clock",
+    "checkedAt": "2026-12-17T14:30:00+00:00",
+    "cases": {
+      "nine": {
+        "inputs": {
+          "version": 0,
+          "mode": "TRIAL",
+          "scenarioId": "nine",
+          "shelters": {
+            "A": {
+              "category": "FAMILY",
+              "offeredTotal": 4,
+              "offerStatus": "ACTIVE",
+              "offerId": "offer-A",
+              "confirmedAt": "2026-12-17T14:30:00+00:00",
+              "validUntil": "2026-12-17T14:45:00+00:00"
+            },
+            "B": {
+              "category": "FAMILY",
+              "offeredTotal": 2,
+              "offerStatus": "ACTIVE",
+              "offerId": "offer-B",
+              "confirmedAt": "2026-12-17T14:30:00+00:00",
+              "validUntil": "2026-12-17T14:45:00+00:00"
+            },
+            "C": {
+              "category": "GENERAL",
+              "offeredTotal": 3,
+              "offerStatus": "ACTIVE",
+              "offerId": "offer-C",
+              "confirmedAt": "2026-12-17T14:30:00+00:00",
+              "validUntil": "2026-12-17T14:45:00+00:00"
+            }
+          },
+          "groups": {
+            "P2": {
+              "size": 2,
+              "status": "OPEN",
+              "requirement": "FAMILY",
+              "createdAt": "2026-12-17T14:29:30+00:00",
+              "distanceMetres": {
+                "A": 200,
+                "B": 500
+              },
+              "creatorId": "volunteer-a",
+              "declinedOfferIds": []
+            },
+            "F4": {
+              "size": 4,
+              "status": "OPEN",
+              "requirement": "FAMILY",
+              "createdAt": "2026-12-17T14:29:40+00:00",
+              "distanceMetres": {
+                "A": 300,
+                "B": 600
+              },
+              "creatorId": "volunteer-a",
+              "declinedOfferIds": []
+            },
+            "G3": {
+              "size": 3,
+              "status": "OPEN",
+              "requirement": "GENERAL",
+              "createdAt": "2026-12-17T14:29:50+00:00",
+              "distanceMetres": {
+                "C": 200
+              },
+              "creatorId": "volunteer-a",
+              "declinedOfferIds": []
+            }
+          }
+        },
+        "batch": {
+          "raahat": {
+            "assignments": [
+              {
+                "groupId": "P2",
+                "shelterId": "B",
+                "size": 2,
+                "distanceMetres": 500,
+                "offerId": "offer-B",
+                "validUntil": "2026-12-17T14:45:00+00:00"
+              },
+              {
+                "groupId": "F4",
+                "shelterId": "A",
+                "size": 4,
+                "distanceMetres": 300,
+                "offerId": "offer-A",
+                "validUntil": "2026-12-17T14:45:00+00:00"
+              },
+              {
+                "groupId": "G3",
+                "shelterId": "C",
+                "size": 3,
+                "distanceMetres": 200,
+                "offerId": "offer-C",
+                "validUntil": "2026-12-17T14:45:00+00:00"
+              }
+            ],
+            "pendingGroupIds": [],
+            "sites": {
+              "A": {
+                "offeredTotal": 4,
+                "committedPlaces": 0,
+                "usablePlaces": 4,
+                "offerState": "CURRENT",
+                "proposedGroups": [
+                  {
+                    "groupId": "F4",
+                    "size": 4
+                  }
+                ],
+                "freeRemainder": 0,
+                "shortfallPlaces": 0
+              },
+              "B": {
+                "offeredTotal": 2,
+                "committedPlaces": 0,
+                "usablePlaces": 2,
+                "offerState": "CURRENT",
+                "proposedGroups": [
+                  {
+                    "groupId": "P2",
+                    "size": 2
+                  }
+                ],
+                "freeRemainder": 0,
+                "shortfallPlaces": 0
+              },
+              "C": {
+                "offeredTotal": 3,
+                "committedPlaces": 0,
+                "usablePlaces": 3,
+                "offerState": "CURRENT",
+                "proposedGroups": [
+                  {
+                    "groupId": "G3",
+                    "size": 3
+                  }
+                ],
+                "freeRemainder": 0,
+                "shortfallPlaces": 0
+              }
+            },
+            "peopleRequested": 9,
+            "peopleProposed": 9,
+            "groupsProposed": 3,
+            "groupsWaiting": 0,
+            "peopleWaiting": 0,
+            "distanceMetresKnown": 1000,
+            "unknownDistanceCount": 0
+          },
+          "nearestFirst": {
+            "assignments": [
+              {
+                "groupId": "P2",
+                "shelterId": "A",
+                "size": 2,
+                "distanceMetres": 200,
+                "offerId": "offer-A",
+                "validUntil": "2026-12-17T14:45:00+00:00"
+              },
+              {
+                "groupId": "G3",
+                "shelterId": "C",
+                "size": 3,
+                "distanceMetres": 200,
+                "offerId": "offer-C",
+                "validUntil": "2026-12-17T14:45:00+00:00"
+              }
+            ],
+            "pendingGroupIds": [
+              "F4"
+            ],
+            "sites": {
+              "A": {
+                "offeredTotal": 4,
+                "committedPlaces": 0,
+                "usablePlaces": 4,
+                "offerState": "CURRENT",
+                "proposedGroups": [
+                  {
+                    "groupId": "P2",
+                    "size": 2
+                  }
+                ],
+                "freeRemainder": 2,
+                "shortfallPlaces": 0
+              },
+              "B": {
+                "offeredTotal": 2,
+                "committedPlaces": 0,
+                "usablePlaces": 2,
+                "offerState": "CURRENT",
+                "proposedGroups": [],
+                "freeRemainder": 2,
+                "shortfallPlaces": 0
+              },
+              "C": {
+                "offeredTotal": 3,
+                "committedPlaces": 0,
+                "usablePlaces": 3,
+                "offerState": "CURRENT",
+                "proposedGroups": [
+                  {
+                    "groupId": "G3",
+                    "size": 3
+                  }
+                ],
+                "freeRemainder": 0,
+                "shortfallPlaces": 0
+              }
+            },
+            "peopleRequested": 9,
+            "peopleProposed": 5,
+            "groupsProposed": 2,
+            "groupsWaiting": 1,
+            "peopleWaiting": 4,
+            "distanceMetresKnown": 400,
+            "unknownDistanceCount": 0
+          },
+          "bestFit": {
+            "assignments": [
+              {
+                "groupId": "P2",
+                "shelterId": "B",
+                "size": 2,
+                "distanceMetres": 500,
+                "offerId": "offer-B",
+                "validUntil": "2026-12-17T14:45:00+00:00"
+              },
+              {
+                "groupId": "F4",
+                "shelterId": "A",
+                "size": 4,
+                "distanceMetres": 300,
+                "offerId": "offer-A",
+                "validUntil": "2026-12-17T14:45:00+00:00"
+              },
+              {
+                "groupId": "G3",
+                "shelterId": "C",
+                "size": 3,
+                "distanceMetres": 200,
+                "offerId": "offer-C",
+                "validUntil": "2026-12-17T14:45:00+00:00"
+              }
+            ],
+            "pendingGroupIds": [],
+            "sites": {
+              "A": {
+                "offeredTotal": 4,
+                "committedPlaces": 0,
+                "usablePlaces": 4,
+                "offerState": "CURRENT",
+                "proposedGroups": [
+                  {
+                    "groupId": "F4",
+                    "size": 4
+                  }
+                ],
+                "freeRemainder": 0,
+                "shortfallPlaces": 0
+              },
+              "B": {
+                "offeredTotal": 2,
+                "committedPlaces": 0,
+                "usablePlaces": 2,
+                "offerState": "CURRENT",
+                "proposedGroups": [
+                  {
+                    "groupId": "P2",
+                    "size": 2
+                  }
+                ],
+                "freeRemainder": 0,
+                "shortfallPlaces": 0
+              },
+              "C": {
+                "offeredTotal": 3,
+                "committedPlaces": 0,
+                "usablePlaces": 3,
+                "offerState": "CURRENT",
+                "proposedGroups": [
+                  {
+                    "groupId": "G3",
+                    "size": 3
+                  }
+                ],
+                "freeRemainder": 0,
+                "shortfallPlaces": 0
+              }
+            },
+            "peopleRequested": 9,
+            "peopleProposed": 9,
+            "groupsProposed": 3,
+            "groupsWaiting": 0,
+            "peopleWaiting": 0,
+            "distanceMetresKnown": 1000,
+            "unknownDistanceCount": 0
+          }
+        },
+        "twoWaves": {
+          "nearestFirst": {
+            "peopleCovered": 5,
+            "fixedGroup": "P2",
+            "fixedShelter": "A",
+            "secondWave": [
+              {
+                "groupId": "G3",
+                "shelterId": "C",
+                "size": 3,
+                "distanceMetres": 200,
+                "offerId": "offer-C",
+                "validUntil": "2026-12-17T14:45:00+00:00"
+              }
+            ],
+            "pendingGroupIds": [
+              "F4"
+            ]
+          },
+          "bestFit": {
+            "peopleCovered": 9,
+            "fixedGroup": "P2",
+            "fixedShelter": "B",
+            "secondWave": [
+              {
+                "groupId": "F4",
+                "shelterId": "A",
+                "size": 4,
+                "distanceMetres": 300,
+                "offerId": "offer-A",
+                "validUntil": "2026-12-17T14:45:00+00:00"
+              },
+              {
+                "groupId": "G3",
+                "shelterId": "C",
+                "size": 3,
+                "distanceMetres": 200,
+                "offerId": "offer-C",
+                "validUntil": "2026-12-17T14:45:00+00:00"
+              }
+            ],
+            "pendingGroupIds": []
+          },
+          "raahat": {
+            "peopleCovered": 5,
+            "fixedGroup": "P2",
+            "fixedShelter": "A",
+            "secondWave": [
+              {
+                "groupId": "G3",
+                "shelterId": "C",
+                "size": 3,
+                "distanceMetres": 200,
+                "offerId": "offer-C",
+                "validUntil": "2026-12-17T14:45:00+00:00"
+              }
+            ],
+            "pendingGroupIds": [
+              "F4"
+            ]
+          }
+        },
+        "checks": {
+          "reorderedInputStable": true,
+          "unrevealedGroupChanged": "F4",
+          "firstDecisionUnchanged": true,
+          "policyOrder": [
+            "nearestFirst",
+            "bestFit",
+            "raahat"
+          ]
+        }
+      },
+      "fifteen": {
+        "inputs": {
+          "version": 0,
+          "mode": "TRIAL",
+          "scenarioId": "fifteen",
+          "shelters": {
+            "A": {
+              "category": "FAMILY",
+              "offeredTotal": 7,
+              "offerStatus": "ACTIVE",
+              "offerId": "offer-A",
+              "confirmedAt": "2026-12-17T14:30:00+00:00",
+              "validUntil": "2026-12-17T14:45:00+00:00"
+            },
+            "B": {
+              "category": "FAMILY",
+              "offeredTotal": 8,
+              "offerStatus": "ACTIVE",
+              "offerId": "offer-B",
+              "confirmedAt": "2026-12-17T14:30:00+00:00",
+              "validUntil": "2026-12-17T14:45:00+00:00"
+            }
+          },
+          "groups": {
+            "H5": {
+              "size": 5,
+              "status": "OPEN",
+              "requirement": "FAMILY",
+              "createdAt": "2026-12-17T14:29:20+00:00",
+              "distanceMetres": {
+                "A": 200,
+                "B": 500
+              },
+              "creatorId": "volunteer-a",
+              "declinedOfferIds": []
+            },
+            "H4": {
+              "size": 4,
+              "status": "OPEN",
+              "requirement": "FAMILY",
+              "createdAt": "2026-12-17T14:29:30+00:00",
+              "distanceMetres": {
+                "A": 200,
+                "B": 500
+              },
+              "creatorId": "volunteer-a",
+              "declinedOfferIds": []
+            },
+            "H3a": {
+              "size": 3,
+              "status": "OPEN",
+              "requirement": "FAMILY",
+              "createdAt": "2026-12-17T14:29:40+00:00",
+              "distanceMetres": {
+                "A": 200,
+                "B": 500
+              },
+              "creatorId": "volunteer-a",
+              "declinedOfferIds": []
+            },
+            "H3b": {
+              "size": 3,
+              "status": "OPEN",
+              "requirement": "FAMILY",
+              "createdAt": "2026-12-17T14:29:50+00:00",
+              "distanceMetres": {
+                "A": 200,
+                "B": 500
+              },
+              "creatorId": "volunteer-a",
+              "declinedOfferIds": []
+            }
+          }
+        },
+        "batch": {
+          "raahat": {
+            "assignments": [
+              {
+                "groupId": "H5",
+                "shelterId": "B",
+                "size": 5,
+                "distanceMetres": 500,
+                "offerId": "offer-B",
+                "validUntil": "2026-12-17T14:45:00+00:00"
+              },
+              {
+                "groupId": "H4",
+                "shelterId": "A",
+                "size": 4,
+                "distanceMetres": 200,
+                "offerId": "offer-A",
+                "validUntil": "2026-12-17T14:45:00+00:00"
+              },
+              {
+                "groupId": "H3a",
+                "shelterId": "A",
+                "size": 3,
+                "distanceMetres": 200,
+                "offerId": "offer-A",
+                "validUntil": "2026-12-17T14:45:00+00:00"
+              },
+              {
+                "groupId": "H3b",
+                "shelterId": "B",
+                "size": 3,
+                "distanceMetres": 500,
+                "offerId": "offer-B",
+                "validUntil": "2026-12-17T14:45:00+00:00"
+              }
+            ],
+            "pendingGroupIds": [],
+            "sites": {
+              "A": {
+                "offeredTotal": 7,
+                "committedPlaces": 0,
+                "usablePlaces": 7,
+                "offerState": "CURRENT",
+                "proposedGroups": [
+                  {
+                    "groupId": "H4",
+                    "size": 4
+                  },
+                  {
+                    "groupId": "H3a",
+                    "size": 3
+                  }
+                ],
+                "freeRemainder": 0,
+                "shortfallPlaces": 0
+              },
+              "B": {
+                "offeredTotal": 8,
+                "committedPlaces": 0,
+                "usablePlaces": 8,
+                "offerState": "CURRENT",
+                "proposedGroups": [
+                  {
+                    "groupId": "H5",
+                    "size": 5
+                  },
+                  {
+                    "groupId": "H3b",
+                    "size": 3
+                  }
+                ],
+                "freeRemainder": 0,
+                "shortfallPlaces": 0
+              }
+            },
+            "peopleRequested": 15,
+            "peopleProposed": 15,
+            "groupsProposed": 4,
+            "groupsWaiting": 0,
+            "peopleWaiting": 0,
+            "distanceMetresKnown": 1400,
+            "unknownDistanceCount": 0
+          },
+          "nearestFirst": {
+            "assignments": [
+              {
+                "groupId": "H5",
+                "shelterId": "A",
+                "size": 5,
+                "distanceMetres": 200,
+                "offerId": "offer-A",
+                "validUntil": "2026-12-17T14:45:00+00:00"
+              },
+              {
+                "groupId": "H4",
+                "shelterId": "B",
+                "size": 4,
+                "distanceMetres": 500,
+                "offerId": "offer-B",
+                "validUntil": "2026-12-17T14:45:00+00:00"
+              },
+              {
+                "groupId": "H3a",
+                "shelterId": "B",
+                "size": 3,
+                "distanceMetres": 500,
+                "offerId": "offer-B",
+                "validUntil": "2026-12-17T14:45:00+00:00"
+              }
+            ],
+            "pendingGroupIds": [
+              "H3b"
+            ],
+            "sites": {
+              "A": {
+                "offeredTotal": 7,
+                "committedPlaces": 0,
+                "usablePlaces": 7,
+                "offerState": "CURRENT",
+                "proposedGroups": [
+                  {
+                    "groupId": "H5",
+                    "size": 5
+                  }
+                ],
+                "freeRemainder": 2,
+                "shortfallPlaces": 0
+              },
+              "B": {
+                "offeredTotal": 8,
+                "committedPlaces": 0,
+                "usablePlaces": 8,
+                "offerState": "CURRENT",
+                "proposedGroups": [
+                  {
+                    "groupId": "H4",
+                    "size": 4
+                  },
+                  {
+                    "groupId": "H3a",
+                    "size": 3
+                  }
+                ],
+                "freeRemainder": 1,
+                "shortfallPlaces": 0
+              }
+            },
+            "peopleRequested": 15,
+            "peopleProposed": 12,
+            "groupsProposed": 3,
+            "groupsWaiting": 1,
+            "peopleWaiting": 3,
+            "distanceMetresKnown": 1200,
+            "unknownDistanceCount": 0
+          },
+          "bestFit": {
+            "assignments": [
+              {
+                "groupId": "H5",
+                "shelterId": "A",
+                "size": 5,
+                "distanceMetres": 200,
+                "offerId": "offer-A",
+                "validUntil": "2026-12-17T14:45:00+00:00"
+              },
+              {
+                "groupId": "H4",
+                "shelterId": "B",
+                "size": 4,
+                "distanceMetres": 500,
+                "offerId": "offer-B",
+                "validUntil": "2026-12-17T14:45:00+00:00"
+              },
+              {
+                "groupId": "H3a",
+                "shelterId": "B",
+                "size": 3,
+                "distanceMetres": 500,
+                "offerId": "offer-B",
+                "validUntil": "2026-12-17T14:45:00+00:00"
+              }
+            ],
+            "pendingGroupIds": [
+              "H3b"
+            ],
+            "sites": {
+              "A": {
+                "offeredTotal": 7,
+                "committedPlaces": 0,
+                "usablePlaces": 7,
+                "offerState": "CURRENT",
+                "proposedGroups": [
+                  {
+                    "groupId": "H5",
+                    "size": 5
+                  }
+                ],
+                "freeRemainder": 2,
+                "shortfallPlaces": 0
+              },
+              "B": {
+                "offeredTotal": 8,
+                "committedPlaces": 0,
+                "usablePlaces": 8,
+                "offerState": "CURRENT",
+                "proposedGroups": [
+                  {
+                    "groupId": "H4",
+                    "size": 4
+                  },
+                  {
+                    "groupId": "H3a",
+                    "size": 3
+                  }
+                ],
+                "freeRemainder": 1,
+                "shortfallPlaces": 0
+              }
+            },
+            "peopleRequested": 15,
+            "peopleProposed": 12,
+            "groupsProposed": 3,
+            "groupsWaiting": 1,
+            "peopleWaiting": 3,
+            "distanceMetresKnown": 1200,
+            "unknownDistanceCount": 0
+          }
+        },
+        "twoWaves": {
+          "nearestFirst": {
+            "peopleCovered": 12,
+            "fixedGroup": "H5",
+            "fixedShelter": "A",
+            "secondWave": [
+              {
+                "groupId": "H4",
+                "shelterId": "B",
+                "size": 4,
+                "distanceMetres": 500,
+                "offerId": "offer-B",
+                "validUntil": "2026-12-17T14:45:00+00:00"
+              },
+              {
+                "groupId": "H3a",
+                "shelterId": "B",
+                "size": 3,
+                "distanceMetres": 500,
+                "offerId": "offer-B",
+                "validUntil": "2026-12-17T14:45:00+00:00"
+              }
+            ],
+            "pendingGroupIds": [
+              "H3b"
+            ]
+          },
+          "bestFit": {
+            "peopleCovered": 12,
+            "fixedGroup": "H5",
+            "fixedShelter": "A",
+            "secondWave": [
+              {
+                "groupId": "H4",
+                "shelterId": "B",
+                "size": 4,
+                "distanceMetres": 500,
+                "offerId": "offer-B",
+                "validUntil": "2026-12-17T14:45:00+00:00"
+              },
+              {
+                "groupId": "H3a",
+                "shelterId": "B",
+                "size": 3,
+                "distanceMetres": 500,
+                "offerId": "offer-B",
+                "validUntil": "2026-12-17T14:45:00+00:00"
+              }
+            ],
+            "pendingGroupIds": [
+              "H3b"
+            ]
+          },
+          "raahat": {
+            "peopleCovered": 12,
+            "fixedGroup": "H5",
+            "fixedShelter": "A",
+            "secondWave": [
+              {
+                "groupId": "H4",
+                "shelterId": "B",
+                "size": 4,
+                "distanceMetres": 500,
+                "offerId": "offer-B",
+                "validUntil": "2026-12-17T14:45:00+00:00"
+              },
+              {
+                "groupId": "H3a",
+                "shelterId": "B",
+                "size": 3,
+                "distanceMetres": 500,
+                "offerId": "offer-B",
+                "validUntil": "2026-12-17T14:45:00+00:00"
+              }
+            ],
+            "pendingGroupIds": [
+              "H3b"
+            ]
+          }
+        },
+        "checks": {
+          "reorderedInputStable": true,
+          "unrevealedGroupChanged": "H4",
+          "firstDecisionUnchanged": true,
+          "policyOrder": [
+            "nearestFirst",
+            "bestFit",
+            "raahat"
+          ]
+        }
+      }
+    }
+  },
+  "recordings": {
+    "format": "Labelled clips from actual hosted browser checkpoints",
+    "localDirectory": "artifacts/phase10",
+    "clips": {
+      "already-travelling": {
+        "file": "already-travelling.mp4",
+        "frames": 2,
+        "seconds": 11.958333
+      },
+      "lost-approval-reply": {
+        "file": "lost-approval-reply.mp4",
+        "frames": 2,
+        "seconds": 11.958333
+      },
+      "families-first": {
+        "file": "families-first.mp4",
+        "frames": 5,
+        "seconds": 23.958333
+      },
+      "nine-person-counterexample": {
+        "file": "nine-person-counterexample.mp4",
+        "frames": 1,
+        "seconds": 4.041667
+      },
+      "fairness-warning": {
+        "file": "fairness-warning.mp4",
+        "frames": 1,
+        "seconds": 4.041667
+      },
+      "walk-in": {
+        "file": "walk-in.mp4",
+        "frames": 2,
+        "seconds": 11.958333
+      },
+      "last-four-places": {
+        "file": "last-four-places.mp4",
+        "frames": 4,
+        "seconds": 19.958333
+      },
+      "shelter-closes": {
+        "file": "shelter-closes.mp4",
+        "frames": 6,
+        "seconds": 27.958333
+      }
+    },
+    "fairnessBackup": "fairness-warning.png"
+  },
+  "separateConcurrentHttpEvidence": {
+    "lastFourApprovals": "concurrency-results.json",
+    "departureVersusWithdrawal": "recovery-results.json"
+  }
+}
