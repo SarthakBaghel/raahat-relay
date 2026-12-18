@@ -1,0 +1,173 @@
+{
+  "phase": 12,
+  "status": "COMPLETE_SCRIPTED_FALLBACK",
+  "participantComparison": "No participant comparison",
+  "participants": 0,
+  "teams": 0,
+  "participantAttempts": 0,
+  "participantTimingsMeasured": false,
+  "fixtureVersion": "phase12-accepted-then-withdrawn-v1",
+  "backupCueDelaySeconds": 30,
+  "scriptedRunOrder": [
+    "local-shared-file",
+    "hosted-relay-initial",
+    "hosted-relay-retest"
+  ],
+  "manual": {
+    "environment": "Scripted local dated-directory CSV and shared-file CSV stand-in",
+    "fixtureVersion": "phase12-accepted-then-withdrawn-v1",
+    "participantCount": 0,
+    "passed": true,
+    "checks": {
+      "withdrawnBeforeDeparture": true,
+      "waitedDuringNoPlacement": true,
+      "backupCueMetThirtySeconds": true,
+      "freshReservationAndAcceptance": true,
+      "originalRequestTimePreserved": true,
+      "unrelatedArrivalPreserved": true,
+      "peopleAtB": 4,
+      "newArrivals": 1,
+      "completedWithinScriptedRoundLimit": true
+    },
+    "events": [
+      {
+        "actor": "coordinator",
+        "event": "RESERVE_A"
+      },
+      {
+        "actor": "caretaker-a",
+        "event": "ACCEPT_A"
+      },
+      {
+        "actor": "facilitator",
+        "event": "WITHDRAW_A"
+      },
+      {
+        "actor": "volunteer",
+        "event": "WAIT_WITH_NO_DESTINATION"
+      },
+      {
+        "actor": "caretaker-b",
+        "event": "OFFER_B"
+      },
+      {
+        "actor": "coordinator",
+        "event": "RESERVE_B"
+      },
+      {
+        "actor": "caretaker-b",
+        "event": "ACCEPT_B"
+      },
+      {
+        "actor": "volunteer",
+        "event": "DEPART_B"
+      },
+      {
+        "actor": "caretaker-b",
+        "event": "ARRIVE_B"
+      }
+    ],
+    "checkedAtUtc": "2026-12-18T17:41:37.368640+00:00"
+  },
+  "initialHostedAttempt": {
+    "fixtureVersion": "phase12-accepted-then-withdrawn-v1",
+    "participantCount": 0,
+    "environment": "Scripted hosted workflow, four terminal-driven Chrome processes",
+    "passed": false,
+    "checks": {
+      "waitedDuringNoPlacement": true
+    },
+    "failure": {
+      "checkpoint": "reload and durable result",
+      "error": "Error",
+      "expectedView": "Timed out:  \u00b7 v8"
+    },
+    "checkedAtUtc": "2026-12-18T17:43:54.684Z",
+    "independentAwsReadBack": {
+      "roleApiViews": {
+        "volunteer-a": {
+          "version": 8,
+          "f4": "ARRIVED"
+        },
+        "coordinator-a": {
+          "version": 8,
+          "f4": "ARRIVED"
+        },
+        "coordinator-b": {
+          "version": 8,
+          "f4": "ARRIVED"
+        },
+        "caretaker-a": {
+          "version": 8,
+          "f4": null
+        },
+        "caretaker-b": {
+          "version": 8,
+          "f4": "ARRIVED"
+        }
+      },
+      "durableEventOrder": [
+        "APPROVE_PLAN",
+        "ACCEPT_REFERRAL",
+        "WITHDRAW_OFFER",
+        "UPDATE_OFFER",
+        "APPROVE_PLAN",
+        "ACCEPT_REFERRAL",
+        "DEPART_REFERRAL",
+        "CONFIRM_ARRIVAL"
+      ],
+      "durableArrivals": 1
+    }
+  },
+  "scriptedRetest": {
+    "fixtureVersion": "phase12-accepted-then-withdrawn-v1",
+    "participantCount": 0,
+    "environment": "Scripted hosted workflow, four terminal-driven Chrome processes",
+    "passed": true,
+    "checks": {
+      "waitedDuringNoPlacement": true,
+      "withdrawnBeforeDeparture": true,
+      "backupCueMetThirtySeconds": true,
+      "freshReservationAndAcceptance": true,
+      "hiddenDirectionsWhileDeparturePending": true,
+      "originalRequestTimePreserved": true,
+      "unrelatedArrivalPreserved": true,
+      "agreementAfterReload": true,
+      "peopleAtB": 4,
+      "newArrivals": 1,
+      "completedWithinScriptedRoundLimit": true
+    },
+    "ledgerOperations": [
+      "APPROVE_PLAN",
+      "ACCEPT_REFERRAL",
+      "WITHDRAW_OFFER",
+      "UPDATE_OFFER",
+      "APPROVE_PLAN",
+      "ACCEPT_REFERRAL",
+      "DEPART_REFERRAL",
+      "CONFIRM_ARRIVAL"
+    ],
+    "checkedAtUtc": "2026-12-18T17:46:11.918Z",
+    "change": "Wait for the final board version on all roles before reloading, pace the reloads, and check each role independently."
+  },
+  "participantDifficultyObserved": false,
+  "participantRetests": 0,
+  "deployment": {
+    "amplifyJob": 3,
+    "apiRevision": "366e64b784a4",
+    "frontendRevision": "f0c51201d099f6832e2d5097ee955237c110c8fd"
+  },
+  "runnerRevision": "2be69c99ce944736fb432baa8ea97b0ea6dd21c5",
+  "local": {
+    "unitTestsPassed": 55,
+    "nodeSyntaxCheckPassed": true
+  },
+  "scriptedScreenCaptures": {
+    "directory": "artifacts/phase12",
+    "files": [
+      "scripted-waiting-after-withdrawal.png",
+      "scripted-departure-pending.png",
+      "scripted-confirmed-arrival.png"
+    ]
+  }
+}

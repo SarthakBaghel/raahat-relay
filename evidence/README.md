@@ -77,3 +77,8 @@ Expected results include a successful POST preflight, a denied foreign invitatio
 - [All seeded allocation cases with inputs and per-policy outcomes](allocation-results.json)
 - [Paced AWS pairs](concurrency-results.json) and [recovery evidence](recovery-results.json)
 - [Evidence limitations](limitations.md)
+
+## Phase 12 coordination rehearsal
+
+- [Participant scorecard and scripted workflow notes](usability-results.md)
+- [Separate manual stand-in and hosted Relay verification, including the retest](phase12-scripted-results.json)
