@@ -23,8 +23,8 @@ def check(condition, label):
         raise CheckFailed(label)
 
 
-def send(api, origin, path, token, key, payload, gate):
-    request = Request(api.rstrip("/") + path, method="POST", data=payload, headers={
+def send(api, origin, path, token, key, payload, gate, method="POST"):
+    request = Request(api.rstrip("/") + path, method=method, data=payload, headers={
         "Origin": origin, "Authorization": "Bearer " + token,
         "Content-Type": "application/json", "Idempotency-Key": key,
     })
