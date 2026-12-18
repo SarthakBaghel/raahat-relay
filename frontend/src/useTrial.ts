@@ -1,15 +1,16 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ApiError, caseName, siteName, apiUrl, readApi } from "./trial";
-import type { Board, History, Invitation, Plan, Receipt, RunWrite, Write } from "./trial";
+import type { Board, History, Invitation, OfferReview, Plan, Receipt, RunWrite, Write } from "./trial";
 
 const commandStorage = "raahat-command";
+const reviewStorage = "raahat-offer-review";
 const POLL_MS = 5000;
 
-function commandFromStorage(invite: Invitation | null): Write | null {
+function sessionValue<T>(slot: string, invite: Invitation | null): T | null {
   if (!invite) return null;
   try {
-    const item = JSON.parse(sessionStorage.getItem(commandStorage) ?? "null");
-    return item?.run === invite.run ? item.command : null;
+    const item = JSON.parse(sessionStorage.getItem(slot) ?? "null");
+    return item?.run === invite.run ? item.value ?? item.command ?? null : null;
   } catch { return null; }
 }
 
@@ -37,7 +38,8 @@ export function useTrial(invite: Invitation | null) {
   const [connected, setConnected] = useState(navigator.onLine);
   const [loading, setLoading] = useState(Boolean(invite && apiUrl));
   const [notice, setNotice] = useState<{ tone: "info" | "error"; text: string } | null>(null);
-  const [pending, setPending] = useState<Write | null>(() => commandFromStorage(invite));
+  const [pending, setPending] = useState<Write | null>(() => sessionValue(commandStorage, invite));
+  const [offerReview, setOfferReview] = useState<OfferReview | null>(() => sessionValue(reviewStorage, invite));
   const [sending, setSending] = useState(false);
   const [tick, setTick] = useState(performance.now());
   const boardRef = useRef<Board | null>(null);
@@ -45,6 +47,7 @@ export function useTrial(invite: Invitation | null) {
   const readRef = useRef<AbortController | null>(null);
   const sentRef = useRef(false);
   const commandRef = useRef(pending);
+  const automaticVersion = useRef<number | null>(null);
   const serverClock = useRef<{ server: number; synced: number } | null>(null);
 
   const refresh = useCallback(async (force = false): Promise<Board | null> => {
@@ -131,6 +134,12 @@ export function useTrial(invite: Invitation | null) {
   const stale = !connected || Boolean(readError) || !synced || tick - synced.synced > 11000;
   const blocked = stale || Boolean(pending) || sending || loading;
 
+  const saveReview = (next: OfferReview | null) => {
+    setOfferReview(next);
+    if (next && invite) sessionStorage.setItem(reviewStorage, JSON.stringify({ run: invite.run, value: next }));
+    else sessionStorage.removeItem(reviewStorage);
+  };
+
   const send = async (write: Write) => {
     if (!invite || sentRef.current || !navigator.onLine) return;
     const previous = boardRef.current;
@@ -154,10 +163,14 @@ export function useTrial(invite: Invitation | null) {
     if (receipt || rejected) {
       const updated = await refresh(true);
       if (rejected) {
+        const offer = write.method === "PUT" && write.path.startsWith("shelters/") && write.path.endsWith("/offer");
+        if (rejected.status === 409 && offer) saveReview({ path: write.path, body: write.body });
         const summary = rejected.status === 409 ? conflictSummary(previous, updated) : "";
         const followup = rejected.status === 409 ? " Review the refreshed case before confirming again." : "";
         setNotice({ tone: "error", text: [rejected.message, summary, followup.trim()].filter(Boolean).join(" ") });
       } else if (receipt) {
+        if (write.path === offerReview?.path && write.body.action === offerReview.body.action &&
+            write.body.offeredTotal === offerReview.body.offeredTotal) saveReview(null);
         setNotice({ tone: "info", text: receipt.replayed ? "Original receipt recovered. The current board controls your next action." :
           `${write.label} confirmed.` });
         if (!updated || updated.version < receipt.resultingVersion) setReadError("Refresh to confirm the current state.");
@@ -178,5 +191,13 @@ export function useTrial(invite: Invitation | null) {
     if (commandRef.current) await send(commandRef.current);
   };
 
-  return { board, plan, history, now, stale, blocked, loading, readError, notice, pending, sending, connected, refresh, write, retry };
+  useEffect(() => {
+    if (board?.role !== "COORDINATOR" || !board.expiryCleanupPending || blocked ||
+        document.visibilityState !== "visible" || readRef.current || automaticVersion.current === board.version) return;
+    automaticVersion.current = board.version;
+    void write("reconcile", "POST", { expectedVersion: board.version }, "Expiry reconciliation");
+  }, [board, blocked, now, write]);
+
+  return { board, plan, history, now, stale, blocked, loading, readError, notice, pending, sending, connected,
+    refresh, write, retry, offerReview, discardOfferReview: () => saveReview(null) };
 }

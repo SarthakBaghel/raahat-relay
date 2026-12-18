@@ -86,6 +86,41 @@ function EventPanel({ history }: { history: History | null }) {
   </section>;
 }
 
+function RecoveryPanel({ board, history }: { board: Board; history: History | null }) {
+  const latest = new Map<string, { site?: string; reason: string; time: string; status: "OPEN" | "REVIEW" }>();
+  for (const event of history?.events ?? []) {
+    if (event.version > board.version) continue;
+    const withdrawalReason = event.changes.find((change) => change.withdrawalReason)?.withdrawalReason;
+    for (const change of event.changes) {
+      if (!change.groupId) continue;
+      latest.delete(change.groupId);
+      if (change.reason && (change.nextStatus === "OPEN" || change.nextStatus === "REVIEW")) {
+        latest.set(change.groupId, { site: change.shelterId, time: event.occurredAt, status: change.nextStatus,
+          reason: [change.reason, withdrawalReason].filter(Boolean).map((reason) => titleFor(reason!)).join(" · ") });
+      }
+    }
+  }
+  const affected = [...latest].filter(([id, item]) => board.groups[id]?.status === item.status);
+  if (!affected.length) return null;
+  const unaffected = Object.entries(board.groups).filter(([id, group]) => !latest.has(id) && group.referral &&
+    ["HELD", "ACCEPTED", "IN_TRANSIT", "REVIEW", "ARRIVED"].includes(group.status));
+  return <section className="panel" data-testid="recovery-panel">
+    <h2>What changed?</h2>
+    <ul className="case-list">
+      {affected.map(([id, item]) => <li key={id} className="case-row">
+        <CaseHeader id={id} group={board.groups[id]} />
+        <span>{item.site && `${siteName(item.site)} · `}{item.reason} · {ist(item.time)}</span>
+        {board.groups[id].createdAt && <span className="meta">Original request · {ist(board.groups[id].createdAt!)}</span>}
+        <p>{item.status === "REVIEW" ?
+          "Coordinator: contact the family and caretaker. Keep the existing places committed until they confirm the outcome." :
+          "Coordinator: check for current space. A fresh reservation and caretaker acceptance are required before departure."}</p>
+      </li>)}
+    </ul>
+    {unaffected.length > 0 && <p className="meta">Other commitments still on the board · {unaffected.map(([id, group]) =>
+      `Case ${caseName(id)} · ${group.size} at ${siteName(group.referral!.shelterId)} · ${statusLabel[group.status]}`).join("; ")}</p>}
+  </section>;
+}
+
 export function CoordinatorView(props: ViewProps & { plan: Plan | null; history: History | null }) {
   const { board, now, blocked, plan, history, write } = props;
   const [method, setMethod] = useState<Method>("raahat");
@@ -202,7 +237,9 @@ export function CoordinatorView(props: ViewProps & { plan: Plan | null; history:
                 <ul className="eligibility">
                   {Object.entries(shortlisted).map(([id, site]) => <li key={id}>
                     <strong>{siteName(id)}</strong> · {current && site.eligible ? "Eligible" :
-                      (site.eligible && !current ? "Refresh to confirm eligibility" : titleFor(site.reason ?? "Unavailable"))}
+                      (site.eligible && !current ? "Refresh to confirm eligibility" :
+                        site.reason === "INSUFFICIENT_PLACES" && site.usablePlaces === 0 ? "No usable places" :
+                          titleFor(site.reason ?? "Unavailable"))}
                     <span>{numberOrUnknown(site.category)} · {site.distanceMetres == null ? "distance unknown" : `${site.distanceMetres} m`}
                       {site.offerAgeSeconds != null && ` · offer age ${waitLabel(site.offerAgeSeconds)}`}</span>
                   </li>)}
@@ -211,6 +248,7 @@ export function CoordinatorView(props: ViewProps & { plan: Plan | null; history:
             </div>}
           </> : <Empty>No family requests in this run.</Empty>}
         </section>
+        <RecoveryPanel board={board} history={history} />
         <DirectoryPanel board={board} />
         <EventPanel history={history} />
         <RequestForm {...props} />

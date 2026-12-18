@@ -8,7 +8,8 @@ import "./style.css";
 
 function App({ invitation }: { invitation: Invitation | null }) {
   const state = useTrial(invitation);
-  const { board, plan, history, now, blocked, stale, readError, notice, loading, connected, pending, sending, refresh, retry, write } = state;
+  const { board, plan, history, now, blocked, stale, readError, notice, loading, connected, pending, sending,
+    refresh, retry, write, offerReview, discardOfferReview } = state;
   return (
     <main>
       <header className="masthead">
@@ -40,7 +41,7 @@ function App({ invitation }: { invitation: Invitation | null }) {
           <span>Last sync {ist(board.serverTime)}</span></div>
         {board.role === "COORDINATOR" && <CoordinatorView {...{ board, plan, history, now, blocked, write }} />}
         {board.role === "VOLUNTEER" && <VolunteerView {...{ board, now, blocked, write }} unsafeToTravel={blocked} />}
-        {board.role === "CARETAKER" && <CaretakerView {...{ board, now, blocked, write }} />}
+        {board.role === "CARETAKER" && <CaretakerView {...{ board, now, blocked, write, offerReview, discardOfferReview }} />}
         <footer className="trace">AWS request · {board.requestId}</footer>
       </>}
     </main>

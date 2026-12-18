@@ -3,7 +3,7 @@ import type { FormEvent } from "react";
 import {
   actionAvailable, actionLabel, caseName, ist, landmarkLabel, past, remaining, siteName, statusLabel, titleFor,
 } from "./trial";
-import type { Action, Board, Group, RunWrite, Site, Status } from "./trial";
+import type { Action, Board, Group, OfferReview, RunWrite, Site, Status } from "./trial";
 
 export type ViewProps = { board: Board; now: number; blocked: boolean; write: RunWrite };
 
@@ -149,13 +149,19 @@ export function Freshness({ site, now }: { site: Site; now: number }) {
   </span>;
 }
 
-function CapacityForm({ board, blocked, write, siteId, site }: Omit<ViewProps, "now"> & { siteId: string; site: Site }) {
+type OfferRecoveryProps = { offerReview: OfferReview | null; discardOfferReview: () => void };
+
+function CapacityForm({ board, blocked, write, siteId, site, offerReview, discardOfferReview }:
+    Omit<ViewProps, "now"> & OfferRecoveryProps & { siteId: string; site: Site }) {
   const [draft, setDraft] = useState("");
   const [mode, setMode] = useState<"edit" | "withdraw" | null>(null);
   const [reason, setReason] = useState("SITE_CLOSED");
   const [review, setReview] = useState<{ version: number; offerId: string | null | undefined; total?: number } | null>(null);
   const changed = review && (review.version !== board.version || review.offerId !== site.offerId);
   const path = `shelters/${encodeURIComponent(siteId)}/offer`;
+  const unresolved = offerReview?.path === path ? offerReview.body : null;
+  const withdrawalUnresolved = unresolved?.action === "withdraw";
+  const offerChanged = unresolved && (unresolved.offerId ?? null) !== (site.offerId ?? null);
   function begin(value: typeof mode) {
     setMode(value);
     setReview(null);
@@ -176,9 +182,31 @@ function CapacityForm({ board, blocked, write, siteId, site }: Omit<ViewProps, "
       ...(site.offerId ? { offerId: site.offerId } : {}),
     }, "Offer update");
   }
+  function inspectUnresolved() {
+    if (!unresolved) return;
+    if (withdrawalUnresolved) {
+      begin("withdraw");
+      setReason(String(unresolved.reason));
+      setReview({ version: board.version, offerId: site.offerId });
+    } else {
+      begin("edit");
+      setDraft(String(unresolved.offeredTotal));
+    }
+  }
 
   return <section className="panel">
     <h2>Manage the site offer</h2>
+    {unresolved && <div className="notice warning" role="status" data-testid="unresolved-offer">
+      <strong>{withdrawalUnresolved ? "Withdrawal unresolved" : "Offer change unresolved"}</strong>
+      <p>{offerChanged ? "The targeted offer was replaced. Review the latest total and commitments before confirming." :
+        "Review the current total and commitments before confirming again."}</p>
+      <p>{site.offeredTotal ?? "Unknown"} offered · {site.committedPlaces ?? 0} committed · {site.usablePlaces ?? 0} usable</p>
+      <div className="button-row">
+        <button className="secondary" disabled={blocked || (withdrawalUnresolved && site.offerStatus !== "ACTIVE")}
+          onClick={inspectUnresolved}>{withdrawalUnresolved ? "Review latest offer for withdrawal" : "Review latest offer total"}</button>
+        <button className="secondary" onClick={() => { begin(null); discardOfferReview(); }}>Discard unresolved change</button>
+      </div>
+    </div>}
     {!mode && <div className="button-row">
       <button onClick={() => begin("edit")} disabled={blocked}>Update total</button>
       <button className="secondary" disabled={blocked || site.offerStatus !== "ACTIVE" || !site.offerId}
@@ -212,7 +240,7 @@ function CapacityForm({ board, blocked, write, siteId, site }: Omit<ViewProps, "
   </section>;
 }
 
-export function CaretakerView(props: ViewProps) {
+export function CaretakerView(props: ViewProps & OfferRecoveryProps) {
   const { board, now } = props;
   const siteEntry = Object.entries(board.shelters)[0];
   const active = Object.entries(board.groups).filter(([, group]) => group.status !== "ARRIVED");

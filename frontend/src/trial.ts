@@ -58,7 +58,8 @@ export type Plan = {
 };
 export type History = {
   events: { version: number; requestId: string; occurredAt: string; operation: string;
-    changes: { groupId?: string; nextStatus?: Status; reason?: string }[] }[];
+    changes: { groupId?: string; shelterId?: string; priorStatus?: Status; nextStatus?: Status; reason?: string;
+      withdrawalReason?: string }[] }[];
   throughVersion: number; nextAfterVersion: number | null;
 };
 export type Receipt = { resultingVersion: number; replayed: boolean; outcome: { groupId?: string }; originalRequestId: string };
@@ -67,6 +68,7 @@ export type Write = {
   key: string; label: string;
 };
 export type RunWrite = (path: string, method: Write["method"], body: Write["body"], label: string) => Promise<void>;
+export type OfferReview = { path: string; body: Write["body"] };
 
 const invitationStorage = "raahat-invitation";
 export const apiUrl = import.meta.env.VITE_API_URL?.replace(/\/$/, "");
@@ -112,7 +114,10 @@ export function openInvitation(): Invitation | null {
       const saved = sessionStorage.getItem(invitationStorage);
       const different = saved !== JSON.stringify(value);
       sessionStorage.removeItem(invitationStorage);
-      if (different) sessionStorage.removeItem("raahat-command");
+      if (different) {
+        sessionStorage.removeItem("raahat-command");
+        sessionStorage.removeItem("raahat-offer-review");
+      }
       if (!validInvite(value)) return null;
       sessionStorage.setItem(invitationStorage, JSON.stringify(value));
       return value;
