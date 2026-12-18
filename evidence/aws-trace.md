@@ -10,3 +10,9 @@ On 17 December 2026, deployment `06dc39e59c1d` in Mumbai approved the seeded F4 
 | `request-15` | 409 reused key with a changed body | The final read found the same state and event as after approval. |
 
 Before approval, A offered four places, had zero committed and had four usable. After approval, A had four committed and zero usable. The offer and hold lasted 15 and five minutes respectively. Two independent grants received the same preview. The commands were submitted in order. The synchronized workload is scheduled for a later phase.
+
+## Phase 8 synchronized AWS approvals
+
+On 18 December 2026, deployment `366e64b784a4` used the existing Mumbai API. Two distinct-key pairs each returned one 200 and one stale 409. In two matching-key pairs both calls returned 200, with one original receipt and one replay in each pair. A strongly consistent DynamoDB query verified one approval event and hold per pair. The first pair in each category also links the original approval and replay in CloudWatch to its DynamoDB receipt. Request aliases in the export are scoped to these tests. [Synchronized results](concurrency-results.json)
+
+The browser's arrival response also matched the request ID in the hosted coordinator event history at version 6. An independent CloudWatch and DynamoDB lookup of that specific browser arrival awaits AWS CLI reauthentication. [Hosted rehearsal](phase8-results.json)

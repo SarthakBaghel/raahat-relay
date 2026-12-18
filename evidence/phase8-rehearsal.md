@@ -48,6 +48,17 @@ The default run has 60 static boards and 40 controlled-clock timelines. Timed po
 
 Ask the project maintainer for a fresh `--physical` trial. Use the volunteer invitation on phone A, the Shelter A caretaker invitation on phone B and the coordinator invitation on a laptop. Keep the same trial across all three devices and keep the invitations private. The links expire four hours after seeding. Use fictional names and the staged landmark.
 
+```sh
+umask 077
+phones_dir="$(mktemp -d)"
+python3.13 -B -m scripts.seed_phase8 --physical --table "$raahat_table" \
+  --origin "$raahat_origin" --output "$phones_dir/invites.local.json"
+role=volunteer-a
+jq -er --arg role "$role" '.trials.phones[$role]' "$phones_dir/invites.local.json" | pbcopy
+```
+
+Repeat the clipboard command with `role=caretaker-a` and `role=coordinator-a` for their respective devices. Keep the invitation file and clipboard contents private.
+
 1. On both phones turn Wi-Fi off, check the right role and test tap targets, form focus, Hindi labels and horizontal scrolling. If possible use Safari on one phone and Chrome on the other.
 2. On phone B post four places. On phone A wait until the new board version is visible and submit one four-person family request. On the laptop approve it. Phone A must show **Wait for confirmation** and no directions. Phone B must show one reserved group.
 3. Accept on phone B. Phone A should show **Request departure** within two successful five-second polls with the page kept active. Tap once and check that directions only appear after **Departure confirmed**. Phone B then confirms arrival. The laptop should show one arrival, four committed and zero usable. Record approximate wait for each role. Use a manual refresh only after measuring the automatic update.

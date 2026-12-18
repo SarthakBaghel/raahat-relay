@@ -1,0 +1,305 @@
+{
+  "checkedAtUtc": "2026-12-18T05:40:32.310655+00:00",
+  "apiDeploymentRevision": "366e64b784a4",
+  "amplifyJob": 2,
+  "frontendRevision": "6264471",
+  "browserFixtureVersion": "phase8-staged-v1",
+  "browserEnvironment": "Three independent headless Chrome processes using the hosted app and AWS API",
+  "physicalDevicesUsed": false,
+  "browserHandoffs": [
+    {
+      "name": "handoff",
+      "initialVersion": 1,
+      "finalVersion": 6,
+      "groupSize": 4,
+      "status": "ARRIVED",
+      "usableAtEnd": 0,
+      "eventCount": 6,
+      "pollObservations": [
+        {
+          "device": "desk",
+          "version": 2,
+          "successfulBoardReads": 2,
+          "elapsedMs": 6535
+        },
+        {
+          "device": "caretaker",
+          "version": 3,
+          "successfulBoardReads": 1,
+          "elapsedMs": 1223
+        },
+        {
+          "device": "volunteer",
+          "version": 3,
+          "successfulBoardReads": 1,
+          "elapsedMs": 4275
+        },
+        {
+          "device": "volunteer",
+          "version": 4,
+          "successfulBoardReads": 1,
+          "elapsedMs": 5282
+        },
+        {
+          "device": "desk",
+          "version": 4,
+          "successfulBoardReads": 1,
+          "elapsedMs": 3246
+        },
+        {
+          "device": "caretaker",
+          "version": 5,
+          "successfulBoardReads": 1,
+          "elapsedMs": 1424
+        },
+        {
+          "device": "desk",
+          "version": 5,
+          "successfulBoardReads": 1,
+          "elapsedMs": 2854
+        },
+        {
+          "device": "volunteer",
+          "version": 6,
+          "successfulBoardReads": 1,
+          "elapsedMs": 1630
+        },
+        {
+          "device": "desk",
+          "version": 6,
+          "successfulBoardReads": 1,
+          "elapsedMs": 6712
+        }
+      ],
+      "refreshedAllThreeSessions": true,
+      "usedFreshFixture": false,
+      "recoveredLostReply": true
+    },
+    {
+      "name": "reset-one",
+      "initialVersion": 0,
+      "finalVersion": 6,
+      "groupSize": 4,
+      "status": "ARRIVED",
+      "usableAtEnd": 0,
+      "eventCount": 6,
+      "pollObservations": [
+        {
+          "device": "desk",
+          "version": 2,
+          "successfulBoardReads": 1,
+          "elapsedMs": 2650
+        },
+        {
+          "device": "caretaker",
+          "version": 3,
+          "successfulBoardReads": 1,
+          "elapsedMs": 2435
+        },
+        {
+          "device": "volunteer",
+          "version": 3,
+          "successfulBoardReads": 1,
+          "elapsedMs": 817
+        },
+        {
+          "device": "volunteer",
+          "version": 4,
+          "successfulBoardReads": 1,
+          "elapsedMs": 3261
+        },
+        {
+          "device": "desk",
+          "version": 4,
+          "successfulBoardReads": 1,
+          "elapsedMs": 1429
+        },
+        {
+          "device": "caretaker",
+          "version": 5,
+          "successfulBoardReads": 1,
+          "elapsedMs": 1221
+        },
+        {
+          "device": "desk",
+          "version": 5,
+          "successfulBoardReads": 1,
+          "elapsedMs": 3054
+        },
+        {
+          "device": "volunteer",
+          "version": 6,
+          "successfulBoardReads": 1,
+          "elapsedMs": 2036
+        },
+        {
+          "device": "desk",
+          "version": 6,
+          "successfulBoardReads": 1,
+          "elapsedMs": 5081
+        }
+      ],
+      "refreshedAllThreeSessions": true,
+      "usedFreshFixture": true,
+      "recoveredLostReply": true
+    },
+    {
+      "name": "reset-two",
+      "initialVersion": 0,
+      "finalVersion": 6,
+      "groupSize": 4,
+      "status": "ARRIVED",
+      "usableAtEnd": 0,
+      "eventCount": 6,
+      "pollObservations": [
+        {
+          "device": "desk",
+          "version": 2,
+          "successfulBoardReads": 1,
+          "elapsedMs": 4496
+        },
+        {
+          "device": "caretaker",
+          "version": 3,
+          "successfulBoardReads": 1,
+          "elapsedMs": 4464
+        },
+        {
+          "device": "volunteer",
+          "version": 3,
+          "successfulBoardReads": 1,
+          "elapsedMs": 3250
+        },
+        {
+          "device": "volunteer",
+          "version": 4,
+          "successfulBoardReads": 1,
+          "elapsedMs": 3666
+        },
+        {
+          "device": "desk",
+          "version": 4,
+          "successfulBoardReads": 1,
+          "elapsedMs": 2240
+        },
+        {
+          "device": "caretaker",
+          "version": 5,
+          "successfulBoardReads": 1,
+          "elapsedMs": 814
+        },
+        {
+          "device": "desk",
+          "version": 5,
+          "successfulBoardReads": 1,
+          "elapsedMs": 3881
+        },
+        {
+          "device": "volunteer",
+          "version": 6,
+          "successfulBoardReads": 1,
+          "elapsedMs": 1227
+        },
+        {
+          "device": "desk",
+          "version": 6,
+          "successfulBoardReads": 1,
+          "elapsedMs": 5499
+        }
+      ],
+      "refreshedAllThreeSessions": true,
+      "usedFreshFixture": true,
+      "recoveredLostReply": true
+    }
+  ],
+  "browserRefusal": {
+    "conflictHttp": 409,
+    "refreshedCommitted": 4,
+    "refreshedUsable": 0,
+    "pendingGroup": "G4",
+    "verification": "stale approval and resumed withdrawal on the same trial",
+    "resumedAtAcceptedVersion": 2,
+    "afterWithdrawal": "OPEN",
+    "expiredBackupExcluded": true,
+    "noDepartureOrAutomaticRanking": true,
+    "priorArrivalUnchanged": true,
+    "checkedAtUtc": "2026-12-18T05:38:15.954Z"
+  },
+  "arrivalTrace": {
+    "browserResponseMatchedEventHistory": true,
+    "secondIndependentCloudWatchAndDynamoDbLookup": "PENDING_AWS_TERMINAL_LOGIN"
+  },
+  "screenRecording": {
+    "captureSource": "Hosted browser checkpoints, no microphone recording",
+    "privateLocalPath": "artifacts/phase8/raahat-relay-phase8.mp4",
+    "durationSeconds": 38.0,
+    "decodedWithoutErrors": true
+  },
+  "allocationStudyPreflight": {
+    "fixtureVersion": "allocation-study-v1",
+    "environment": "Local controlled-clock policy simulation",
+    "seed": 8164,
+    "referenceTimeUtc": "2026-12-17T14:30:00+00:00",
+    "completed": 100,
+    "failed": 0,
+    "exhaustiveMatches": 20,
+    "headcountWinTieLoss": {
+      "static": {
+        "nearestFirst": {
+          "wins": 23,
+          "ties": 37,
+          "losses": 0
+        },
+        "bestFit": {
+          "wins": 5,
+          "ties": 55,
+          "losses": 0
+        }
+      },
+      "timed": {
+        "nearestFirst": {
+          "wins": 9,
+          "ties": 31,
+          "losses": 0
+        },
+        "bestFit": {
+          "wins": 2,
+          "ties": 38,
+          "losses": 0
+        }
+      }
+    },
+    "sourceRevision": "52fc6d42158272530a9100defb5c89a3309dfa64",
+    "completedBySample": {
+      "static": 60,
+      "timed": 40
+    }
+  },
+  "localUnitTests": {
+    "passed": 55,
+    "failed": 0
+  },
+  "frontendBuildPassed": true,
+  "failedAttempts": [
+    {
+      "scenario": "initial handoff",
+      "stage": "create request",
+      "finding": "The harness clicked while one role still showed the previous board version. Waited for the real poll before submitting in subsequent runs."
+    },
+    {
+      "scenario": "refusal",
+      "error": "Error",
+      "checkpoint": "Timed out: Request departure",
+      "finding": "The volunteer view defaulted to G4. Selected F4 explicitly and continued the same trial."
+    },
+    {
+      "scenario": "fresh combined rehearsal",
+      "finding": "AWS CLI session expired when seeding new test records."
+    }
+  ],
+  "remaining": [
+    "Independent AWS arrival receipt lookup",
+    "Unused physical phone fixture",
+    "Physical phone and mobile data rehearsal"
+  ]
+}

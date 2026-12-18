@@ -53,3 +53,9 @@ Expected results include a successful POST preflight, a denied foreign invitatio
 
 - [Role views and browser verification instructions](phase7-views.md)
 - [Hosted desktop, mobile-width and recovery results](phase7-browser-results.json)
+
+## Phase 8 rehearsals and repeatable tests
+
+- [Hosted trial reproduction and physical phone checklist](phase8-rehearsal.md)
+- [Browser handoff, refusal and local study preflight](phase8-results.json)
+- [Synchronized AWS approvals and identical retries](concurrency-results.json)

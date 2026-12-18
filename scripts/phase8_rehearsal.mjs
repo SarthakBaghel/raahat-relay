@@ -217,6 +217,13 @@ async function refusal() {
   await session.caretaker.click(caretaker, "Accept", "[data-case=F4]");
   await session.caretaker.text(caretaker, "Accept confirmed.");
   await session.volunteer.click(volunteer, "Refresh");
+  await session.volunteer.text(volunteer, " · v2", ".sync-strip");
+  await session.volunteer.evaluate(volunteer, () => {
+    const picker = document.querySelector(".volunteer-case select");
+    if (!picker) throw new Error("Expected the two-case picker.");
+    picker.value = "F4";
+    picker.dispatchEvent(new Event("change", { bubbles: true }));
+  });
   await session.volunteer.text(volunteer, "Request departure", ".instruction");
   await session.caretaker.click(caretaker, "Withdraw offer");
   await session.caretaker.click(caretaker, "Confirm withdrawal");

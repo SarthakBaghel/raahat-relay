@@ -168,5 +168,215 @@
         "mobileWidthReadAndReload": "passed"
       }
     }
-  ]
+  ],
+  "phase8SynchronizedChecks": {
+    "environment": "Deployed AWS API. Common client release barrier.",
+    "region": "ap-south-1",
+    "deploymentRevision": "366e64b784a4",
+    "sourceRevision": "c360a173a93e5dda1e6305cbe093a101e9730979",
+    "fixtureVersion": "phase4-fixtures-v1",
+    "planned": {
+      "distinct": 2,
+      "identical": 2
+    },
+    "pairs": [
+      {
+        "alias": "distinct-01",
+        "mode": "distinct",
+        "passed": true,
+        "attempts": [
+          {
+            "sentAtUtc": "2026-12-18T05:32:10.442221+00:00",
+            "http": 200,
+            "durationMs": 318.81,
+            "requestAlias": "request-01",
+            "originalRequestAlias": "request-01",
+            "replayed": false,
+            "code": null
+          },
+          {
+            "sentAtUtc": "2026-12-18T05:32:10.441791+00:00",
+            "http": 409,
+            "durationMs": 348.9,
+            "requestAlias": "request-02",
+            "originalRequestAlias": null,
+            "replayed": null,
+            "code": "STALE_VERSION"
+          }
+        ],
+        "versionBefore": 0,
+        "ledger": {
+          "version": 1,
+          "events": 1,
+          "holds": 1,
+          "committedAtA": 4,
+          "usableAtA": 0,
+          "g4Unchanged": true,
+          "p2Unchanged": true
+        },
+        "retry": {
+          "originalReceipt": true,
+          "changedBodyStatus": 409,
+          "ledgerUnchanged": true
+        },
+        "trace": {
+          "approval": {
+            "requestAlias": "request-01",
+            "status": 200,
+            "replayed": false,
+            "originalRequestAlias": "request-01"
+          },
+          "replay": {
+            "requestAlias": "request-03",
+            "status": 200,
+            "replayed": true,
+            "originalRequestAlias": "request-01"
+          },
+          "storedReceiptRequestAlias": "request-01",
+          "conflict": {
+            "requestAlias": "request-02",
+            "status": 409
+          }
+        }
+      },
+      {
+        "alias": "distinct-02",
+        "mode": "distinct",
+        "passed": true,
+        "attempts": [
+          {
+            "sentAtUtc": "2026-12-18T05:32:26.776773+00:00",
+            "http": 409,
+            "durationMs": 1664.42,
+            "requestAlias": "request-04",
+            "originalRequestAlias": null,
+            "replayed": null,
+            "code": "STALE_VERSION"
+          },
+          {
+            "sentAtUtc": "2026-12-18T05:32:26.776290+00:00",
+            "http": 200,
+            "durationMs": 226.58,
+            "requestAlias": "request-05",
+            "originalRequestAlias": "request-05",
+            "replayed": false,
+            "code": null
+          }
+        ],
+        "versionBefore": 0,
+        "ledger": {
+          "version": 1,
+          "events": 1,
+          "holds": 1,
+          "committedAtA": 4,
+          "usableAtA": 0,
+          "g4Unchanged": true,
+          "p2Unchanged": true
+        },
+        "retry": {
+          "originalReceipt": true,
+          "changedBodyStatus": 409,
+          "ledgerUnchanged": true
+        }
+      },
+      {
+        "alias": "identical-01",
+        "mode": "identical",
+        "passed": true,
+        "attempts": [
+          {
+            "sentAtUtc": "2026-12-18T05:32:36.141716+00:00",
+            "http": 200,
+            "durationMs": 283.64,
+            "requestAlias": "request-06",
+            "originalRequestAlias": "request-06",
+            "replayed": false,
+            "code": null
+          },
+          {
+            "sentAtUtc": "2026-12-18T05:32:36.141413+00:00",
+            "http": 200,
+            "durationMs": 344.45,
+            "requestAlias": "request-07",
+            "originalRequestAlias": "request-06",
+            "replayed": true,
+            "code": null
+          }
+        ],
+        "versionBefore": 0,
+        "ledger": {
+          "version": 1,
+          "events": 1,
+          "holds": 1,
+          "committedAtA": 4,
+          "usableAtA": 0,
+          "g4Unchanged": true,
+          "p2Unchanged": true
+        },
+        "retry": {
+          "originalReceipt": true,
+          "changedBodyStatus": 409,
+          "ledgerUnchanged": true
+        },
+        "trace": {
+          "approval": {
+            "requestAlias": "request-06",
+            "status": 200,
+            "replayed": false,
+            "originalRequestAlias": "request-06"
+          },
+          "replay": {
+            "requestAlias": "request-08",
+            "status": 200,
+            "replayed": true,
+            "originalRequestAlias": "request-06"
+          },
+          "storedReceiptRequestAlias": "request-06"
+        }
+      },
+      {
+        "alias": "identical-02",
+        "mode": "identical",
+        "passed": true,
+        "attempts": [
+          {
+            "sentAtUtc": "2026-12-18T05:32:53.032713+00:00",
+            "http": 200,
+            "durationMs": 300.04,
+            "requestAlias": "request-09",
+            "originalRequestAlias": "request-09",
+            "replayed": false,
+            "code": null
+          },
+          {
+            "sentAtUtc": "2026-12-18T05:32:53.032329+00:00",
+            "http": 200,
+            "durationMs": 319.19,
+            "requestAlias": "request-10",
+            "originalRequestAlias": "request-09",
+            "replayed": true,
+            "code": null
+          }
+        ],
+        "versionBefore": 0,
+        "ledger": {
+          "version": 1,
+          "events": 1,
+          "holds": 1,
+          "committedAtA": 4,
+          "usableAtA": 0,
+          "g4Unchanged": true,
+          "p2Unchanged": true
+        },
+        "retry": {
+          "originalReceipt": true,
+          "changedBodyStatus": 409,
+          "ledgerUnchanged": true
+        }
+      }
+    ],
+    "checkedAtUtc": "2026-12-18T05:32:56.216938+00:00",
+    "passed": 4,
+    "failed": 0
+  }
 }
