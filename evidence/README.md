@@ -1,4 +1,18 @@
-# Phase 2 evidence
+# Evidence and reproduction
+
+Start with the [submission writeup](../docs/submission-writeup.md) for the winter-night scenario and the [reproduction guide](../README.md) for local commands. The trial uses staged people and offers. The dated source record supplies directory context only.
+
+| Claim | Evidence |
+| --- | --- |
+| The whole family waits after a withdrawal and can complete a new handoff | [Hosted rehearsal](phase10-results.json) and [recovery checks](recovery-results.json) |
+| Competing approvals leave one hold and one durable receipt | [AWS paired writes and retries](concurrency-results.json) and [CloudWatch trace](aws-trace.md) |
+| The allocator improves coverage in some cases and can lose in a timed counterexample | [Comparison cases](phase10-results.json), [seeded study](phase11-results.md) and [engineering decisions](engineering-decisions.md) |
+| The frozen candidate passed its release checks | [Phase 14 regression](phase14-regression.md) and [recorded outcomes](phase14-regression-results.json) |
+| The prototype has staged workflow evidence and open field questions | [Scripted rehearsal](usability-results.md) and [evidence limits](limitations.md) |
+
+[AWS reproduction in your own account](../docs/reproduce-aws.md) · [Publication review](publication-review.md) · [Credits](../docs/credits.md)
+
+## Phase 2 evidence
 
 The test uses a synthetic family of four and a staged four-place offer. Two coordinators preview the same version. One approval writes a hold and receipt together. The stale approval receives a conflict. Repeating the winning command returns its receipt. A changed request under that key fails. The test uses ordered requests.
 

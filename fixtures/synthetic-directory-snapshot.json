@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "classification": "PUBLIC_DIRECTORY_CONTEXT",
+  "snapshotId": "synthetic-winter-hacks-directory-v1",
+  "sources": {
+    "directory": {"url": "https://example.com/#synthetic-directory"},
+    "occupancy": {"url": "https://example.com/#synthetic-occupancy"}
+  },
+  "shelters": [
+    {
+      "directoryCode": "901",
+      "label": "Fictional shelter — synthetic example",
+      "publishedPurpose": "Fictional family shelter",
+      "listedCapacity": 38,
+      "revisedCapacity": 21,
+      "observation": {"date": "2026-12-15", "shift": "NIGHT", "occupancy": 17},
+      "currentAvailability": "UNKNOWN"
+    }
+  ]
+}

@@ -1,22 +1,46 @@
 # Raahat Relay
 
-Raahat Relay is a winter shelter coordination simulation for WeMakeDevs × AWS Winter Hacks. It follows a fictional family while its shelter options change. The simulation uses private role invitations and synthetic cases.
+**A winter shelter coordination prototype that helps a volunteer know when a whole family can set out together.** A coordinator proposes and approves a reservation, a caretaker accepts the referral, and the volunteer waits for confirmed departure. The assigned caretaker records arrival. If a shelter withdraws before departure, the family returns to waiting and a replacement requires fresh approval and acceptance. A family already travelling keeps its committed places and goes into manual review.
 
-The frontend runs on Amplify Hosting. API Gateway and Lambda serve the board and plan routes. DynamoDB stores the board and approval receipts. The private S3 bucket is reserved for a later source snapshot.
+Raahat Relay was built for WeMakeDevs × AWS Winter Hacks as a staged simulation. The public Delhi directory provides dated context. Current availability comes from a caretaker's simulated offer in the trial.
 
-## Local checks
+- [Submission writeup](docs/submission-writeup.md)
+- [Evidence and reproduction index](evidence/README.md)
+- [Engineering decisions](evidence/engineering-decisions.md)
+- [Frozen candidate regression](evidence/phase14-regression.md)
+- [Credits and dependency licences](docs/credits.md)
 
-Run these commands from the repository root.
+## Architecture
+
+```text
+Coordinator / Volunteer / Caretaker
+                 |
+       React on Amplify Hosting
+                 |
+       API Gateway HTTP API
+                 |
+           Python Lambda
+            |    |     |
+  DynamoDB board |     +-- CloudWatch diagnostics
+  and receipts   +-------- version-pinned private S3 directory
+```
+
+The deployed candidate is tagged `v0.1.0-rc.1`. The API revision is `366e64b784a4` and the frontend is Amplify job 3. The frozen source and deployed assets were verified together in Mumbai. [Phase 14 results](evidence/phase14-regression.md)
+
+## Verify locally
+
+From the repository root, use Python 3.13 and Node 20. The tests and examples below run locally without an AWS login.
 
 ```sh
 python3.13 -B -m unittest discover -s tests -v
-sam validate --template-file template.yaml --lint --region ap-south-1
-sam build --template-file template.yaml
+python3.13 -B -m scripts.phase4_cases
 npm --prefix frontend ci
 npm --prefix frontend run build
 ```
 
-Supply the backend origin as `VITE_API_URL` for a deployed frontend build. The Amplify and development origins must match the API's `AllowedOrigins` parameter exactly.
+Expect 55 passing unit tests for the frozen candidate and a successful TypeScript and Vite production build. In nearest-first, best-fit and Raahat order, the nine-person case proposes 5 / 9 / 9 in one batch and covers 5 / 9 / 5 across two waves. The 15-person case proposes 12 / 12 / 15 in one batch and covers 12 / 12 / 12 across two waves. The [evidence index](evidence/README.md) includes seeded and independent comparisons.
+
+The compiled shell needs a configured API URL and a scoped invitation for a role workflow. [Optional AWS reproduction in your own account](docs/reproduce-aws.md)
 
 ## Reservation API
 
@@ -24,7 +48,7 @@ Coordinators use `GET /v1/runs/{runId}/plan` to preview the exact allocation and
 
 Approval checks the board version, the current grant and the absence of an existing receipt in one DynamoDB transaction. A stale approval returns `409`. If a reply is lost, reuse the exact command key, version and body. A recovered receipt describes the original approval. Read `GET /board` for the current state.
 
-See [Phase 2 reproduction and evidence](evidence/README.md) for the deployed checks. For the read-only Phase 1 checks, use `scripts/seed_phase1.py` without `--phase2` and run `scripts/phase1_smoke.py`.
+See [the evidence index](evidence/README.md) for the deployed checks. For the read-only Phase 1 checks, use `scripts/seed_phase1.py` without `--phase2` and run `scripts/phase1_smoke.py`.
 
 ## Allocation checks
 
