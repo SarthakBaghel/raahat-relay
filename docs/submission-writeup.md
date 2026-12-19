@@ -10,7 +10,7 @@ On a cold night, a volunteer with a family of four needs a current confirmation 
 
 A volunteer reports a group at a staged landmark. The coordinator compares feasible allocations and approves one plan. A caretaker confirms their shelter’s current total and separately accepts or declines each referral. The volunteer sees instructions to wait until the app confirms departure. The assigned caretaker records arrival.
 
-The demo follows a fictional family of four. Two coordinators see the same final four places at A. One approval succeeds, and the stale request receives HTTP 409. After A’s caretaker accepts, A withdraws before departure. The family goes back to waiting. When B confirms four fresh places, the coordinator approves a new plan, B accepts, and B’s caretaker records one arrival for all four people. If A withdraws after departure, the family enters manual review and all four places stay committed at A. [Hosted walkthrough results](../evidence/phase10-results.json)
+The demo follows Nisha, a volunteer helping Meera’s family of four (case F4). Two coordinators see the same four places at Neem Shelter (A). Kabir secures one hold and the stale request receives HTTP 409. Neem accepts the referral and then withdraws before departure, so Nisha keeps the family waiting. Farah confirms four fresh places at Peepal Shelter (B). Kabir approves the new plan, Farah accepts and records one arrival for all four people. If Neem withdraws after departure, the family enters manual review and all four places stay committed at A. The video uses fictional names with verified browser captures. [Hosted walkthrough results](../evidence/phase10-results.json)
 
 ## Where AWS fits
 
@@ -38,4 +38,4 @@ I built this as a solo entry. OpenAI Codex assisted with planning, implementatio
 
 ## Demo
 
-**The Last Four Places** runs 2:45 and includes English captions. The local export passed Phase 16 review. The YouTube link is pending upload and signed-out playback verification. [Demo checks](../evidence/phase16-demo.md)
+**The Last Four Places** runs 2:24 and includes English captions. The local export passed Phase 16 review. The YouTube link is pending upload and signed-out playback verification. [Demo checks](../evidence/phase16-demo.md)
