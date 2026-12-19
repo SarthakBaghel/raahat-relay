@@ -38,4 +38,4 @@ I built this as a solo entry. OpenAI Codex assisted with planning, implementatio
 
 ## Demo
 
-The final YouTube link is pending the Phase 16 edit, upload and signed-out playback check.
+**The Last Four Places** runs 2:45 and includes English captions. The local export passed Phase 16 review. The YouTube link is pending upload and signed-out playback verification. [Demo checks](../evidence/phase16-demo.md)

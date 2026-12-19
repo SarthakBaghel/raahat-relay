@@ -106,3 +106,7 @@ Expected results include a successful POST preflight, a denied foreign invitatio
 
 - [Frozen-tag checks and reproduction commands](phase14-regression.md)
 - [Recorded local, deployment-identity and AWS permission checks](phase14-regression-results.json)
+
+## Phase 16 demo
+
+- [Final cut and playback verification](phase16-demo.md)
