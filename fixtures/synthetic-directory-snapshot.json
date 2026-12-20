@@ -1,6 +1,7 @@
 {
   "schemaVersion": 1,
   "classification": "PUBLIC_DIRECTORY_CONTEXT",
+  "synthetic": true,
   "snapshotId": "synthetic-winter-hacks-directory-v1",
   "sources": {
     "directory": {"url": "https://example.com/#synthetic-directory"},

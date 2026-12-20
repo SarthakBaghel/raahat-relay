@@ -260,10 +260,10 @@ def handle(event, get_item, now, commit=None, clock=None, event_reader=None, sou
         return error(401, "AUTH_INVALID", "This invitation is invalid or expired.")
     if grant["runId"] != run_id:
         return error(403, "RUN_FORBIDDEN", "This invitation belongs to another run.")
-    role = grant["role"]
-    if role not in {"VOLUNTEER", "COORDINATOR", "CARETAKER"} or (
-        role == "CARETAKER" and not grant.get("allowedShelterId")
-    ):
+    role = grant.get("role")
+    if (not grant.get("actorId") or role not in {"VOLUNTEER", "COORDINATOR", "CARETAKER"}
+            or (role == "CARETAKER" and not grant.get("allowedShelterId"))
+            or (role != "CARETAKER" and "allowedShelterId" in grant)):
         return error(403, "ROLE_FORBIDDEN", "This invitation cannot access this board.")
     if operation in WRITE_FIELDS:
         key = headers.get("idempotency-key", "")
@@ -287,12 +287,16 @@ def handle(event, get_item, now, commit=None, clock=None, event_reader=None, sou
         except reservation.TransactionUnknown:
             return error(503, "OUTCOME_UNKNOWN", "Retry this request with its original key and body.")
 
-    if operation in {"plan", "events"} and (role != "COORDINATOR" or "allowedShelterId" in grant):
+    if operation in {"plan", "events"} and role != "COORDINATOR":
         return error(403, "ROLE_FORBIDDEN", "Only a coordinator can access this resource.")
     board = get_item(f"RUN#{run_id}", "STATE")
     now = clock()
+    if not reservation.active(grant, now):
+        return error(401, "AUTH_INVALID", "This invitation is invalid or expired.")
     if not reservation.active(board, now):
         return error(404, "RUN_UNAVAILABLE", "This trial is unavailable.")
+    if role == "CARETAKER" and grant["allowedShelterId"] not in board["shelters"]:
+        return error(403, "ROLE_FORBIDDEN", "This invitation cannot access this board.")
     if route == "plan":
         try:
             payload = reservation.preview(run_id, board, now)

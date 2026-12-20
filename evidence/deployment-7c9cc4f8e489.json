@@ -1,0 +1,177 @@
+{
+  "checkedAtUtc": "2026-12-19T19:08:33.886285+00:00",
+  "region": "ap-south-1",
+  "apiRevision": "7c9cc4f8e489",
+  "amplifyJob": 4,
+  "previous": {
+    "apiRevision": "366e64b784a4",
+    "amplifyJob": 3
+  },
+  "backend": {
+    "stackStatus": "UPDATE_COMPLETE",
+    "updateStartedAt": "2026-12-19T19:04:08.076000+00:00",
+    "processedApiDefinitionUnchanged": true,
+    "resourceReplacements": 0,
+    "outputsUnchanged": true,
+    "retainedParameters": [
+      "AllowedOrigins",
+      "DirectorySnapshotKey",
+      "DirectorySnapshotVersion"
+    ],
+    "packageSha256": "6aee57ecb5d63a65129bb6d460d8cde717a072d2af1b0c7fc0e16233d2f5dfd5",
+    "liveFunctionChecksumMatched": true,
+    "revisionCommand": "shasum -a 256 backend/*.py template.yaml | shasum -a 256 | cut -c1-12",
+    "successfulHealthProbesDuringUpdate": 5
+  },
+  "frontend": {
+    "status": "SUCCEED",
+    "end": "2026-12-20T00:36:18.001000+05:30",
+    "liveFilesByteMatched": {
+      "assets/index-BDoqtUC3.js": "f3761226cb135daedce376d5dc0e403176f43854be8387576f4761438fbabd96",
+      "assets/index-BLsA3hS1.css": "fde0a39a850e5b1090658f016241b488ffbf6c9d10681e3e445bbca199b5e8fd",
+      "assets/index-Bw_UxinC.js": "8d19ecca081a352d45f933616d39d97bb169c2c849f77a1839a2f74ac55720bb",
+      "index.html": "4cdc6719c14492ae544ed26983aaeb3fcac5c7d83575c2f2ef81a6b1ac96a89a"
+    },
+    "previousBundleStillAvailable": true,
+    "securityHeadersVerified": [
+      "X-Frame-Options",
+      "X-Content-Type-Options",
+      "Referrer-Policy"
+    ]
+  },
+  "cloudWatchReportedMinutes": {
+    "Invocations": {
+      "2026-12-20T00:36:00+05:30": 34.0,
+      "2026-12-20T00:34:00+05:30": 33.0,
+      "2026-12-20T00:35:00+05:30": 15.0
+    },
+    "Errors": {
+      "2026-12-20T00:36:00+05:30": 0.0,
+      "2026-12-20T00:34:00+05:30": 0.0,
+      "2026-12-20T00:35:00+05:30": 0.0
+    },
+    "Throttles": {
+      "2026-12-20T00:36:00+05:30": 0.0,
+      "2026-12-20T00:34:00+05:30": 0.0,
+      "2026-12-20T00:35:00+05:30": 0.0
+    }
+  },
+  "tests": {
+    "localUnitTestsPassed": 61,
+    "samBuildAndLintPassed": true,
+    "frontendBuildPassed": true,
+    "sameFixtureBeforeAndAfterBothUpdates": [
+      "Health: 200",
+      "Browser preflight: 204",
+      "Missing invitation: 401",
+      "Foreign invitation: 403",
+      "Coordinator board: 200",
+      "Volunteer board: 200",
+      "Volunteer board: 200"
+    ],
+    "mobileEmulation": {
+      "environment": "Headless Chrome with touch and network emulation",
+      "width": 360,
+      "network": {
+        "latency": 180,
+        "downloadThroughput": 200000,
+        "uploadThroughput": 75000,
+        "connectionType": "cellular3g"
+      },
+      "physicalPhoneVerified": false,
+      "checkedAtUtc": "2026-12-19T19:06:32.268Z",
+      "caseId": "F4",
+      "people": 4,
+      "boardVersion": 0,
+      "distinctBoardReads": 3,
+      "fragmentCleared": true,
+      "reloadWithoutSignIn": true,
+      "offlineWritesDisabled": true,
+      "reconnected": true,
+      "noHorizontalOverflow": true
+    },
+    "atomicApproval": {
+      "passed": true,
+      "checkedAtUtc": "2026-12-19T19:04:54.877415+00:00",
+      "trace": {
+        "approval": {
+          "requestAlias": "request-12",
+          "originalRequestAlias": "request-12",
+          "status": 200,
+          "resultingVersion": 1,
+          "replayed": false
+        },
+        "retry": {
+          "requestAlias": "request-14",
+          "originalRequestAlias": "request-12",
+          "status": 200,
+          "resultingVersion": 1,
+          "replayed": true
+        },
+        "dynamoReceipt": {
+          "originalRequestAlias": "request-12",
+          "resultingVersion": 1
+        }
+      },
+      "capacity": {
+        "before": {
+          "offeredTotal": 4,
+          "committedPlaces": 0,
+          "usablePlaces": 4
+        },
+        "after": {
+          "offeredTotal": 4,
+          "committedPlaces": 4,
+          "usablePlaces": 0
+        }
+      }
+    },
+    "plannerScenariosPassed": [
+      "nine",
+      "fifteen",
+      "fairness",
+      "last-four",
+      "directory-only"
+    ],
+    "pinnedHoldMatchesPlanExpiry": true,
+    "directoryRows": 6,
+    "directoryProvenanceAndRestrictionVerified": true,
+    "hostedBrowser": {
+      "nine": {
+        "people": [
+          9,
+          5,
+          9
+        ],
+        "allSegmentsMatched": true,
+        "comparisonsReadOnly": true
+      },
+      "fifteen": {
+        "people": [
+          15,
+          12,
+          12
+        ],
+        "allSegmentsMatched": true,
+        "comparisonsReadOnly": true
+      },
+      "fairnessWarning": true,
+      "coordinatorOnlyDirectory": true,
+      "noPlacementAndExpiredApprovalBlocked": true,
+      "caretaker360NoOverflow": true,
+      "volunteer360NoOverflow": true,
+      "greyscaleAndKeyboard": true,
+      "keyboardFocusVisible": true,
+      "independentCaretakerRows": true,
+      "liveConflictHttp": 409,
+      "lostReplySameKeyAndBody": true,
+      "offlineDirectionsBlocked": true,
+      "reviewDirectionsRemoved": true,
+      "noDirectionsBeforeDeparture": true,
+      "arrivalRecordedOnce": true,
+      "volunteerHistoryForbidden": true,
+      "environment": "Terminal-driven headless Chrome on the Amplify site and deployed AWS API",
+      "checkedAtUtc": "2026-12-19T19:08:27.689Z"
+    }
+  }
+}

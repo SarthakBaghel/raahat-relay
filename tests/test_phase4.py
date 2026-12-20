@@ -59,6 +59,24 @@ class PlannerTests(unittest.TestCase):
         board["shelters"]["A"].update(offeredTotal=8, offerId="new")
         self.assertEqual(preview("fairness", board, REFERENCE_TIME)["pending"], [])
 
+    def test_preview_expires_with_pinned_commitment_even_at_full_site(self):
+        for status in ("HELD", "ACCEPTED"):
+            for first in ("hold", "offer"):
+                with self.subTest(status=status, first=first):
+                    board = fixture("last-four", REFERENCE_TIME)
+                    group = board["groups"]["P2"]
+                    group["status"] = status
+                    early = REFERENCE_TIME + timedelta(seconds=30)
+                    later = REFERENCE_TIME + timedelta(minutes=4)
+                    group["referral"]["holdUntil"] = (early if first == "hold" else later).isoformat()
+                    board["shelters"]["C"]["validUntil"] = (early if first == "offer" else later).isoformat()
+                    before = deepcopy(board)
+                    plan = preview("trial", board, REFERENCE_TIME)
+                    self.assertEqual(plan["validUntil"], early.isoformat())
+                    self.assertEqual(plan["assignments"][0]["groupId"], "F4")
+                    self.assertEqual(preview("trial", board, early)["dueGroupIds"], ["P2"])
+                    self.assertEqual(board, before)
+
     def test_age_threshold_does_not_change_fingerprint(self):
         board = fixture("fairness", REFERENCE_TIME)
         board["groups"]["F4"]["createdAt"] = (REFERENCE_TIME - timedelta(seconds=899)).isoformat()

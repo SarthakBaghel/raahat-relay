@@ -3,7 +3,7 @@
 ## AI assistance and production tools
 
 - **OpenAI Codex** assisted with project planning, React and Python implementation, AWS verification, test automation, repository documentation and rehearsal assembly and final demo editing. The allocation service uses deterministic search and rules.
-- **Kokoro-82M v1.0** generated the final demo narration locally with the `af_heart` voice. The model is Apache 2.0 and the Kokoro ONNX runtime wrapper is MIT. macOS Samantha supplied scratch narration for the private rehearsal. [Kokoro model card](https://huggingface.co/hexgrad/Kokoro-82M) · [Kokoro ONNX](https://github.com/thewh1teagle/kokoro-onnx)
+- **Kokoro-82M v1.0** generated the AI-voiced guide track locally with the `af_heart` voice. The model is Apache 2.0 and the Kokoro ONNX runtime wrapper is MIT. macOS Samantha supplied scratch narration for the private rehearsal. [Kokoro model card](https://huggingface.co/hexgrad/Kokoro-82M) · [Kokoro ONNX](https://github.com/thewh1teagle/kokoro-onnx)
 - **Chrome and DevTools**, the **AWS CLI**, **AWS SAM CLI**, **FFmpeg**, **FFprobe** and **Pillow** were used for development, verification or the rehearsal. The repository references these tools and their outputs. [Chrome DevTools Protocol](https://chromedevtools.github.io/devtools-protocol/) · [AWS SAM CLI](https://github.com/aws/aws-sam-cli) · [FFmpeg](https://ffmpeg.org/) · [Pillow](https://python-pillow.org/)
 
 ## Source material

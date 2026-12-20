@@ -1,6 +1,9 @@
 from datetime import date
+import json
+from pathlib import Path
 import unittest
 
+from backend.source_data import directory_view
 from scripts.prepare_shelter_snapshot import build_snapshot
 
 
@@ -63,6 +66,30 @@ class SnapshotTests(unittest.TestCase):
         self.occupancy[-1][1] = "99"
         with self.assertRaisesRegex(ValueError, "Ambiguous occupancy join for shelter 99"):
             self.build()
+
+    def test_directory_view_keeps_provenance_and_excludes_unreviewed_fields(self):
+        snapshot = self.build()
+        first = snapshot["shelters"][0]
+        first.update(offeredTotal=12, currentAvailability="AVAILABLE")
+        first["observation"]["contact"] = "excluded"
+        view = directory_view(snapshot)
+        self.assertEqual(view["directoryRetrievedAt"], "2026-12-17T17:18:41Z")
+        self.assertEqual(view["occupancyRetrievedAt"], "2026-12-17T17:18:47Z")
+        self.assertFalse(view["synthetic"])
+        record = view["shelters"][0]
+        self.assertEqual(record["categoryRestriction"], first["categoryRestriction"])
+        self.assertEqual(record["currentAvailability"], "UNKNOWN")
+        self.assertNotIn("offeredTotal", record)
+        self.assertNotIn("contact", record["observation"])
+        self.assertEqual(view["shelters"][4]["observation"]["occupancy"], 0)
+        self.assertIsNone(view["shelters"][5]["observation"]["occupancy"])
+
+    def test_fictional_example_is_identified_without_inventing_retrieval_times(self):
+        path = Path(__file__).resolve().parents[1] / "fixtures" / "synthetic-directory-snapshot.json"
+        view = directory_view(json.loads(path.read_text()))
+        self.assertTrue(view["synthetic"])
+        self.assertIsNone(view["directoryRetrievedAt"])
+        self.assertIsNone(view["occupancyRetrievedAt"])
 
     def test_category_drift_requires_review(self):
         self.directory[3][-1] = "General"

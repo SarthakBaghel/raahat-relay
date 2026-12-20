@@ -62,10 +62,20 @@ try {
   await text(fair, "This proposal serves 2 newer groups", "[data-testid=fairness]");
   await click(fair, "Review pending family");
   await text(fair, "Eligible, waiting in this plan", ".queue + .case-row");
+  await text(fair, "4 usable before allocation", ".eligibility");
+  await click(fair, "Nearest first", ".method-options");
+  await text(fair, "Proposed at Shelter A", ".queue + .case-row");
+  await text(fair, "Case P2a", "[data-testid=oldest]");
+  assert.equal(await evaluate(fair, () => Boolean(document.querySelector("[data-testid=fairness]"))), false);
+  assert.equal((await buttonState(fair, "Approve Raahat plan")).disabled, true);
+  await click(fair, "Raahat", ".method-options");
+  await text(fair, "This proposal serves 2 newer groups", "[data-testid=fairness]");
   await close(fair);
 
   const none = await page("directory-only", "coordinator-a");
   await text(none, "No confirmed placement available");
+  await text(none, "0/4 people proposed", ".method-summary");
+  await text(none, "No confirmed offer", ".eligibility");
   await text(none, "Unknown", "[data-board-site=directory-example]");
   assert.equal((await buttonState(none, "Approve Raahat plan")).disabled, true);
   await close(none);

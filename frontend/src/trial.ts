@@ -16,9 +16,10 @@ export type Site = {
 };
 export type Directory = {
   snapshotId: string; directoryUrl: string; occupancyUrl: string;
+  synthetic?: boolean; directoryRetrievedAt?: string | null; occupancyRetrievedAt?: string | null;
   shelters: {
     directoryCode: string; label: string; publishedPurpose: string; listedCapacity: number | null;
-    revisedCapacity: number | null; currentAvailability: string;
+    revisedCapacity: number | null; currentAvailability: string; categoryRestriction?: string | null;
     observation: { date: string; shift: string; occupancy: number | null };
   }[];
 };
@@ -42,7 +43,7 @@ export type PendingGroup = {
   verifiedTradeOff: { objective: string; shelterId: string; newerGroupIds: string[]; peopleInEitherOption: number } | null;
 };
 export type Plan = {
-  version: number; fingerprint: string; validUntil: string | null; assignments: Assignment[];
+  version: number; serverTime: string; fingerprint: string; validUntil: string | null; assignments: Assignment[];
   comparisons: Record<Method, Allocation>; pending: PendingGroup[]; expiryCleanupPending: boolean;
   eligibility: Record<string, Record<string, {
     category: string | null; distanceMetres: number | null; usablePlaces: number;

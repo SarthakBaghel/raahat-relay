@@ -29,13 +29,13 @@ class PhaseOneTests(unittest.TestCase):
             ("RUN#trial-a", "STATE"): self.board,
         }
 
-    def request(self, path="/v1/runs/trial-a/board", token=None, method="GET"):
+    def request(self, path="/v1/runs/trial-a/board", token=None, method="GET", clock=None):
         event = {
             "rawPath": path,
             "requestContext": {"http": {"method": method}, "requestId": "test-request"},
             "headers": {"Authorization": f"Bearer {token}"} if token else {},
         }
-        response = handle(event, lambda *key: self.items.get(key), self.now)
+        response = handle(event, lambda *key: self.items.get(key), self.now, clock=clock)
         self.assertEqual(response["headers"]["x-request-id"], "test-request")
         self.assertEqual(response["headers"]["cache-control"], "no-store")
         return response["statusCode"], json.loads(response["body"])
@@ -78,6 +78,21 @@ class PhaseOneTests(unittest.TestCase):
     def test_expired_run(self):
         self.board["expiresAt"] = self.now.isoformat()
         self.assertEqual(self.request(token=self.token)[0], 404)
+
+    def test_grant_expires_while_reading_board(self):
+        self.board["expiresAt"] = "2026-12-18T00:00:00+00:00"
+        readings = iter([self.now, datetime.fromisoformat(self.expires)])
+        status, body = self.request(token=self.token, clock=readings.__next__)
+        self.assertEqual((status, body["code"]), (401, "AUTH_INVALID"))
+        self.assertNotIn("groups", body)
+
+    def test_mismatched_invitation_scope_cannot_read_board(self):
+        for role, site in (("VOLUNTEER", "A"), ("COORDINATOR", "A"), ("CARETAKER", "missing")):
+            with self.subTest(role=role):
+                self.grant.update(role=role, allowedShelterId=site)
+                status, body = self.request(token=self.token)
+                self.assertEqual(status, 403)
+                self.assertNotIn("groups", body)
 
     def test_board_remains_read_only(self):
         self.assertEqual(self.request(token=self.token, method="POST")[0], 404)

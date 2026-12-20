@@ -12,6 +12,34 @@ Start with the [submission writeup](../docs/submission-writeup.md) for the winte
 
 [AWS reproduction in your own account](../docs/reproduce-aws.md) · [Publication review](publication-review.md) · [Credits](../docs/credits.md)
 
+## Recheck of phases 1 to 4
+
+On 20 December 2026 IST, the deployed Mumbai API at revision `366e64b784a4` passed the fresh board, approval and planner checks. The [redacted results](phase1-4-recheck.json) separate the deployed candidate from the locally tested refinements.
+
+| Phase | Result |
+| --- | --- |
+| 1 · Protected board | Health, preflight, 401, cross-run 403 and authorized reads passed. The volunteer request matched CloudWatch. Desktop and 360 px Chrome retained F4 and four people on refresh. **Physical phone refresh over mobile data remains unverified.** |
+| 2 · Atomic approval | One four-place hold, one receipt and one version advance. Stale approval and changed-body reuse returned 409. Exact replay recovered the original receipt. |
+| 3 · Source snapshot | The stack's pinned S3 version matched all six local records byte for byte. The server checksum, encryption, public access blocks and unsigned denial passed. No operator validation. |
+| 4 · Planner | All five AWS fixtures passed. The two batches and both staggered histories matched the expected totals. The local study completed 100 cases with 20 independent exhaustive matches. |
+
+The working tree also passed 61 unit tests, SAM lint, the frontend build and local Chrome checks. The changes tighten invitation scope, expire previews when a pinned hold comes due, show method-specific waiting details and distinguish dated source observations from retrieval times. These changes subsequently shipped as API revision `7c9cc4f8e489` and Amplify job 4. [Post-deployment results](deployment-7c9cc4f8e489.json)
+
+### Repeat the Phase 1 mobile check
+
+Use the stack variables from the [AWS reproduction guide](../docs/reproduce-aws.md) and a Chrome executable. Seeding creates disposable simulation records. The browser test only reads the board. Keep the temporary directory private because it contains invitations and the Chrome profile.
+
+```sh
+phase1_dir="$(mktemp -d)"
+python3.13 -B -m scripts.seed_phase1 --table "$raahat_table" --web-url "$raahat_origin" \
+  --profile "$raahat_profile" --region "$raahat_region" --output "$phase1_dir/invites.local.json"
+python3.13 -B -m scripts.phase1_smoke --api-url "$raahat_api" --web-origin "$raahat_origin" \
+  --fixture "$phase1_dir/invites.local.json"
+node scripts/phase1_browser.mjs "$chrome_executable" "$phase1_dir/invites.local.json" "$phase1_dir/browser"
+```
+
+Chrome emulates a 360 px touch screen with 180 ms latency, 200,000 bytes/s download and 75,000 bytes/s upload. The test requires distinct board reads at initial load, after an uncached reload and after reconnecting. It checks that the invitation fragment clears, the family stays together on screen and write controls disable offline. A physical device on a carrier network is still required for the original exit test.
+
 ## Phase 2 evidence
 
 The test uses a synthetic family of four and a staged four-place offer. Two coordinators preview the same version. One approval writes a hold and receipt together. The stale approval receives a conflict. Repeating the winning command returns its receipt. A changed request under that key fails. The test uses ordered requests.

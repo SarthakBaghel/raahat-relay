@@ -1,12 +1,25 @@
 # Raahat Relay
 
-**A winter shelter coordination prototype that helps a volunteer know when a whole family can set out together.** A coordinator proposes and approves a reservation, a caretaker accepts the referral, and the volunteer waits for confirmed departure. The assigned caretaker records arrival. If a shelter withdraws before departure, the family returns to waiting and a replacement requires fresh approval and acceptance. A family already travelling keeps its committed places and goes into manual review.
+**Two families need shelter. Four places remain. Who can leave?**
 
-Raahat Relay was built for WeMakeDevs × AWS Winter Hacks as a staged simulation. The public Delhi directory provides dated context. Current availability comes from a caretaker's simulated offer in the trial.
+Raahat Relay helps a winter outreach volunteer decide whether a whole family can set out for a shelter. A coordinator reserves places, a caretaker accepts the family, and the volunteer sees directions only after the server confirms departure.
+
+**[Watch the 2:45 demo on YouTube](https://youtu.be/6U37p90XFVc)** · [Deployed app at 0:23](https://youtu.be/6U37p90XFVc?t=23) · [AWS reservation flow at 2:10](https://youtu.be/6U37p90XFVc?t=130)
+
+[![Watch Raahat Relay on YouTube. Two families compete for the last four places in a simulated Delhi winter shelter trial.](docs/last-four-places.jpg)](https://youtu.be/6U37p90XFVc)
+
+| What happens | What Relay does |
+| --- | --- |
+| Two coordinators approve the same plan | One reservation succeeds. The second browser refreshes after a conflict. [AWS trace](evidence/aws-trace.md) |
+| A shelter withdraws | Before departure, preserve the family's wait and require a fresh referral. After departure, keep the places committed for human review. [Handoff evidence](evidence/phase10-results.json) |
+| A family of three cannot split across two shelters | Try whole-family assignments across sites. In one batch, 15 fit instead of 12. Across two waves, all methods covered 12. [Trade-offs](evidence/engineering-decisions.md) |
+
+Team Galactico built Raahat Relay for WeMakeDevs × AWS Winter Hacks 2026. The demo uses [official Delhi shelter occupancy records](evidence/shelter-snapshot.md) for historical context. Families, offers and reservations are simulated.
 
 - [Submission writeup](docs/submission-writeup.md)
 - [Evidence and reproduction index](evidence/README.md)
 - [Engineering decisions](evidence/engineering-decisions.md)
+- [Phase 1–4 recheck and mobile recovery test](evidence/README.md#recheck-of-phases-1-to-4)
 - [Frozen candidate regression](evidence/phase14-regression.md)
 - [Credits and dependency licences](docs/credits.md)
 
@@ -25,7 +38,9 @@ Coordinator / Volunteer / Caretaker
   and receipts   +-------- version-pinned private S3 directory
 ```
 
-The deployed candidate is tagged `v0.1.0-rc.1`. The API revision is `366e64b784a4` and the frontend is Amplify job 3. The frozen source and deployed assets were verified together in Mumbai. [Phase 14 results](evidence/phase14-regression.md)
+The [hosted app](https://main.d209yzxao6bz3h.amplifyapp.com/) runs API revision `7c9cc4f8e489` in Mumbai and Amplify job 4. Role views require a private invitation. [Deployment checks](evidence/deployment-7c9cc4f8e489.json)
+
+The final demo combines new browser recordings from job 4 with earlier app captures. The [Phase 14 results](evidence/phase14-regression.md) refer to the earlier frozen tag `v0.1.0-rc.1`, API revision `366e64b784a4` and Amplify job 3.
 
 ## Verify locally
 
@@ -38,7 +53,7 @@ npm --prefix frontend ci
 npm --prefix frontend run build
 ```
 
-Expect 55 passing unit tests for the frozen candidate and a successful TypeScript and Vite production build. In nearest-first, best-fit and Raahat order, the nine-person case proposes 5 / 9 / 9 in one batch and covers 5 / 9 / 5 across two waves. The 15-person case proposes 12 / 12 / 15 in one batch and covers 12 / 12 / 12 across two waves. The [evidence index](evidence/README.md) includes seeded and independent comparisons.
+The Phase 1–4 recheck passed 61 unit tests and the TypeScript and Vite production build. The frozen candidate had 55 tests. In nearest-first, best-fit and Raahat order, the nine-person case proposes 5 / 9 / 9 in one batch and covers 5 / 9 / 5 across two waves. The 15-person case proposes 12 / 12 / 15 in one batch and covers 12 / 12 / 12 across two waves. The [evidence index](evidence/README.md) includes seeded and independent comparisons.
 
 The compiled shell needs a configured API URL and a scoped invitation for a role workflow. [Optional AWS reproduction in your own account](docs/reproduce-aws.md)
 

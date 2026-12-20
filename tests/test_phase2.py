@@ -157,6 +157,23 @@ class PhaseTwoTests(unittest.TestCase):
         _, approved = self.approval(self.command())
         self.assertEqual(approved["outcome"]["holds"][0]["holdUntil"], self.future(2))
 
+    def test_approval_at_pinned_deadline_releases_once_without_new_holds(self):
+        board = self.items[self.board_key]
+        board.update(fixture("last-four", self.now))
+        pinned = board["groups"]["P2"]
+        pinned["status"] = "ACCEPTED"
+        pinned["referral"]["holdUntil"] = self.future(1)
+        command = self.command()
+        self.now += timedelta(minutes=1)
+        status, outcome = self.approval(command)
+        self.assertEqual((status, outcome["code"]), (409, "BOARD_RECONCILED"))
+        self.assertEqual(self.approval(command)[1]["code"], "STALE_VERSION")
+        current = self.items[self.board_key]
+        self.assertEqual(current["version"], 1)
+        self.assertTrue(all(group["status"] == "OPEN" for group in current["groups"].values()))
+        self.assertEqual([item["operation"] for (_, sk), item in self.items.items() if sk.startswith("EVT#")],
+                         ["RECONCILE_EXPIRY"])
+
     def test_expired_grant_cannot_recover_receipt(self):
         body = self.command()
         self.assertEqual(self.approval(body)[0], 200)

@@ -6,14 +6,13 @@ from uuid import uuid4
 
 
 if __package__:
-    from .deadlines import HOLD_DURATION, before_deadline, effective_board, timestamp
+    from .deadlines import HOLD_DURATION, PRE_DEPARTURE, before_deadline, effective_board, timestamp
     from .planner import PlanningLimit, shelter_capacity, solve
 else:
-    from deadlines import HOLD_DURATION, before_deadline, effective_board, timestamp
+    from deadlines import HOLD_DURATION, PRE_DEPARTURE, before_deadline, effective_board, timestamp
     from planner import PlanningLimit, shelter_capacity, solve
 
 POLICY = "bounded-allocation-v1"
-
 
 
 def active(item, now):
@@ -38,13 +37,21 @@ def preview(run_id, board, now, explain=True):
         {key: value for key, value in row.items() if key != "distanceMetres"}
         for row in optimal["assignments"]
     ]
+    # A pinned hold can reopen a group and change the allocation without a
+    # version change, even when its site currently has no room for anyone else.
+    deadlines = [offer["validUntil"] for offer in offers]
+    for group in effective["groups"].values():
+        if group["status"] in PRE_DEPARTURE and group.get("referral"):
+            referral = group["referral"]
+            site = effective["shelters"].get(referral["shelterId"], {})
+            deadlines.extend(value for value in (referral.get("holdUntil"), site.get("validUntil")) if value)
     return {
         "version": version, "assignments": assignments,
         "fingerprint": fingerprint({
             "runId": run_id, "version": version, "assignments": assignments,
             "offers": offers, "policy": POLICY,
         }),
-        "validUntil": min((offer["validUntil"] for offer in offers), key=timestamp, default=None),
+        "validUntil": min(deadlines, key=timestamp, default=None),
         **details,
     }
 

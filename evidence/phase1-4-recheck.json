@@ -1,0 +1,289 @@
+{
+  "checkedAtUtc": "2026-12-19T18:59:14.638323+00:00",
+  "deployed": {
+    "region": "ap-south-1",
+    "apiRevision": "366e64b784a4",
+    "applicationTag": "v0.1.0-rc.1",
+    "phase1": {
+      "responses": [
+        "Health: 200",
+        "Browser preflight: 204",
+        "Missing invitation: 401",
+        "Foreign invitation: 403",
+        "Coordinator board: 200",
+        "Volunteer board: 200",
+        "Volunteer board: 200"
+      ],
+      "volunteerReadMatchedCloudWatch": true,
+      "hostedChromeReloadWidthsPx": [
+        1152,
+        360
+      ],
+      "mobileRecovery": {
+        "environment": "Headless Chrome with touch and network emulation",
+        "width": 360,
+        "network": {
+          "latency": 180,
+          "downloadThroughput": 200000,
+          "uploadThroughput": 75000,
+          "connectionType": "cellular3g"
+        },
+        "physicalPhoneVerified": false,
+        "checkedAtUtc": "2026-12-19T18:56:31.537Z",
+        "caseId": "F4",
+        "people": 4,
+        "boardVersion": 0,
+        "distinctBoardReads": 3,
+        "fragmentCleared": true,
+        "reloadWithoutSignIn": true,
+        "offlineWritesDisabled": true,
+        "reconnected": true,
+        "noHorizontalOverflow": true
+      },
+      "physicalPhoneOnMobileData": "Pending"
+    },
+    "phase2": {
+      "checkedAtUtc": "2026-12-19T18:52:59.459202+00:00",
+      "fixtureVersion": "phase2-last-four-v1",
+      "capacity": {
+        "before": {
+          "offeredTotal": 4,
+          "committedPlaces": 0,
+          "usablePlaces": 4
+        },
+        "after": {
+          "offeredTotal": 4,
+          "committedPlaces": 4,
+          "usablePlaces": 0
+        }
+      },
+      "offerDurationSeconds": 900,
+      "holdDurationSeconds": 300,
+      "trace": {
+        "approval": {
+          "requestAlias": "request-12",
+          "originalRequestAlias": "request-12",
+          "status": 200,
+          "resultingVersion": 1,
+          "replayed": false
+        },
+        "retry": {
+          "requestAlias": "request-14",
+          "originalRequestAlias": "request-12",
+          "status": 200,
+          "resultingVersion": 1,
+          "replayed": true
+        },
+        "dynamoReceipt": {
+          "originalRequestAlias": "request-12",
+          "resultingVersion": 1
+        }
+      },
+      "observations": {
+        "initialLedger": {
+          "version": 0,
+          "heldGroups": 0,
+          "approvalEvents": 0
+        },
+        "approval": {
+          "status": 200,
+          "requestAlias": "request-12"
+        },
+        "staleApproval": {
+          "status": 409,
+          "requestAlias": "request-13",
+          "code": "STALE_VERSION"
+        },
+        "sameKeyReplay": {
+          "status": 200,
+          "requestAlias": "request-14"
+        },
+        "changedBody": {
+          "status": 409,
+          "requestAlias": "request-15",
+          "code": "KEY_REUSED"
+        },
+        "foreignReceipt": {
+          "status": 403,
+          "requestAlias": "request-16",
+          "code": "RECEIPT_FORBIDDEN"
+        },
+        "finalLedger": {
+          "version": 1,
+          "heldGroups": 1,
+          "approvalEvents": 1
+        }
+      }
+    },
+    "phase3": {
+      "snapshotId": "dusib-jama-masjid-2026-12-16-765c0e925ee2",
+      "sha256": "b4604f3f8be8e67991ee8d341ff2830267be861fae84781881274e124038e07b",
+      "stackVersionMatched": true,
+      "s3ChecksumAndLocalBytesMatched": true,
+      "bucketVersioningEnabled": true,
+      "serverSideEncryption": "AES256",
+      "allPublicAccessBlocksEnabled": true,
+      "unsignedReadDenied": true,
+      "reviewedRows": 6,
+      "sample": {
+        "directoryCode": "113",
+        "listedCapacity": 50,
+        "revisedCapacity": 20,
+        "observation": {
+          "date": "2026-12-16",
+          "shift": "NIGHT",
+          "occupancy": 26
+        },
+        "currentAvailability": "UNKNOWN"
+      },
+      "operatorValidation": "No operator validation"
+    },
+    "phase4": {
+      "checkedAtUtc": "2026-12-19T18:53:33.650931+00:00",
+      "fixtureVersion": "phase4-fixtures-v1",
+      "methods": [
+        "nearestFirst",
+        "bestFit",
+        "raahat"
+      ],
+      "scenarios": {
+        "nine": {
+          "peopleProposed": [
+            5,
+            9,
+            9
+          ],
+          "previewIsReadOnly": true
+        },
+        "fifteen": {
+          "peopleProposed": [
+            12,
+            12,
+            15
+          ],
+          "previewIsReadOnly": true,
+          "approval": {
+            "heldPeople": 15,
+            "heldGroups": 4,
+            "events": 1,
+            "version": 1
+          }
+        },
+        "fairness": {
+          "peopleProposed": [
+            4,
+            4,
+            4
+          ],
+          "previewIsReadOnly": true,
+          "waiting": {
+            "groupId": "F4",
+            "size": 4,
+            "originalRequestedAt": "2026-12-19T18:33:00.150399+00:00",
+            "waitSeconds": 1209,
+            "olderWaitAlert": true,
+            "reason": "ELIGIBLE_WAITING_IN_PLAN",
+            "eligibleShelterIds": [
+              "A"
+            ],
+            "nextStep": "REVIEW_PENDING_FAMILY",
+            "verifiedTradeOff": {
+              "objective": "WHOLE_GROUP_COUNT",
+              "shelterId": "A",
+              "newerGroupIds": [
+                "P2a",
+                "P2b"
+              ],
+              "peopleInEitherOption": 4
+            }
+          }
+        },
+        "last-four": {
+          "peopleProposed": [
+            4,
+            4,
+            4
+          ],
+          "previewIsReadOnly": true,
+          "heldPeople": 4,
+          "heldGroups": 1,
+          "approvalEvents": 1,
+          "boardVersion": 1,
+          "usableAtA": 0,
+          "pending": "G4",
+          "pinnedArrival": "P2",
+          "trace": [
+            {
+              "requestAlias": "request-01",
+              "status": 200,
+              "replayed": false,
+              "originalRequestAlias": "request-01"
+            },
+            {
+              "requestAlias": "request-02",
+              "status": 409
+            },
+            {
+              "requestAlias": "request-03",
+              "status": 200,
+              "replayed": true,
+              "originalRequestAlias": "request-01"
+            }
+          ]
+        },
+        "directory-only": {
+          "peopleProposed": [
+            0,
+            0,
+            0
+          ],
+          "previewIsReadOnly": true,
+          "emptyApproval": 409
+        }
+      }
+    }
+  },
+  "localWorkingTree": {
+    "baseCommit": "a2e559b",
+    "deployed": false,
+    "unitTestsPassed": 61,
+    "frontendBuildPassed": true,
+    "samLintPassed": true,
+    "study": {
+      "fixtureVersion": "allocation-study-v2",
+      "seed": 8164,
+      "completed": 100,
+      "failed": 0,
+      "exhaustiveMatches": 20,
+      "invariantFailures": {
+        "SPLIT_OR_FIXED_GROUP": 0,
+        "EXPIRED_OR_UNAVAILABLE": 0,
+        "INELIGIBLE": 0,
+        "OVER_ALLOCATION": 0,
+        "DISPLACED_PROTECTED_GROUP": 0,
+        "RESET_ORIGINAL_WAIT": 0
+      }
+    },
+    "twoWaveCoverageInPhase4MethodOrder": {
+      "nine": [
+        5,
+        9,
+        5
+      ],
+      "fifteen": [
+        12,
+        12,
+        12
+      ]
+    },
+    "loopbackChromeChecksPassed": [
+      "F4 reload at 1152 px and 360 px",
+      "Method-specific waiting and fairness explanations",
+      "Nine- and fifteen-person comparisons",
+      "Directory-only approval disabled",
+      "Hold expiry hides stale preview and blocks approval",
+      "Directory retrieval times and category restriction",
+      "Fictional source label"
+    ]
+  }
+}
