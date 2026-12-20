@@ -226,12 +226,12 @@ export function CoordinatorView(props: ViewProps & { plan: Plan | null; history:
                 "No current offer fits this group. Review the shelter exclusions and request an updated offer."}</p>
             <button className="secondary" type="button" onClick={() => select(group.groupId)}>Review pending family</button>
           </div>)}
-          <button type="button" disabled={!canApprove} onClick={() => {
+          {(!props.replay || (canApprove && method === "raahat")) && <button type="button" disabled={!canApprove} onClick={() => {
             if (plan && method === "raahat") void write("plans/approve", "POST", {
               expectedVersion: plan.version, fingerprint: plan.fingerprint,
             }, "Reservation");
-          }}>Approve Raahat plan</button>
-          {method !== "raahat" && <p className="meta">Comparison only · Select Raahat to approve.</p>}
+          }}>Approve Raahat plan</button>}
+          {method !== "raahat" && !props.replay && <p className="meta">Comparison only · Select Raahat to approve.</p>}
         </section>
         <section className="panel">
           <h2>Trial shelters</h2>
@@ -282,7 +282,7 @@ export function CoordinatorView(props: ViewProps & { plan: Plan | null; history:
         <RecoveryPanel board={board} history={history} />
         <DirectoryPanel board={board} />
         <EventPanel history={history} />
-        <RequestForm {...props} />
+        {!props.replay && <RequestForm {...props} />}
       </div>
     </div>
   </div>;

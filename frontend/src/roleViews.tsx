@@ -5,7 +5,7 @@ import {
 } from "./trial";
 import type { Action, Board, Group, OfferReview, RunWrite, Site, Status } from "./trial";
 
-export type ViewProps = { board: Board; now: number; blocked: boolean; write: RunWrite };
+export type ViewProps = { board: Board; now: number; blocked: boolean; replay?: boolean; write: RunWrite };
 
 export function Empty({ children }: { children: React.ReactNode }) {
   return <p className="empty">{children}</p>;
@@ -134,7 +134,7 @@ export function VolunteerView(props: ViewProps & { unsafeToTravel: boolean }) {
       </div>
       <Actions {...props} id={id} blocked={blocked} include={["depart", "cancel"]} />
     </section> : <section className="panel"><h2>Your referrals</h2><Empty>No requests yet.</Empty></section>}
-    <RequestForm {...props} />
+    {!props.replay && <RequestForm {...props} />}
   </div>;
 }
 
@@ -259,7 +259,7 @@ export function CaretakerView(props: ViewProps & OfferRecoveryProps) {
         {site.validUntil && <p className="meta">Offer expiry · {ist(site.validUntil)}</p>}
         {site.reviewReason && <p className="notice error">{titleFor(site.reviewReason)}{site.shortfallPlaces ? ` · Shortfall of ${site.shortfallPlaces}` : ""}</p>}
       </section>
-      <CapacityForm {...props} siteId={siteId} site={site} />
+      {!props.replay && <CapacityForm {...props} siteId={siteId} site={site} />}
     </div>
     <section className="panel">
       <h2>Family referrals</h2>
